@@ -85,6 +85,24 @@ button[aria-pressed="true"]{background:var(--text);color:#0b0e16;border-color:va
   #card ul{max-height:26vh;overflow:auto}
   body{font-size:14px}
 }
+
+/* calm view: the room first, controls on demand */
+#name{transition:opacity 1.5s}
+body.calm #name{opacity:0;pointer-events:none}
+#pick{display:none;margin-top:46px}
+body.ctl #pick{display:block}
+#mstat{display:none}
+#spdock{position:fixed;right:0;bottom:0;width:300px;height:80px;opacity:.001;pointer-events:none;z-index:15}
+body.ctl #spdock{left:50%;right:auto;bottom:16px;width:min(360px,calc(100vw - 32px));transform:translateX(-50%);opacity:1;pointer-events:auto;border-radius:12px;overflow:hidden}
+#bar{position:fixed;top:12px;right:16px;display:flex;gap:8px;z-index:20}
+#bar button{border-radius:999px;padding:7px 14px;font-size:13px}
+#card:not(.open) ul{display:none}
+#card:not(.open) h2{margin-bottom:0}
+#card{width:min(380px,calc(100% - 32px))}
+#legend{display:none}
+#mapbox{transform:scale(.62);transform-origin:bottom right;opacity:.75;transition:opacity .3s}
+#mapbox:hover{opacity:1}
+body.bare #top,body.bare #card,body.bare #mapbox,body.bare #bar{display:none!important}
 </style>
 </head>
 <body>
@@ -92,6 +110,8 @@ button[aria-pressed="true"]{background:var(--text);color:#0b0e16;border-color:va
 <canvas id="gl" aria-label="3D view of the apartment"></canvas>
 <div id="vig" aria-hidden="true"></div>
 
+<div id="spdock"><div id="spembed"></div></div>
+<div id="bar"><button id="np" aria-pressed="false">&#9654; we stayed up all night</button><button id="ctlbtn" aria-expanded="false">Controls</button></div>
 <div id="top">
   <div id="name" class="panel">
     <h1>Electric Forest</h1>
@@ -119,10 +139,9 @@ button[aria-pressed="true"]{background:var(--text);color:#0b0e16;border-color:va
       <button data-src="spotify" aria-pressed="true">we stayed up all night</button>
       <input id="vol" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
     </div>
-    <div id="mstat" aria-live="polite">Press play on the Spotify player. Then tap the beat on four kicks to lock the lights to the song.</div>
+    <div id="mstat" aria-live="polite">The lights pulse at the song’s 88 BPM.</div>
     <div id="spot">
-      <div id="spembed"></div>
-      <div class="row"><button id="tap">Tap the beat</button><span id="bpm">120 BPM until you tap</span></div>
+      <div class="row"><button id="tap">Tap on a beat to re-sync</button><span id="bpm">88 BPM, measured from the song</span></div>
     </div>
     <input id="mfile" type="file" accept="audio/*" hidden>
   </div>
@@ -154,6 +173,7 @@ window.onSpotifyIframeApiReady=function(API){
   API.createController(document.getElementById('spembed'),{uri:'spotify:track:7bsV0uvwhPVE40kHlkglpB',width:'100%',height:80},function(c){
     SPOT.ctrl=c;
     c.addListener('playback_update',function(e){var d=e.data;SPOT.pos=d.position/1000;SPOT.at=performance.now()/1000;SPOT.playing=!d.isPaused&&!d.isBuffering;if(SPOT.playing)SPOT.started=true;if(SPOT.started)goHide();if(window.onSpot)window.onSpot();});
+    setTimeout(function(){if(!SPOT.started){var g=document.getElementById('go');if(g)g.hidden=false;}},4000);
     c.addListener('ready',function(){
       /* try to play on load; browsers allow it only after a visit with a tap, so ask for one tap if it doesn't start */
       try{c.play();}catch(_){}
@@ -578,7 +598,7 @@ document.getElementById('tiers').onclick=function(e){var v=e.target.getAttribute
 
 /* ---------- music controls ---------- */
 var msrc='spotify',mfile=null,mplay=document.getElementById('mplay'),mstat=document.getElementById('mstat');
-function mui(){if(mus.on&&state.scene==='day'){state.scene='forest';press('scenes','data-scene','forest');}press('music','data-src',msrc);document.getElementById('spot').hidden=msrc!=='spotify';mplay.textContent=mus.on?'Pause':'Play';mplay.setAttribute('aria-pressed',mus.on?'true':'false');}
+function mui(){if(mus.on&&state.scene==='day'){state.scene='forest';press('scenes','data-scene','forest');}press('music','data-src',msrc);document.getElementById('spot').hidden=msrc!=='spotify';mplay.textContent=mus.on?'Pause':'Play';var np=document.getElementById('np');if(np){np.textContent=(mus.on?'\u275a\u275a ':'\u25b6 ')+(msrc==='synth'?'Forest loop':msrc==='file'?'Your song':'we stayed up all night');np.setAttribute('aria-pressed',mus.on?'true':'false');}mplay.setAttribute('aria-pressed',mus.on?'true':'false');}
 function loadFile(f){if(!mus.el){mus.el=new Audio();mus.el.loop=true;mus.elNode=mus.ctx.createMediaElementSource(mus.el);mus.elNode.connect(mus.inp);
     mus.el.onpause=function(){if(mus.src==='file'){mus.on=false;mus.src='';mui();}};
     mus.el.onerror=function(){mus.on=false;mus.src='';mstat.textContent='That file would not play. Try an MP3 or WAV.';mui();};}
@@ -596,14 +616,14 @@ function mstop(){if(mus.src==='tap')spPause();stopSynth();if(mus.el)mus.el.pause
 mplay.onclick=function(){if(mus.on)mstop();else mstart();};
 document.getElementById('music').onclick=function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-src');if(!v)return;
   if(v==='file'){try{audioInit();if(mus.ctx.state==='suspended')mus.ctx.resume();}catch(_){}document.getElementById('mfile').click();return;}
-  if(v==='spotify'){msrc='spotify';mstat.textContent='Press play on the Spotify player. Then tap the beat on four kicks to lock the lights to the song.';mui();return;}
+  if(v==='spotify'){msrc='spotify';mstat.textContent='The lights pulse at the song’s 88 BPM.';mui();return;}
   msrc='synth';mstat.textContent=LOOP;if(mus.on){spPause();mstart();}else mui();};
 var taps=[];
 document.getElementById('tap').onclick=function(){var now=performance.now()/1000;if(taps.length&&now-taps[taps.length-1]>2)taps=[];taps.push(now);if(taps.length>8)taps.shift();
-  if(taps.length>=2){mus.per=(taps[taps.length-1]-taps[0])/(taps.length-1);document.getElementById('bpm').textContent=Math.round(60/mus.per)+' BPM';}
+  document.getElementById('bpm').textContent='88 BPM, re-synced';
   if(!mus.per)mus.per=.5;mus.ph=songPos()%mus.per;mus.beats=-1;
   if(!SPOT.ctrl&&!(mus.on&&mus.src==='tap')){msrc='spotify';mus.on=true;mus.src='tap';mui();}
-  try{localStorage.setItem('ef-beat-7bsV',JSON.stringify({per:mus.per,ph:mus.ph}));}catch(_){}};
+  try{localStorage.setItem('ef-beat-7bsV-2',JSON.stringify({per:mus.per,ph:mus.ph}));}catch(_){}};
 /* song position in seconds while Spotify plays; the page clock otherwise */
 function songPos(){var n=performance.now()/1000;return SPOT.playing?SPOT.pos+(n-SPOT.at):n;}
 /* the Spotify player reports play, pause and seek: the lights follow it */
@@ -666,7 +686,7 @@ mp.addEventListener('click',function(e){var r=mp.getBoundingClientRect(),px=(e.c
   else if(best>0)go(best);});
 
 /* ---------- music: an original house loop synthesised in the browser, or a song file you pick; the lights follow it ---------- */
-var mus={ctx:null,on:false,src:'',hit:0,level:0,avg:0,beats:0,last:0},SPB=60/126/4,noiseBuf=null;
+var mus={ctx:null,on:false,src:'',hit:0,level:0,avg:0,beats:0,last:0,per:60/87.92,ph:.619},SPB=60/126/4,noiseBuf=null;window.EFMUS=mus;
 var LOOP='An original 126 BPM house loop, made in your browser. The lights follow the beat.';
 function hz(n){return 440*Math.pow(2,(n-69)/12);}
 function audioInit(){
@@ -719,8 +739,8 @@ function listen(dt){if(!mus.on)return null;
   if(b>mus.avg*1.18+.04&&b>.45&&now-mus.last>.3){mus.beats++;mus.last=now;mus.hit=1;}
   mus.hit=Math.max(0,mus.hit-dt*4.2);mus.level+=(l-mus.level)*Math.min(1,dt*8);return mus;}
 
-(function(){try{var s=JSON.parse(localStorage.getItem('ef-beat-7bsV')||'null');
-  if(s&&s.per>.2&&s.per<1.5){mus.per=s.per;mus.ph=s.ph||0;document.getElementById('bpm').textContent=Math.round(60/s.per)+' BPM (saved)';}}catch(_){}})();
+(function(){try{var s=JSON.parse(localStorage.getItem('ef-beat-7bsV-2')||'null');
+  if(s&&typeof s.ph==='number'){mus.ph=s.ph;document.getElementById('bpm').textContent='88 BPM, your sync';}}catch(_){}})();
 
 /* ---------- the light show ---------- */
 function fh(u){return .36+.56*(.5+.5*Math.sin(u*6.2832));}   /* green to teal to blue to purple to magenta */
@@ -773,6 +793,20 @@ function tick(){
   requestAnimationFrame(tick);
 }
 tick();
+})();
+</script>
+<script>
+(function(){
+  var b=document.body;
+  setTimeout(function(){b.classList.add('calm');},5000);
+  document.getElementById('np').onclick=function(){document.getElementById('mplay').click();};
+  var cb=document.getElementById('ctlbtn');
+  cb.onclick=function(){var o=b.classList.toggle('ctl');cb.setAttribute('aria-expanded',o?'true':'false');cb.textContent=o?'Close':'Controls';};
+  var c=document.getElementById('card'),nav=document.getElementById('nav'),m=document.createElement('button');
+  m.id='more';m.textContent='Details';m.setAttribute('aria-expanded','false');nav.insertBefore(m,document.getElementById('hint'));
+  m.onclick=function(){var o=c.classList.toggle('open');m.textContent=o?'Less':'Details';m.setAttribute('aria-expanded',o?'true':'false');};
+  cb.title='Press H to hide everything';
+  window.addEventListener('keydown',function(e){if(e.key&&e.key.toLowerCase()==='h'&&!/INPUT|TEXTAREA/.test(e.target.tagName))b.classList.toggle('bare');});
 })();
 </script>
 </body>
