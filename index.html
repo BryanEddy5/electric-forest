@@ -63,6 +63,9 @@ button[aria-pressed="true"]{background:var(--text);color:#0b0e16;border-color:va
 #spot{display:flex;flex-direction:column;gap:6px;font-size:12.5px;width:min(360px,calc(100vw - 52px))}
 #spembed{width:100%;min-height:80px;border-radius:12px;overflow:hidden}
 #spot[hidden]{display:none}
+#go{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(4,8,12,.55);border:0;color:#fff;font:600 20px/1.3 inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#go span{padding:16px 26px;border-radius:999px;background:rgba(20,30,40,.85);box-shadow:0 0 30px rgba(0,255,200,.35)}
+#go[hidden]{display:none}
 #spot a{color:var(--teal);font-weight:600}
 #bpm{color:var(--amber);font-variant-numeric:tabular-nums}
 #nogl{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
@@ -85,6 +88,7 @@ button[aria-pressed="true"]{background:var(--text);color:#0b0e16;border-color:va
 </style>
 </head>
 <body>
+<button id="go" hidden aria-label="Start the music"><span>&#9654; Tap anywhere to start the music</span></button>
 <canvas id="gl" aria-label="3D view of the apartment"></canvas>
 <div id="vig" aria-hidden="true"></div>
 
@@ -149,9 +153,19 @@ window.SPOT={ctrl:null,pos:0,at:0,playing:false};
 window.onSpotifyIframeApiReady=function(API){
   API.createController(document.getElementById('spembed'),{uri:'spotify:track:7bsV0uvwhPVE40kHlkglpB',width:'100%',height:80},function(c){
     SPOT.ctrl=c;
-    c.addListener('playback_update',function(e){var d=e.data;SPOT.pos=d.position/1000;SPOT.at=performance.now()/1000;SPOT.playing=!d.isPaused&&!d.isBuffering;if(window.onSpot)window.onSpot();});
+    c.addListener('playback_update',function(e){var d=e.data;SPOT.pos=d.position/1000;SPOT.at=performance.now()/1000;SPOT.playing=!d.isPaused&&!d.isBuffering;if(SPOT.playing)SPOT.started=true;if(SPOT.started)goHide();if(window.onSpot)window.onSpot();});
+    c.addListener('ready',function(){
+      /* try to play on load; browsers allow it only after a visit with a tap, so ask for one tap if it doesn't start */
+      try{c.play();}catch(_){}
+      setTimeout(function(){if(!SPOT.started){var g=document.getElementById('go');if(g)g.hidden=false;}},1500);
+    });
   });
 };
+/* the first tap, click or key anywhere on the page starts the song */
+function goHide(){var g=document.getElementById('go');if(g)g.hidden=true;}
+function kick(){if(SPOT.started)return disarm();goHide();if(SPOT.ctrl){try{SPOT.ctrl.play();}catch(_){}}disarm();}
+function disarm(){['pointerdown','keydown','touchend'].forEach(function(t){document.removeEventListener(t,kick,true);});}
+['pointerdown','keydown','touchend'].forEach(function(t){document.addEventListener(t,kick,true);});
 </script>
 <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
