@@ -425,13 +425,13 @@ col.push([X(818),Z(285),X(852),Z(325)]);cyl(835,305,.65,1.2,M(0x3b2e24,{roughnes
  cyl(400,90,.45,.12,mBlack,0);var end=pts[16],sh=new THREE.Mesh(new THREE.SphereGeometry(.55,18,10,0,Math.PI*2,0,Math.PI/2),mBlack);sh.material=mBlack.clone();sh.material.side=THREE.DoubleSide;sh.position.set(end.x,end.y-.1,end.z);scene.add(sh);
  var al=new THREE.PointLight(0xffd9a0,.25,6,2);al.position.set(end.x,end.y-.5,end.z);scene.add(al);})();
 
-/* owned (seen in the owner's tour video, 44-52 s): small dark walnut wall box on the wall behind the sofa, about 14 x 11 x 4 in, centre 5 ft up,
-   left of centre over the sofa's main run (x 444-474); it clears the print's left edge (x 507) by about 15 in */
-box([444,75,474,75+(4/12)/S],11/12,M(0x3b2a1e,{roughness:.7}),5-11/24,false,'furn');
+/* owned: the dark wood Wi-Fi and router box on the wall behind the sofa, about 14 x 11 x 4 in (tour video, 78 s, seen square-on).
+   It sits near the window end, over the sofa's main run just before the corner (x 596-626), bottom edge about 11 in above the sofa back (centre 4.2 ft). */
+box([596,75,626,75+(4/12)/S],11/12,M(0x3b2a1e,{roughness:.7}),4.2-11/24,false,'furn');
 /* owned (order SC46119, ordered Dec 3, 2026, delivered Dec 15): "In vs. Out of My Control" print, Social Culture Art, 60 x 40 in acrylic glass, about 1 in deep.
-   A portrait design: 40 in wide, 60 in tall. Centred over the sofa's main run (x 420-680) on the wall behind it; bottom edge 8 in above the 2.8 ft sofa back,
+   A portrait design: 40 in wide, 60 in tall. Over the sofa's main run (x 420-680) on the wall behind it, shifted left of the Wi-Fi box so the two sit about 10 in apart (print x 487-573); bottom edge 8 in above the 2.8 ft sofa back,
    which leaves about 4 in below the 8.8 ft ceiling. The face is our own type layout after the print (drawControl), not the seller's image. */
-(function(){var cx=550,wf=40/12,w=wf/S,d=(1/12)/S,hh=60/12,y0=2.8+8/12,x0=cx-w/2,x1=cx+w/2;
+(function(){var cx=530,wf=40/12,w=wf/S,d=(1/12)/S,hh=60/12,y0=2.8+8/12,x0=cx-w/2,x1=cx+w/2;
  box([x0,75,x1,75+d],hh,M(0x0d0d0f,{roughness:.2,metalness:.3}),y0,false,'furn');
  var c=document.createElement('canvas');drawControl(c);
  var tex=new THREE.CanvasTexture(c);tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
@@ -461,7 +461,7 @@ function lamp(parent,x,y,z,dist){var l=new THREE.PointLight(0xffffff,0,dist,2);l
 function basic(){return new THREE.MeshBasicMaterial({color:0x777777});}
 
 /* A: Hue Signe gradient floor lamps against the wall behind the sofa */
-var signes=[[425,84],[640,84]] /* moved apart Dec 6 so their glow clears the acrylic print (x 507-593) and the owner's wall box (x 444-474) */.map(function(p,i){
+var signes=[[425,84],[640,84]] /* moved apart Dec 6 so their glow clears the acrylic print (x 487-573) and the Wi-Fi box (x 596-626) */.map(function(p,i){
   var x=X(p[0]),z=Z(p[1]),o={ph:i*.27};
   cyl(p[0],p[1],.3,.06,mWhite,0,gA);
   o.lo=cyl(p[0],p[1],.05,2.4,basic(),.06,gA);o.hi=cyl(p[0],p[1],.05,2.4,basic(),2.46,gA);
@@ -582,7 +582,7 @@ var stops=[
    [2,'Uplights: the Govee floor lamp and table lamp from today’s Target pickup.']]},
  {t:'The wall behind the sofa',cam:[540,345],look:[540,78,3.4],li:[
    [1,'Hue Signe gradient floor lamps in white stand against the long wall behind your sectional, opposite the TV, and wash it in colour. <b>$379.99</b> each; the recommended kit has one, the Full tier adds the second.'],
-   [0,'Your <i>In vs. Out of My Control</i> acrylic print (40 in wide, 60 in tall, delivered Dec 15) hangs centred over the sofa, 8 in above the sofa back. Acrylic reflects, so keep lasers and the projector beam off it.'],
+   [0,'Your <i>In vs. Out of My Control</i> acrylic print (40 in wide, 60 in tall, delivered Dec 15) hangs over the sofa, 8 in above the sofa back, just left of your Wi-Fi box. Acrylic reflects, so keep lasers and the projector beam off it.'],
    [0,'Your gold-base table lamp with the cream shade stays beside the sofa at the window end as warm fill, and your black arc lamp curves over the sofa.'],
    [1,'The Hue Bridge Pro runs every Hue light, the scenes and the music sync. <b>$149.99</b>.']]},
  {t:'Bedroom',cam:[585,478],look:[470,640,3.6],li:[
