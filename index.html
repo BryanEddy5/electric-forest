@@ -289,20 +289,58 @@ var clockG;
  for(var k=0;k<12;k++){var a=k*Math.PI/6,n=new THREE.Mesh(new THREE.BoxGeometry(.05,.22,.08),mC);n.position.set(-.04,Math.cos(a)*1.02,Math.sin(a)*1.02);n.rotation.x=-a;c.add(n);}
  var h1=new THREE.Mesh(new THREE.BoxGeometry(.05,.75,.06),mC);h1.position.set(-.05,.3,0);c.add(h1);var h2=new THREE.Mesh(new THREE.BoxGeometry(.05,.06,.95),mC);h2.position.set(-.06,0,.4);c.add(h2);
  c.position.set(X(673)-.05,5.6,Z(275));scene.add(c);clockG=c;})();
-/* option, not owned: Insigne "Woman Shadow" tempered glass art, 27.5 x 43 x 0.25 in, floating mount 1 in off the pier, centre 5.2 ft up.
-   Shown only with the Art option chip; it replaces the clock while shown. Our own soft silhouette, not the real artwork. */
-var pierArt=(function(){var g=new THREE.Group(),w=27.5/12,hh=43/12,t=.25/12,off=1/12;
- var c=document.createElement('canvas');c.width=512;c.height=800;var k=c.getContext('2d');
- var bg=k.createRadialGradient(256,400,60,256,400,520);bg.addColorStop(0,'#ffffff');bg.addColorStop(1,'#e9ecef');k.fillStyle=bg;k.fillRect(0,0,512,800);
- k.filter='blur(22px)';k.fillStyle='rgba(70,72,78,.85)';
- k.beginPath();k.ellipse(256,250,70,88,0,0,Math.PI*2);k.fill();                       /* head */
- k.beginPath();k.moveTo(150,360);k.quadraticCurveTo(256,320,362,360);k.lineTo(390,800);k.lineTo(122,800);k.closePath();k.fill(); /* shoulders, body */
- k.lineWidth=46;k.lineCap='round';k.strokeStyle='rgba(70,72,78,.8)';
- k.beginPath();k.moveTo(170,380);k.quadraticCurveTo(100,250,120,110);k.stroke();      /* left arm raised */
- k.beginPath();k.moveTo(342,380);k.quadraticCurveTo(412,250,392,110);k.stroke();      /* right arm raised */
- k.filter='blur(10px)';k.fillStyle='rgba(55,57,62,.9)';
- [[118,95],[394,95]].forEach(function(h){k.beginPath();k.ellipse(h[0],h[1],40,52,0,0,Math.PI*2);k.fill();}); /* hands on the glass */
- k.filter='none';k.fillStyle='rgba(255,255,255,.12)';k.fillRect(0,0,512,800);           /* frosted veil */
+/* Woman Shadow: our own drawing of the pose (a figure pressed behind frosted glass, right arm bent up, left hand flat on the glass,
+   hip pushed right, one knee forward). Canvas 640 x 1000 = 35 x 55 in. */
+function drawWoman(c){c.width=640;c.height=1000;var k=c.getContext('2d');
+ var bg=k.createRadialGradient(320,470,80,320,470,640);bg.addColorStop(0,'#ffffff');bg.addColorStop(1,'#eceef0');k.fillStyle=bg;k.fillRect(0,0,640,1000);
+ function col(a){return 'rgba(52,54,58,'+a+')';}
+ function st(pts,w,a,blur){k.filter='blur('+blur+'px)';k.strokeStyle=col(a);k.lineWidth=w;k.lineCap='round';k.lineJoin='round';
+  k.beginPath();k.moveTo(pts[0],pts[1]);for(var i=2;i<pts.length;i+=4)k.quadraticCurveTo(pts[i],pts[i+1],pts[i+2],pts[i+3]);k.stroke();}
+ function shape(pts,a,blur){k.filter='blur('+blur+'px)';k.fillStyle=col(a);k.beginPath();k.moveTo(pts[0],pts[1]);
+  for(var i=2;i<pts.length;i+=4)k.quadraticCurveTo(pts[i],pts[i+1],pts[i+2],pts[i+3]);k.closePath();k.fill();}
+ function hand(x,y,ang,s,a){k.save();k.translate(x,y);k.rotate(ang);k.scale(s,s);k.filter='blur(2.2px)';k.fillStyle=k.strokeStyle=col(a);
+  k.beginPath();k.ellipse(0,10,13,16,0,0,Math.PI*2);k.fill();k.lineCap='round';
+  [[-12,4,-34,-14,4],[-8,-4,-16,-40,4.2],[0,-6,1,-46,4.4],[7,-4,16,-40,4.2],[12,6,28,-8,3.8]].forEach(function(f){k.lineWidth=f[4]*2;k.beginPath();k.moveTo(f[0],f[1]);k.lineTo(f[2],f[3]);k.stroke();});
+  k.restore();}
+ function blob(p,a,blur){k.filter='blur('+blur+'px)';k.fillStyle=col(a);k.beginPath();var n=p.length,z=p[n-1];k.moveTo((z[0]+p[0][0])/2,(z[1]+p[0][1])/2);
+  for(var i=0;i<n;i++){var q=p[i],r=p[(i+1)%n];k.quadraticCurveTo(q[0],q[1],(q[0]+r[0])/2,(q[1]+r[1])/2);}k.closePath();k.fill();}
+ /* the whole figure, soft: down the right side (chest, waist, the hip pushed out, thigh to the knee, shin), then back up the left */
+ var body=[[318,168],[346,196],[372,280],[366,360],[344,420],[402,482],[414,536],[382,572],[300,616],[236,652],[246,742],[284,850],[302,940],
+  [282,948],[258,860],[222,760],[194,656],[214,618],[296,566],[304,480],[296,420],[286,340],[292,250],[300,196]];
+ blob(body,.42,20);
+ /* hip and thigh press against the glass, so they read sharper and darker */
+ blob([[340,440],[400,484],[412,536],[380,570],[300,614],[234,650],[204,640],[226,616],[300,568],[316,500]],.5,7);
+ /* head, furthest back */
+ k.filter='blur(26px)';k.fillStyle=col(.3);k.beginPath();k.ellipse(322,186,40,56,-.15,0,Math.PI*2);k.fill();
+ /* right arm: upper arm out to the elbow, forearm back up to the hand */
+ st([356,262, 440,256, 514,280],18,.5,8);st([514,280, 512,236, 456,186],15,.78,4);
+ /* left forearm, mostly hidden behind the chest */
+ st([296,356, 248,348, 200,336],16,.5,7);
+ /* hands flat on the glass: the sharpest marks */
+ hand(446,176,-.35,1.2,.8);hand(186,324,-.6,1.05,.78);
+ k.filter='none';k.fillStyle='rgba(255,255,255,.08)';k.fillRect(0,0,640,1000);}
+
+/* In vs. Out of My Control: our own type layout after the print (black acrylic, white type, a hand-drawn ring round IN MY CONTROL).
+   Canvas 1024 x 1536 = 40 x 60 in. */
+function drawControl(c){c.width=1024;c.height=1536;var g=c.getContext('2d'),W=1024,H=1536;
+ g.fillStyle='#0b0b0c';g.fillRect(0,0,W,H);g.fillStyle='#f4f4f2';g.strokeStyle='#f4f4f2';g.textBaseline='middle';
+ function t(s,u,v,px,wt,al){g.font=(wt||500)+' '+px+'px Helvetica,Arial,sans-serif';g.textAlign=al||'center';String(s).split('|').forEach(function(l,i){g.fillText(l,u*W,v*H+i*px*1.12);});}
+ t('OUT OF MY CONTROL',.5,.12,84,900);
+ /* the ring: a lumpy closed curve */
+ var p=[[.20,.36],[.30,.25],[.47,.215],[.66,.25],[.78,.33],[.90,.48],[.86,.63],[.66,.75],[.50,.775],[.38,.72],[.30,.60],[.19,.48]];
+ g.lineWidth=9;g.beginPath();
+ for(var i=0;i<p.length;i++){var a=p[i],b=p[(i+1)%p.length],m=[(a[0]+b[0])/2*W,(a[1]+b[1])/2*H];if(i===0){var z=p[p.length-1];g.moveTo((z[0]+a[0])/2*W,(z[1]+a[1])/2*H);}g.quadraticCurveTo(a[0]*W,a[1]*H,m[0],m[1]);}
+ g.closePath();g.stroke();
+ t('IN MY CONTROL',.55,.43,68,900);
+ [['my boundaries',.50,.29],['my response',.39,.335],['my energy',.71,.365],['the way I speak',.40,.49],['who I choose to|spend my time with',.70,.48],
+  ['my attitude',.42,.575],['processing emotions',.70,.58],['the way I treat others',.56,.645],['my self-talk',.54,.71]].forEach(function(r){t(r[0],r[1],r[2],34,500);});
+ [['others\u2019 opinion of me',.07,.165,'left'],['other people\u2019s|beliefs/behaviours',.62,.185,'left'],['the future',.07,.23,'left'],['outcomes',.93,.285,'right'],
+  ['the past',.95,.38,'right'],['aging',.05,.50,'left'],['the way|people|speak to|me',.05,.58,'left'],['time',.95,.66,'right'],
+  ['what others|say about me',.95,.73,'right'],['external events',.10,.835,'left'],['the way people|treat me',.55,.86,'left']].forEach(function(r){t(r[0],r[1],r[2],34,500,r[3]);});}
+/* owned (order 25947, Dec 10, 2026, delivered Dec 14): Insigne "Woman Shadow" tempered glass art, 35 x 55 x 0.25 in, floating mount 1 in off the pier, centre 5.2 ft up.
+   Shown with the Woman Shadow chip; it replaces the clock while shown. The face is our own drawing of the pose (drawWoman), not the seller's image. */
+var pierArt=(function(){var g=new THREE.Group(),w=35/12,hh=55/12,t=.25/12,off=1/12;
+ var c=document.createElement('canvas');drawWoman(c);
  var tex=new THREE.CanvasTexture(c);
  var gl=new THREE.Mesh(new THREE.BoxGeometry(t,hh,w),M(0xf4f6f7,{roughness:.1,metalness:.1}));gl.position.x=-(off+t/2);g.add(gl);
  var face=new THREE.Mesh(new THREE.PlaneGeometry(w,hh),new THREE.MeshStandardMaterial({map:tex,emissiveMap:tex,emissive:0x000000,roughness:.06,metalness:.12}));
@@ -388,26 +426,16 @@ col.push([X(818),Z(285),X(852),Z(325)]);cyl(835,305,.65,1.2,M(0x3b2e24,{roughnes
  var al=new THREE.PointLight(0xffd9a0,.25,6,2);al.position.set(end.x,end.y-.5,end.z);scene.add(al);})();
 
 /* owned (seen in the owner's tour video, 44-52 s): small dark walnut wall box on the wall behind the sofa, about 14 x 11 x 4 in, centre 5 ft up,
-   left of centre over the sofa's main run (x 444-474); it clears the print's left edge (x 486) by about 5.6 in */
+   left of centre over the sofa's main run (x 444-474); it clears the print's left edge (x 507) by about 15 in */
 box([444,75,474,75+(4/12)/S],11/12,M(0x3b2a1e,{roughness:.7}),5-11/24,false,'furn');
-/* owned (ordered Dec 3, 2026): "In vs. Out of My Control" print, Social Culture Art, 60 x 40 in acrylic glass, about 1 in deep.
-   Centred over the sofa's main run (x 420-680) on the wall behind it; bottom edge 10 in above the 2.8 ft sofa back. Face is our own abstract type, not the real artwork. */
-(function(){var cx=550,w=5/S,d=(1/12)/S,hh=40/12,y0=2.8+10/12,x0=cx-w/2,x1=cx+w/2;
+/* owned (order SC46119, ordered Dec 3, 2026, delivered Dec 15): "In vs. Out of My Control" print, Social Culture Art, 60 x 40 in acrylic glass, about 1 in deep.
+   A portrait design: 40 in wide, 60 in tall. Centred over the sofa's main run (x 420-680) on the wall behind it; bottom edge 8 in above the 2.8 ft sofa back,
+   which leaves about 4 in below the 8.8 ft ceiling. The face is our own type layout after the print (drawControl), not the seller's image. */
+(function(){var cx=550,wf=40/12,w=wf/S,d=(1/12)/S,hh=60/12,y0=2.8+8/12,x0=cx-w/2,x1=cx+w/2;
  box([x0,75,x1,75+d],hh,M(0x0d0d0f,{roughness:.2,metalness:.3}),y0,false,'furn');
- var c=document.createElement('canvas');c.width=1536;c.height=1024;var g=c.getContext('2d');
- var bg=g.createLinearGradient(0,0,1536,1024);bg.addColorStop(0,'#14161c');bg.addColorStop(1,'#262a33');g.fillStyle=bg;g.fillRect(0,0,1536,1024);
- g.textAlign='center';g.textBaseline='middle';
- g.fillStyle='rgba(255,255,255,.07)';g.font='800 150px Helvetica,Arial,sans-serif';
- for(var r=0;r<6;r++)g.fillText('OUT OF MY CONTROL OUT OF MY CONTROL',768+(r%2?-220:0),90+r*170);
- g.strokeStyle='#f2f0ea';g.lineWidth=14;g.beginPath();g.arc(768,520,330,0,Math.PI*2);g.stroke();
- g.fillStyle='#f2c230';g.beginPath();g.arc(768,520,305,0,Math.PI*2);g.fill();
- g.fillStyle='#111214';g.font='900 112px Helvetica,Arial,sans-serif';g.fillText('IN MY',768,450);g.fillText('CONTROL',768,565);
- g.font='600 30px Helvetica,Arial,sans-serif';g.fillText('MY EFFORT  ·  MY ATTITUDE  ·  MY WORDS',768,665);
- g.fillStyle='#f2f0ea';g.font='900 92px Helvetica,Arial,sans-serif';g.fillText('OUT OF MY CONTROL',768,95);
- g.font='600 34px Helvetica,Arial,sans-serif';g.fillStyle='#c9ccd3';
- [['THE PAST',230,330],['THE WEATHER',1300,320],['OTHER PEOPLE',220,760],['THE OUTCOME',1310,770],['OPINIONS',260,940],['THE NEWS',1280,945]].forEach(function(t){g.fillText(t[0],t[1],t[2]);});
+ var c=document.createElement('canvas');drawControl(c);
  var tex=new THREE.CanvasTexture(c);tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
- var b=.06,face=new THREE.Mesh(new THREE.PlaneGeometry(5-2*b,hh-2*b),new THREE.MeshStandardMaterial({map:tex,roughness:.08,metalness:.25}));
+ var b=.06,face=new THREE.Mesh(new THREE.PlaneGeometry(wf-2*b,hh-2*b),new THREE.MeshStandardMaterial({map:tex,roughness:.08,metalness:.25}));
  face.position.set(X(cx),y0+hh/2,Z(75+d)+.004);scene.add(face);})();
 
 /* ---------- base lighting ---------- */
@@ -433,7 +461,7 @@ function lamp(parent,x,y,z,dist){var l=new THREE.PointLight(0xffffff,0,dist,2);l
 function basic(){return new THREE.MeshBasicMaterial({color:0x777777});}
 
 /* A: Hue Signe gradient floor lamps against the wall behind the sofa */
-var signes=[[425,84],[640,84]] /* moved apart Dec 6 so their glow clears the acrylic print (x 486-614) and the owner's wall box (x 444-474) */.map(function(p,i){
+var signes=[[425,84],[640,84]] /* moved apart Dec 6 so their glow clears the acrylic print (x 507-593) and the owner's wall box (x 444-474) */.map(function(p,i){
   var x=X(p[0]),z=Z(p[1]),o={ph:i*.27};
   cyl(p[0],p[1],.3,.06,mWhite,0,gA);
   o.lo=cyl(p[0],p[1],.05,2.4,basic(),.06,gA);o.hi=cyl(p[0],p[1],.05,2.4,basic(),2.46,gA);
@@ -550,11 +578,11 @@ var stops=[
  {t:'Trees at the glass',cam:[480,370],look:[730,260,4.8],li:[
    [2,'Your ficus already stands in the window corner by the sofa, left of the clock pier. The corner right of the balcony door, by the TV wall, gets a 6 ft faux olive in a white planter (<b>$79.99</b>, Target). Each is lit from the floor in a saturated colour: the Sherwood Forest look.'],
    [2,'A third on the balcony, beside your egg chair and loveseat, glows through the glass and makes the room feel deeper.'],
-   [0,'Your Insigne Woman Shadow glass art (about 27.5 × 43 in) hangs on the window pier; the clock moves to another wall.','pier'],
+   [0,'Your Insigne <i>Woman Shadow</i> glass art (35 × 55 in, delivered Dec 14) hangs on the window pier; the clock moves to another wall.','pier'],
    [2,'Uplights: the Govee floor lamp and table lamp from today’s Target pickup.']]},
  {t:'The wall behind the sofa',cam:[540,345],look:[540,78,3.4],li:[
    [1,'Hue Signe gradient floor lamps in white stand against the long wall behind your sectional, opposite the TV, and wash it in colour. <b>$379.99</b> each; the recommended kit has one, the Full tier adds the second.'],
-   [0,'Your new 60 × 40 in acrylic print, <i>In vs. Out of My Control</i>, hangs centred over the sofa (ordered Dec 3, arriving in about 5–12 business days). Acrylic reflects, so keep lasers and the projector beam off it.'],
+   [0,'Your <i>In vs. Out of My Control</i> acrylic print (40 in wide, 60 in tall, delivered Dec 15) hangs centred over the sofa, 8 in above the sofa back. Acrylic reflects, so keep lasers and the projector beam off it.'],
    [0,'Your gold-base table lamp with the cream shade stays beside the sofa at the window end as warm fill, and your black arc lamp curves over the sofa.'],
    [1,'The Hue Bridge Pro runs every Hue light, the scenes and the music sync. <b>$149.99</b>.']]},
  {t:'Bedroom',cam:[585,478],look:[470,640,3.6],li:[
