@@ -1,0 +1,73 @@
+# Arriving lights: type, place and draft settings
+
+Draft, 2026-12-21. Nothing here is live. Spots are suggestions until Bryan confirms them. Control is what documents suggest, not tested on our units. Research sources are listed at the end.
+
+**Rule:** a new light stays out of `show_lights` until it passes its tests and Bryan says yes.
+
+## Overview
+
+| Name | Model | Type | Suggested spot | Control, likely | Job |
+|---|---|---|---|---|---|
+| Couch Lamp | Govee Floor Lamp 3 (H16B0) | Tall wall wash and glow, 17 sections, 2,100 lm | Behind the couch, aimed at the wall | One colour over Wi-Fi; sections unproven | Beat, gentle |
+| Left Window Lamp | Govee Floor Lamp 3 (H16B0) | Same | Left window corner, behind the tree, aimed up through the leaves | Same | Glow |
+| Right Window Lamp | Govee Floor Lamp 3 (H16B0) | Same | Right window corner, behind the tree | Same | Glow |
+| Star Projector | Govee Star Light Projector (H6093) | Ceiling projector: aurora and laser stars | Low and away from the couch, aimed straight up | On, off and brightness; parts unproven | Accent |
+| Spotlights | Govee Outdoor Spotlights 2, 4-pack (H7094) | 4 narrow uplights, up to 700 lm each | Balcony, at the outdoor tree | One colour for the set; per light unproven | Glow |
+| Vine Lights | 2 Twinkly Dots | String of small colour points | Curtain track and TV console | Live, through a small bridge we'd write | Glow, sparkle at big moments |
+| Mirror Ball | Eliminator M502EL, motor and 2 pin spots | Moving specks across the room | Dining side: floor pole, or the hook only with the building's OK | On and off by smart plug | Accent |
+| TV Strip | Govee RGBIC strip, 9.8 ft, already owned | Glow behind furniture | Behind the TV console | Not looked up yet | Glow |
+| Bedroom Projector | Govee Galaxy Light Projector 2 Pro (H609D) | Ceiling projector | Bedroom | Keep LAN Control off | Never in the show |
+
+## Draft settings
+
+`share` is how much of the part's brightness the lamp may use. Start low: the Table Lamp came in too bright and needed x 0.6. Tune `share` by eye after dark.
+
+```json
+{
+  "couch-lamp":        {"job": "beat",   "segments": 17, "share": 0.5, "floor": 0.05, "flips_max": 1.0, "dip": true,  "colours": "part"},
+  "left-window-lamp":  {"job": "glow",   "segments": 17, "share": 0.4, "floor": 0.05, "flips_max": 0.5, "swell_bars": 8, "colours": "part"},
+  "right-window-lamp": {"job": "glow",   "segments": 17, "share": 0.4, "floor": 0.05, "flips_max": 0.5, "swell_bars": 8, "swell_offset_bars": 4, "colours": "part"},
+  "star-projector":    {"job": "accent", "on": "big moments", "share": 0.3, "min_on_bars": 8, "colours": "own"},
+  "spotlights":        {"job": "glow",   "segments": 4,  "share": 0.3, "floor": 0.0,  "flips_max": 0.5, "colours": "part"},
+  "vine-lights":       {"job": "glow",   "segments": "read from the lights", "share": 0.3, "floor": 0.0, "flips_max": 0.5, "sparkle": "big moments"},
+  "mirror-ball":       {"job": "accent", "on": "big moments", "songs": ["Twitterpated"], "min_on_bars": 16}
+}
+```
+
+These names are a proposal. The helper doesn't read them yet.
+
+## Things to watch
+
+- **Three floor lamps at 2,100 lm each** can drown the others. Add them one at a time and re-check the balance each time.
+- **All lamps together** still share one limit: 3 flashes in any second.
+- **Star Projector laser:** one manual excerpt says Class 2, "do not stare into the beam". Check the unit's label. It must not reach eye level for someone lying on the couch or floor, or standing.
+- **Mirror Ball:** it turns once every 10 s whatever the song does. By our arithmetic about 10 specks a second could pass one point, close to the speed people find most flickery. Test it dim and short first. The motor holds about 5 lb.
+- **Spotlights:** the lamps are for outdoors, but the power adapter is marked indoor use only.
+- **Vine Lights:** LedFx doesn't support this model directly.
+
+## First test when each arrives
+
+| Light | Test | What the answer means |
+|---|---|---|
+| Floor Lamp 3 | LAN on, 17 sections, one red dot moving slowly | A dot: every section can move. One colour: whole lamp only |
+| Star Projector | Send on, brightness, then red | Shows which of aurora, stars and motors respond |
+| Spotlights | 4 sections: red, green, blue, white | Four colours: each can be set alone |
+| Vine Lights | Read the number of lights, then one moving point at rising speed | The fastest smooth speed |
+| Mirror Ball | Motor and pin spots switched separately, ten turns timed | Whether they need two plugs, and the plug's delay |
+| TV Strip | Same as Floor Lamp 3, after reading its model | Same |
+| Bedroom Projector | LAN off, then a network scan | It must not answer |
+
+Then the six-step test plan in `SPEC.md`, one light at a time.
+
+## Sources
+
+- Floor Lamp 3: [Govee](https://us.govee.com/products/govee-floor-lamp-3), [segment count](https://raw.githubusercontent.com/Galorhallen/govee-local-api/develop/SUPPORTED_DEVICES.md)
+- Local control of H16B0, H6093, H7094: [Home Assistant](https://www.home-assistant.io/integrations/govee_light_local/)
+- Star Projector: [Govee US](https://us.govee.com/products/govee-star-light-projector), laser class from an excerpt of a [manual copy](https://manuals.plus/govee/h6093-star-light-projector-aurora-manual), not opened
+- Spotlights: [Govee US](https://us.govee.com/products/govee-outdoor-spotlights-2), [Govee UK](https://uk.govee.com/products/govee-outdoor-spotlights-2)
+- Twinkly protocol: [xled](https://xled-docs.readthedocs.io/en/latest/protocol_details.html)
+- Mirror ball kit: [Markertek](https://markertek.com/product/AMDJ-M502EL)
+
+## Change log
+
+- 2026-12-21: first draft.
