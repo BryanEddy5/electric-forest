@@ -7,9 +7,15 @@ How the living room lamps follow each song on the album "Love Darts" by J Razz. 
 - [`specs/RECIPE.md`](specs/RECIPE.md): how to build the look for one song
 - [`specs/METRICS.md`](specs/METRICS.md): what we measure, the research, and each lamp's history
 - [`specs/songs/`](specs/songs/README.md): one spec per song, each with its issue
+- [`specs/lamps/`](specs/lamps/README.md): one spec per light
+- [`specs/LAMP-MODEL.md`](specs/LAMP-MODEL.md): lamp, layer, zone and position
 - [`specs/ARRIVING-LIGHTS.md`](specs/ARRIVING-LIGHTS.md): the lights still to join
 - [`specs/led-mapping-research.md`](specs/led-mapping-research.md): what each lamp's LEDs can do
 
 To change a look: edit the spec, add a change log line with the reason, then change the settings.
 
-This repo is public. Local addresses, delivery dates, keys, lyrics and private notes stay out of it. Some specs name files such as `choreo/love-darts.json`, `calib/` and `HANDOFF.md`; those are in the private working folder until the code moves here.
+This repo is public. Local addresses, delivery dates, keys, lyrics and private notes stay out of it. Some specs name files such as `choreo/love-darts.json`, `calib/` `CLAUDE.md` and `HANDOFF.md`; those are in the private working folder until the code moves here.
+
+Light names here are the show's names. The [placement guide](../guide/index.html) is the plan for what goes where; `SPEC.md` says what the show's lamps are called and where they stand today: Tree Lamp is guide item 7 (Lyra), Table Lamp is 8, Ceiling Light is 9 (Uplighter), TV Strip is 10, Star Projector is 11 and Mirror Ball is 13. The guide doesn't have the three Floor Lamp 3 units or the lamps' new spots yet.
+
+The Hue floor lamp is out of this show. `skill/electric-forest/SKILL.md` describes a separate setup that uses it; don't run both.

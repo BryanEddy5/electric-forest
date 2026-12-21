@@ -2,7 +2,7 @@
 
 For an agent. Taken from tuning Moon Over Tacoma on 2026-12-21. One song at a time. Input: a song with a file in `specs/songs/`. Output: an approved look, and a spec that says why it is that way.
 
-**Status:** draft. Proven on one part (1:24-1:50) of one song. Steps 7 and 8 have not been run yet.
+**Status:** draft. Proven on one part (1:24-1:50) of one song. Full plays have been watched in daylight only; step 8, after dark, has not been run.
 
 ## Roles
 

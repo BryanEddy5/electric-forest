@@ -61,6 +61,7 @@ None recorded here yet. Add: date, part, numbers, commands sent or light seen, p
 
 ## Open questions
 
+- How many drops are in the audio? The album notes say two, the Suno tags say three. Count them before setting the moves.
 - Do the colours and signature feel like this song?
 
 ## Change log

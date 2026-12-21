@@ -42,8 +42,8 @@ Bryan, 2026-12-21: "We we should think through some transitions, opening closing
 
 ### Beat drop
 - **When:** the downbeat where the bass returns.
-- **Do:** all lamps hit together at the song's lift. New colours arrive with the hit in heavy songs, or ease in over 2 s in flowing ones. Colour runs up from the base of the Tree Lamp. Then settle by 15% over 2 bars so the groove has room.
-- **After:** pulse on every downbeat in bouncy songs, every second one in heavy songs. Heavy songs go low between hits.
+- **Do:** the Tree Lamp and Ceiling Light hit together at the song's lift; the Table Lamp eases in over about 1 s. New colours arrive with the hit in heavy songs, or ease in over 2 s in flowing ones. Colour runs up from the base of the Tree Lamp. Then settle by 15% over 2 bars so the groove has room.
+- **After:** pulse on every downbeat in bouncy songs, every second one in heavy songs. Pulses stay under 10% (`SPEC.md`) until Bryan decides otherwise. Heavy songs go low between hits, never dark.
 - **Second drop:** same colours plus one accent. **Last drop:** full peak and every accent the song is allowed.
 - **Check:** lift target met; the last drop is the brightest; 3 flashes or fewer in any second for all lamps together.
 
@@ -82,7 +82,7 @@ Bryan, 2026-12-21: "We we should think through some transitions, opening closing
 | Dip | none | 1 beat, to half | 1 beat, to half | 2 beats to 1 bar, to a third |
 | Lift | up to 1.4x, eased over 1 bar | 1.7 to 2x | 1.8 to 2.2x | 2.5 to 3x |
 | New colours arrive | over 4 to 8 bars | over 2 s | over 1 bar | with the hit |
-| Beat pulses | none | small, downbeats | clear, downbeats | strong, every second downbeat |
+| Beat pulses, all under 10% for now | none | downbeats | every downbeat, *clearer if Bryan agrees* | every second downbeat, *stronger if Bryan agrees* |
 | Close | settles with the beat | eases over 2 to 4 bars | eases over 2 bars | last hit, short fade |
 
 Moon Over Tacoma is a flowing song that closes like a gentle one.

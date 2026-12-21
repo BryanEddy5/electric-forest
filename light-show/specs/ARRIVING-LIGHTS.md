@@ -28,8 +28,8 @@ Draft, 2026-12-21. Nothing here is live. Spots are suggestions until Bryan confi
   "left-window-lamp":  {"job": "glow",   "segments": 17, "share": 0.4, "floor": 0.05, "flips_max": 0.5, "swell_bars": 8, "colours": "part"},
   "right-window-lamp": {"job": "glow",   "segments": 17, "share": 0.4, "floor": 0.05, "flips_max": 0.5, "swell_bars": 8, "swell_offset_bars": 4, "colours": "part"},
   "star-projector":    {"job": "accent", "on": "big moments", "share": 0.3, "min_on_bars": 8, "colours": "own"},
-  "spotlights":        {"job": "glow",   "segments": 4,  "share": 0.3, "floor": 0.0,  "flips_max": 0.5, "colours": "part"},
-  "vine-lights":       {"job": "glow",   "segments": "read from the lights", "share": 0.3, "floor": 0.0, "flips_max": 0.5, "sparkle": "big moments"},
+  "spotlights":        {"job": "glow",   "segments": 4,  "share": 0.3, "floor": 0.05, "flips_max": 0.5, "colours": "part"},
+  "vine-lights":       {"job": "glow",   "segments": "read from the lights", "share": 0.3, "floor": 0.05, "flips_max": 0.5, "sparkle": "big moments"},
   "mirror-ball":       {"job": "accent", "on": "big moments", "songs": ["Twitterpated"], "min_on_bars": 16}
 }
 ```

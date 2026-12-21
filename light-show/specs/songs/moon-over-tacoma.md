@@ -69,7 +69,7 @@ Live settings on 2026-12-21, copied from `choreo/love-darts.json`. The config is
 |---|---|---|
 | Tree Lamp | steady glow 0.06, kept low so the lift reads | steady glow 0.38, sensitivity 0.3, blur 10, effect brightness 0.8 |
 | Ceiling Light | 0.6 of the part's brightness, movement 0.4, dip to 0.15; blue and cyan | full part brightness; rainbow from the downbeat |
-| Table Lamp | swell 0.35-0.45 over 4 bars | swell 0.40-0.60 over 4 bars, eases in over 1 s |
+| Table Lamp | swell 0.21-0.27 over 4 bars | swell 0.24-0.36 over 4 bars, eases in over 1 s. Both are after the x 0.6 cut |
 
 - The dip lasts about one beat (0.45 s).
 - The Ceiling Light's hit is sent 0.07 s early, so it lands with the Tree Lamp.
@@ -99,13 +99,13 @@ Part 1:24-1:50, 2026-12-21, 5 loops:
 | Ceiling Light | 0.38-0.50x | 2.82-3.62x | 0.02 | commands sent |
 | Table Lamp | none, by design | none, by design | 0.28 | commands sent |
 
-Flips are from the run before the 0.07 s lead was added. All pass. Bryan has approved the Tree Lamp and Ceiling Light alone; the three together have not been put to him yet.
+Flips are from the run before the 0.07 s lead was added. All pass. Bryan has approved the Tree Lamp and Ceiling Light alone. He has watched full plays of all three in daylight and given feedback (`METRICS.md`), but has not approved the full song. Still open: the Tree Lamp at the Peak and Final lift, 2.9 and 2.3 flips a second against an aim of 2.
 
 ## Open questions
 
 - Peak into Valley, the intro and the full song are still to be tuned.
 
-## Version 3 (2026-12-21, live from 2:50 PM)
+## Version 3 (2026-12-21, live from)
 
 Why, in Bryan's words after the first full play: "the baddie lamp (floor lamp) seems to have many hard transitions in color".
 

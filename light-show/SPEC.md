@@ -36,10 +36,11 @@ The camera resolves about 33 ms. Don't tune finer than one or two frames.
 
 A flip is a brightness change of 10% or more.
 
-- Hard limit, any lamp: 3 flips a second
+- **Whole room, all lamps together: 3 flashes in any one second at most.** A flash is one up and one down, so 2 flips
+- Hard limit, any one lamp: 3 flips a second
 - Tree Lamp and Ceiling Light: 2 a second or less
 - Table Lamp: 0.5 a second or less; it is always the calmest lamp
-- Beat pulses outside big moments: under 10%
+- Beat pulses outside big moments: under 10% in every song, until Bryan decides whether bouncy and heavy songs may pulse more
 
 ### Big moments (commands sent)
 
@@ -55,7 +56,7 @@ The Table Lamp has no dip and no hit. It eases in over about 1 s.
 
 - Each period of the song sets its own brightness; the live mood detector never does.
 - The lifts are the brightest periods. Breakdown and Valley are dimmer than the period before them.
-- No lamp in the show goes fully dark.
+- No lamp in the show goes fully dark, with two exceptions: the end of a soft song ("Endings"), and the silence just before a drop in the songs written with one (Magic, Butterflies and Bass, Heavy).
 - Outside big moments, brightness never moves more than 10 points in 100 ms.
 - Judge brightness levels after dark, by eye. The camera's exposure can't be locked, so it is not a brightness meter.
 
@@ -96,7 +97,9 @@ Check: brightness never rises during the ending; every fall starts within 50 ms 
 
 ## Lights
 
-Use these names everywhere: notes, messages to Bryan, LedFx display names. Left and right are as seen facing the TV. Positions as of 2026-12-21, 2:45 PM PT.
+This table says what the show's lamps are called and where they stand today. The placement guide stays the source for the planned layout and shopping; where the two differ, fix the guide.
+
+Use these names everywhere: notes, messages to Bryan, LedFx display names. Left and right are as seen facing the TV. Positions as of 2026-12-21.
 
 | Name | Model | Where it stands | Role | LedFx id |
 |---|---|---|---|---|
@@ -114,7 +117,7 @@ Old names, don't use: "Left Tree" (now Tree Lamp), "Uplighter" (now Ceiling Ligh
 
 ## LED maps (light seen by the couch camera)
 
-### Table Lamp, mapped 2026-12-21, 3:03 PM PT
+### Table Lamp, mapped 2026-12-21
 
 - Model H8022. 20 segments addressed (0-19), all light up, none dark, none an exact repeat. More than 20 was not tried, so 20 is a working count, not a proven one.
 - Order: 0 at the bottom, 19 at the top. The light climbs steadily as the number goes up.
@@ -124,6 +127,8 @@ Old names, don't use: "Left Tree" (now Tree Lamp), "Uplighter" (now Ceiling Ligh
 - The shade spreads each segment over about a third of the lamp's height.
 - Update limit: not measured. LedFx pixel_count is still 1.
 - Data, picture and script: `calib/map_table_1/` (`sheet.png`; `analyze.py` runs from that folder).
+
+Each light has its own spec in [`specs/lamps/`](specs/lamps/README.md).
 
 ## Lights arriving
 
@@ -161,3 +166,4 @@ Each song has its own spec in [`specs/songs/`](specs/songs/README.md). A song's 
 - 2026-12-21: soft songs dim slowly to a close (Bryan).
 - 2026-12-21: endings follow the beat and the song's own close, instead of one straight fade (Bryan).
 - 2026-12-21: arriving lights now have their own spec.
+- 2026-12-21: one spec per light added.

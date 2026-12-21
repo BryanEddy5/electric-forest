@@ -1,0 +1,62 @@
+# Couch Lamp
+
+**Status:** arriving. **Version:** 1
+
+Govee Floor Lamp 3 (H16B0). A 5 ft column of light. One of three.
+
+## Place
+
+- Suggested: behind the couch, aimed at the wall
+
+## Layers and zones
+
+Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is measured.
+
+| Layer | Zones | Where it lights | Control | Speed | Map |
+|---|---|---|---|---|---|
+| Column | 17, from a project list, unproven | wall and direct | one colour over the local network is likely; per zone is unproven | unknown | not mapped |
+
+## Job in the show
+
+- Beat, gentle
+
+## Not used yet
+
+- Everything: it has not arrived
+
+## Settings and limits
+
+- Up to 2,100 lumens, so start low
+- Added after the lamps before it have passed
+
+Draft settings:
+
+```json
+{"job": "beat", "segments": 17, "share": 0.5, "floor": 0.05, "flips_max": 1.0, "dip": true}
+```
+
+## Feedback and history
+
+- none yet
+
+Full history: [`METRICS.md`](../METRICS.md).
+
+## Tests before it is approved
+
+- [ ] Right light: a slow colour fade, and Bryan says which lamp moved
+- [ ] Control: colour, brightness and off, and it comes back after being unplugged
+- [ ] Zones: one at a time, dim, forward and backward; count, order, position
+- [ ] Speed: raise the update rate until it stutters
+- [ ] Alone on the loop: 5 loops against the limits above
+- [ ] With the approved lamps: balance, sync, and 3 flashes a second at most for all together
+- [ ] Stays out unless listed in `show_lights`, checked after a restart
+- [ ] Bryan, from the couch, after dark
+
+## Open questions
+
+- Can each zone be set live?
+- Does Bryan agree with the spot?
+
+## Change log
+
+- 2026-12-21, v1: first version.

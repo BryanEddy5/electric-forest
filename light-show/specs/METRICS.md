@@ -39,7 +39,7 @@ After a play, for each lamp: brightness, movement, colour. Each gets -2 (far too
 
 Feedback -> check the recording -> name the cause (confirmed or guess) -> write the prediction -> change one thing -> measure -> ask again. Record all of it below.
 
-## What the first full play showed (version 2, 2:44 PM, sent)
+## What the first full play showed (version 2, sent)
 
 Mean level by part. Quiet parts are dim by design; the Table Lamp was not.
 
@@ -60,7 +60,7 @@ Mean level by part. Quiet parts are dim by design; the Table Lamp was not.
 - It was 4 to 45 times the Tree Lamp in every quiet part.
 - Limits: the Ceiling Light's number is a command, not luminance, so don't compare it with the others. The Table Lamp is seen directly and the others mostly as reflected light, so equal numbers don't look equal.
 
-## What the second full play showed (version 3, 2:50 PM, sent; before the Table Lamp x 0.6)
+## What the second full play showed (version 3, sent; before the Table Lamp x 0.6)
 
 | Part | Tree Lamp | Table Lamp | Table / Tree | Ceiling Light (command) | Tree flips/s |
 |---|---|---|---|---|---|
@@ -82,21 +82,23 @@ Mean level by part. Quiet parts are dim by design; the Table Lamp was not.
 - Scene switches: 0 (version 2: 10).
 - Rows per lamp, part and play: `calib/plays.csv` (written by `calib/score_pass.py`).
 
-## Lamp history, 2026-12-21, times in PT
+## Lamp history, 2026-12-21
 
-| Time | Lamp | Change | Why | Feedback after |
+| Order | Lamp | Change | Why | Feedback after |
 |---|---|---|---|---|
-| 12:19 | all | movement size set per part, vocal range cut, smaller beat kicks | "It's flickering frequency and amplitude is too much" | "the table lamp is flickering a lot, high amplitude and frequency" |
-| 12:36 | Table | out of the music, dark blue, brightness 0.35 | table lamp flicker | "The table lamp doesn't appear to be doing anything" |
-| 1:03 | Table | daylight test: swell 0.55-1.0, cyan, blue, violet | looked off | "Yes, it looks good" |
-| 1:16 | Tree | lift sensitivity 0.5 to 0.4, blur 4 to 6 | flips 3.2 a second | not asked |
-| 1:21-1:28 | Tree | steady glow added, 0.06 before and 0.38 in the lift; sensitivity 0.3, blur 10 | went dark, weak lift | "Looks good" |
-| 1:36-1:44 | Ceiling | rise lowered to 0.6 of the part, own movement 0.4, dip 0.15 | lift too weak | "Yes, looks good" |
-| 2:25-2:29 | Ceiling | blue in quiet parts, rainbow at big moments | Bryan's pick | full play: "many hard transitions in color" |
-| 2:29 | Table | joins the show: 0.35-0.45 in the rise, 0.40-0.60 in the lift, default elsewhere | all three together | not asked for this version |
-| 2:33 | Ceiling | big moments sent 0.07 s early | up to 0.15 s late | none yet |
-| 2:50 | all | version 3: low glow for Tree in quiet parts, smooth colour, Table range per part (0.12-0.80) | full-play findings | Table: "The desk lamp seems a little bright", whole song |
-| 2:55 | Table | every part's swell range x 0.6 (score v3.1, config only, no restart) | "The desk lamp seems a little bright" (whole song); cause a guess: a lamp seen directly looks brighter than wall and ceiling light | "Looks better" (on v3 with the cut, in daylight): improvement, not final approval; prediction held |
+| 1 | all | movement size set per part, vocal range cut, smaller beat kicks | "It's flickering frequency and amplitude is too much" | "the table lamp is flickering a lot, high amplitude and frequency" |
+| 2 | Table | out of the music, dark blue, brightness 0.35 | table lamp flicker | "The table lamp doesn't appear to be doing anything" |
+| 3 | Table | daylight test: swell 0.55-1.0, cyan, blue, violet | looked off | "Yes, it looks good" |
+| 4 | Tree | lift sensitivity 0.5 to 0.4, blur 4 to 6 | flips 3.2 a second | not asked |
+| 5 | Tree | steady glow added, 0.06 before and 0.38 in the lift; sensitivity 0.3, blur 10 | went dark, weak lift | "Looks good" |
+| 6 | Ceiling | rise lowered to 0.6 of the part, own movement 0.4, dip 0.15 | lift too weak | "Yes, looks good" |
+| 7 | Ceiling | blue in quiet parts, rainbow at big moments | Bryan's pick | full play: "many hard transitions in color" |
+| 8 | Table | joins the show: 0.35-0.45 in the rise, 0.40-0.60 in the lift, default elsewhere | all three together | not asked for this version |
+| 9 | Ceiling | big moments sent 0.07 s early | up to 0.15 s late | none yet |
+| 10 | all | version 3: low glow for Tree in quiet parts, smooth colour, Table range per part (0.12-0.80) | full-play findings | Table: "The desk lamp seems a little bright", whole song |
+| 11 | Table | every part's swell range x 0.6 (score v3.1, config only, no restart) | "The desk lamp seems a little bright" (whole song); cause a guess: a lamp seen directly looks brighter than wall and ceiling light | "Looks better" (on v3 with the cut, in daylight): improvement, not final approval; prediction held |
+| 12 | Table | LedFx pixel_count 1 to 20, so each segment can have its own colour later; same effect, colours and swell range | LED map done; needed for climb and spiral | Prediction: no visible change, camera brightness on the lamp within 5% at a pinned level, Table / Tree balance unchanged. Result: light spilling beside the lamp and its reflection changed by about 1% or less at the switch (seen); the lamp itself is burnt out in the picture, so not measured there. Bryan: pending |
+| 13 | Table | test only, not in the song: slow gradient, climb, spiral (both ways) in blue and cyan at a steady 0.14; the other lamps keep following the song | find which movement reads from the couch | Prediction: gradient and climb read clearly as soft bands; the spiral reads as a slow side-to-side turn at best, one direction smoother. Result: pending |
 
 ## Balance target (first, to re-check after dark)
 

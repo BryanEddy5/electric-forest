@@ -8,7 +8,7 @@ Targets for this song only. The limits every song keeps are in [`SPEC.md`](../..
 
 Euphoric 2-step: magenta and lime skipping on the beat, two full drops with the second the biggest, soft-pad breakdown in between.
 
-**Signature:** The second drop is clearly the biggest.
+**Signature:** Each drop is bigger than the last.
 
 ## What the song was written to do
 
@@ -65,6 +65,7 @@ None recorded here yet. Add: date, part, numbers, commands sent or light seen, p
 
 ## Open questions
 
+- How many drops are in the audio? The album notes say two, the Suno tags say three. Count them before setting the moves.
 - Do the colours and signature feel like this song?
 
 ## Change log
