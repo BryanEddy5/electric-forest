@@ -758,6 +758,11 @@ document.getElementById('mfile').onchange=function(){var f=this.files&&this.file
 document.getElementById('vol').oninput=function(){if(mus.vol)mus.vol.gain.value=+this.value;};
 
 /* ---------- walking and looking ---------- */
+/* the collision boxes a point is inside */
+function hits(x,z){var o=[];for(var i=0;i<col.length;i++){var c=col[i];if(x>c[0]-R&&x<c[2]+R&&z>c[1]-R&&z<c[3]+R)o.push(i);}return o;}
+function inWorld(x,z){return x>X(60)&&x<X(900)&&z>Z(60)&&z<Z(900);}
+/* a point you may step to from a start that is already inside some boxes: in the world and in no other box */
+function freeFrom(x,z,start){return inWorld(x,z)&&hits(x,z).every(function(i){return start.indexOf(i)>=0;});}
 function free(x,z){for(var i=0;i<col.length;i++){var c=col[i];if(x>c[0]-R&&x<c[2]+R&&z>c[1]-R&&z<c[3]+R)return false;}
   return x>X(60)&&x<X(900)&&z>Z(60)&&z<Z(900);}
 var keys={},joy={x:0,y:0};
@@ -785,8 +790,8 @@ function walk(dt){
   state.fly=null;
   var sp=6.5*dt,sn=Math.sin(state.ry),cs=Math.cos(state.ry),nx=state.x+(-sn*f+cs*s)*sp,nz=state.z+(-cs*f-sn*s)*sp;
   /* a stop can start inside furniture (on the sofa, at the table): let the first steps walk out of it */
-  var stuck=!free(state.x,state.z),ox=state.x,oz=state.z;
-  if(stuck||free(nx,state.z))state.x=nx;if(stuck||free(state.x,nz))state.z=nz;
+  var start=hits(state.x,state.z),ox=state.x,oz=state.z;
+  if(freeFrom(nx,state.z,start))state.x=nx;if(freeFrom(state.x,nz,start))state.z=nz;
   if(state.x!==ox||state.z!==oz)state.walked=true;
 }
 
@@ -918,7 +923,7 @@ function listen(dt){if(!mus.on)return null;
   if(s&&typeof s.ph==='number'){mus.ph=s.ph;document.getElementById('bpm').textContent='88 BPM, your sync';}}catch(_){}})();
 
 /* ---------- the light show ---------- */
-/* the five scenes from the setup note (Electric Forest Setup, section 3), colours as listed there; the Govee star projector stands in
+/* the four scenes from the setup note (Electric Forest Setup, section 3), colours as listed there; the Govee star projector stands in
    for the BlissLights the note names, which were skipped */
 var PAL={
  dusk:{hue:[0x008080],gov:[0x0B6623],lan:[0xFFB000]},                                                             /* Sherwood Dusk: static, about 40% */
