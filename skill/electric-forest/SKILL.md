@@ -1,11 +1,15 @@
 ---
 name: electric-forest
-description: Work on the Electric Forest apartment light setup: apply the Hue scenes to the Hue Bridge, load the Google Home themes, and keep the placement guide (claude.ai artifact), its copy in this repo and the 3D walkthrough in step. Use when asked to change a light, an item, a scene or a theme for Electric Forest, to refresh the guide or the walkthrough, or to set up the scenes on the bridge.
+description: Work on the Electric Forest apartment light setup: apply the Hue scenes to the Hue Bridge, load the Google Home themes, and keep the placement guide (claude.ai artifact), its copy in this repo and the 3D walkthrough in step. Use when asked to change a light, an item, a scene or a theme for Electric Forest, to refresh the guide or the walkthrough, to set up the scenes on the bridge, to play music on the 1 Home Jams speaker from any device, or to make the lights follow the music.
 ---
 
 # Electric Forest
 
 Everything lives in the public repo `bryaneddy5/electric-forest` (default branch `gh-pages`, served at https://bryaneddy5.github.io/electric-forest/). Keep order numbers, the address, LAN IPs, MAC addresses, serials and keys out of it: it is public.
+
+**Light process** (Bryan, 2026-12-20: "We can skunk works this. It's just a personal project"). Move fast: a branch and PR into `gh-pages`, merged by the author as soon as the tests pass. No reviewer or architect agents, no ADRs, no stacked-PR ceremony. The public-repo rule above still holds.
+
+**Runs from Bryan's iPhone or either MacBook** (Bryan, 2026-12-20: "run from my iphone or macbooks"). Every step works from the iPhone or from either MacBook, whichever is at hand: play from any Spotify device, set up the speaker in that device's Bluetooth settings, and drive the lights from the Hue and Govee iPhone apps or from the bridge's local API with this repo's scripts. No step may need one particular computer, so no tool that syncs only one computer's audio (the Hue Sync desktop app). Known gap: the Hue app's Spotify sync starts only from the iPhone app; a MacBook can't start it yet.
 
 ## Where things are
 
@@ -28,10 +32,10 @@ Everything lives in the public repo `bryaneddy5/electric-forest` (default branch
 
 ## Apply the Hue scenes
 
-The app key is in 1Password, item "Hue Bridge local API key (Electric Forest)" in the vault Personal AI Access. Read it by reference only:
+The app key is in 1Password, in the vault Personal AI Access, referenced by its item ID. Read it by reference only:
 
 ```
-python3 ~/repos/claude-os/scripts/secret.py run --env "HUE_KEY=op://Personal AI Access/Hue Bridge local API key (Electric Forest)/credential" -- python3 scripts/hue_apply.py --dry-run
+python3 ~/repos/claude-os/scripts/secret.py run --env "HUE_KEY=op://Personal AI Access/eyoxehdmhko3ynjcsbb3ayaioa/credential" -- python3 scripts/hue_apply.py --dry-run
 ```
 
 Drop `--dry-run` to write the scenes; add `--scene electric-forest` for one scene and `--activate electric-forest` to turn it on. The bridge is found by mDNS; pass `--bridge <host>` if that fails, and never write the address into the repo.
@@ -46,6 +50,24 @@ Name the lights in the Hue app first: `TV Halo Left`, `TV Halo Right`, `Signe`, 
 4. Test each phrase ("Hey Google, Sherwood Dusk", and the rest).
 
 The scripts name one `Signe` and one `Lanterns` device, as the themes note does. Signe 2 and the five Hue Go lanterns need a group that syncs under those names, or their own lines under `devices:` in every script; until then the Google Home themes, All Off included, miss them. Update the themes note first, then copy the scripts again.
+
+## Play music on the speaker
+
+The apartment speaker is the Bluetooth speaker "1 Home Jams". Any phone or computer can play to it.
+
+1. Pair the device that plays the music with the speaker in that device's own Bluetooth settings (iPhone or MacBook alike), and pick the speaker as the sound output there.
+2. Play from Spotify on that device. The Spotify device is the phone or computer; the speaker gets its audio over Bluetooth.
+3. Volume: the speaker keeps its own level and drifts out of sync with the source's. Set the speaker itself to about 80 to 100% once, change the volume only on the source after that, and keep one source connected at a time.
+
+## Make the lights follow the music
+
+Both halves react to the music whichever device plays it:
+
+- **Hue:** Spotify sync, started from the Hue iPhone app. It follows Spotify's track analysis through Spotify's cloud, so it works with any Spotify device. The bridge has a music Entertainment area named "Electric Forest" (created 2026-12-20). Today it holds only the Signe gradient floor lamp ("Right Tree"): the bridge's other light ("Lamp") is a white-only bulb, which can't join. Add each Play bar and other colour light to the area in the Hue app (Settings, Entertainment areas) once it's paired.
+  - Start it: Hue app, Sync, link Spotify the first time (free Spotify works), choose the "Electric Forest" area, Start sync.
+  - Bluetooth delays the speaker by about 0.2 seconds; move the sync's latency slider until the lights hit with the beat.
+- **Govee:** each Govee light listens through its own microphone, so it follows whatever the speaker plays. In the Govee Home iPhone app, put the group in Music mode and turn the sensitivity up. Keep the lamps within a few metres of the speaker.
+- Agents can't start either sync: both run only from their apps.
 
 ## Tests
 
