@@ -36,6 +36,8 @@ Drop `--dry-run` to write them. `--scene <name>` picks one scene; `--activate <n
 
 Paste each file in `google-home/` into the Script Editor at home.google.com (Automations, Add new), Validate and Save. The Script Editor needs Google Home Public Preview. Device names must match the themes note exactly.
 
+The scripts are copied as-is from the themes note, which names one `Signe` and one `Lanterns` device. With the second Signe and five Hue Go lanterns, either group them so one device of each name syncs to Google Home, or add `Signe 2` and each lantern name under `devices:` in every script (the note's own workaround). Until then, the Google Home themes, All Off included, don't reach Signe 2 or the lanterns; the Hue scenes do.
+
 ## Keep out of this repo
 
 It is public: no order numbers, address or unit, LAN IP or MAC addresses, device serials or keys.

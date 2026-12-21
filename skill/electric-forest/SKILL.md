@@ -45,6 +45,8 @@ Name the lights in the Hue app first: `TV Halo Left`, `TV Halo Right`, `Signe`, 
 3. Fix any flagged device from the auto-complete list. Names must match the themes note letter for letter.
 4. Test each phrase ("Hey Google, Sherwood Dusk", and the rest).
 
+The scripts name one `Signe` and one `Lanterns` device, as the themes note does. Signe 2 and the five Hue Go lanterns need a group that syncs under those names, or their own lines under `devices:` in every script; until then the Google Home themes, All Off included, miss them. Update the themes note first, then copy the scripts again.
+
 ## Tests
 
 ```

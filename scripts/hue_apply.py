@@ -16,13 +16,19 @@ the 1Password reference and never prints the value:
 Flags:
     --scene SLUG     only this scene (repeatable); default every file in scenes/
     --bridge HOST    bridge address; default: discover it with mDNS
-    --dry-run        print what would be sent and send nothing (works without a bridge or key:
-                     then it prints the plan by light name)
+    --dry-run        change nothing: with HUE_KEY set it still reads the bridge's lights, rooms and scenes,
+                     then prints each write it would make; with no key it prints the plan by light name
     --activate SLUG  after writing, turn this scene on
+    --insecure       skip the bridge certificate pin (see below)
+
+TLS: the bridge's certificate is signed by Signify's own CA, which this script doesn't ship. On first
+contact it records the certificate's SHA-256 in ~/.config/electric-forest/ (outside the repo) and from
+then on refuses a bridge whose certificate differs, so the key only goes to the bridge it met first.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 import os
@@ -33,12 +39,14 @@ import ssl
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 log = logging.getLogger("hue_apply")
 ROOT = Path(__file__).resolve().parent.parent
 SCENES = ROOT / "scenes"
+PIN_DIR = Path.home() / ".config" / "electric-forest"
 
 
 # ---------- colour ----------
@@ -109,33 +117,54 @@ def discover_bridge(timeout: float = 4.0) -> str:
     """Find the bridge with mDNS (_hue._tcp) using macOS dns-sd; returns an address, or exits."""
     if not shutil.which("dns-sd"):
         raise SystemExit("no --bridge given and dns-sd (macOS mDNS) is not available: pass --bridge")
-    names = _dns_sd_lines(["dns-sd", "-B", "_hue._tcp", "local."], timeout, r"\s_hue\._tcp\.\s+(.+)$")
+    names = parse_browse(_dns_sd(["dns-sd", "-B", "_hue._tcp", "local."], timeout))
     if not names:
         raise SystemExit("no Hue Bridge answered mDNS (_hue._tcp): pass --bridge")
-    hosts = _dns_sd_lines(["dns-sd", "-L", names[0].strip(), "_hue._tcp", "local."], timeout, r"can be reached at (\S+?)\.?:\d+")
+    hosts = parse_lookup(_dns_sd(["dns-sd", "-L", names[0], "_hue._tcp", "local."], timeout))
     if not hosts:
-        raise SystemExit(f"found {names[0].strip()!r} but could not resolve it: pass --bridge")
+        raise SystemExit(f"found {names[0]!r} but could not resolve it: pass --bridge")
     return socket.gethostbyname(hosts[0])
 
 
-def _dns_sd_lines(cmd: list[str], timeout: float, pattern: str) -> list[str]:
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
-    found: list[str] = []
-    end = time.monotonic() + timeout
+def _dns_sd(cmd: list[str], timeout: float) -> str:
+    """dns-sd keeps running; run it for `timeout` seconds and return what it printed."""
     try:
-        os.set_blocking(proc.stdout.fileno(), False)
-        buf = ""
-        while time.monotonic() < end and not found:
-            chunk = proc.stdout.read() or ""
-            buf += chunk
-            for line in buf.splitlines():
-                m = re.search(pattern, line)
-                if m:
-                    found.append(m.group(1))
-            time.sleep(0.2)
-    finally:
-        proc.kill()
-    return found
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout).stdout
+    except subprocess.TimeoutExpired as e:
+        out = e.stdout or ""
+    return out.decode() if isinstance(out, bytes) else out
+
+
+def parse_browse(text: str) -> list[str]:
+    """Instance names from `dns-sd -B _hue._tcp` output ("... Add ... local. _hue._tcp. Hue Bridge - 1A2B3C")."""
+    return [m.group(1).strip() for m in re.finditer(r"\bAdd\b.*?_hue\._tcp\.\s+(.+)$", text, re.M)]
+
+
+def parse_lookup(text: str) -> list[str]:
+    """Host names from `dns-sd -L` output ("... can be reached at ecb5fa1a2b3c.local.:443 ...")."""
+    return [m.group(1) for m in re.finditer(r"can be reached at (\S+?)\.?:\d+", text)]
+
+
+def cert_sha256(host: str) -> str:
+    pem = ssl.get_server_certificate((host, 443), timeout=10)
+    return hashlib.sha256(ssl.PEM_cert_to_DER_cert(pem)).hexdigest()
+
+
+def check_pin(host: str, insecure: bool) -> None:
+    """Trust on first use: record the bridge certificate's fingerprint, then refuse a different one."""
+    if insecure:
+        log.warning("warning: --insecure: not checking the bridge certificate")
+        return
+    fp = cert_sha256(host)
+    pin = PIN_DIR / ("bridge-" + re.sub(r"[^A-Za-z0-9.-]", "_", host) + ".sha256")
+    if pin.exists():
+        if pin.read_text().strip() != fp:
+            raise SystemExit(f"the bridge at {host} has a different certificate than the one first seen ({pin}); "
+                             "if the bridge was replaced or reset, delete that file and run again")
+        return
+    PIN_DIR.mkdir(parents=True, exist_ok=True)
+    pin.write_text(fp + "\n")
+    log.info("first contact with %s: certificate SHA-256 %s recorded in %s", host, fp, pin)
 
 
 class Bridge:
@@ -151,8 +180,18 @@ class Bridge:
     def call(self, method: str, path: str, body: dict | None = None) -> dict:
         req = urllib.request.Request(self.base + path, method=method, headers={"hue-application-key": self.key, "Content-Type": "application/json"},
                                      data=json.dumps(body).encode() if body is not None else None)
-        with urllib.request.urlopen(req, context=self.ctx, timeout=10) as r:
-            out = json.loads(r.read() or b"{}")
+        try:
+            with urllib.request.urlopen(req, context=self.ctx, timeout=10) as r:
+                out = json.loads(r.read() or b"{}")
+        except urllib.error.HTTPError as e:
+            try:
+                errors = [x.get("description") for x in json.loads(e.read() or b"{}").get("errors", [])]
+            except ValueError:
+                errors = []
+            hint = " (is HUE_KEY the right app key for this bridge?)" if e.code in (401, 403) else ""
+            raise SystemExit(f"{method} {path}: HTTP {e.code} {'; '.join(filter(None, errors))}{hint}") from e
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            raise SystemExit(f"{method} {path}: could not reach the bridge: {e}") from e
         if out.get("errors"):
             raise RuntimeError(f"{method} {path}: {out['errors']}")
         return out
@@ -166,11 +205,14 @@ def plan_scene(scene: dict, lights: list[dict], rooms: list[dict]) -> tuple[str,
     room = next((r for r in rooms if r["metadata"]["name"].lower() == scene["room"].lower()), None)
     if not room:
         raise SystemExit(f"no room named {scene['room']!r} on the bridge (rooms: {', '.join(r['metadata']['name'] for r in rooms)})")
+    # a Hue scene can only hold lights in its own room: a light belongs to the room when its device is a child of it
+    in_room = {c["rid"] for c in room.get("children", [])}
+    lights = [l for l in lights if l.get("owner", {}).get("rid") in in_room]
     actions, warnings = [], []
     for t in scene["targets"]:
         hit = [l for l in lights if matches(t, l["metadata"]["name"])]
         if not hit:
-            warnings.append(f"{scene['hue_scene']}: no light named {t.get('match', 'exact')} {t['names']}")
+            warnings.append(f"{scene['hue_scene']}: no light in {scene['room']!r} named {t.get('match', 'exact')} {t['names']}")
         for l in hit:
             actions.append({"target": {"rid": l["id"], "rtype": "light"}, "action": fit_action(light_action(t), l)})
     return room["id"], actions, warnings
@@ -182,10 +224,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--bridge", help="bridge address; default: mDNS discovery")
     ap.add_argument("--dry-run", action="store_true", help="print what would be sent; send nothing")
     ap.add_argument("--activate", help="turn this scene on after writing")
+    ap.add_argument("--insecure", action="store_true", help="skip the bridge certificate pin")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
     scenes = load_scenes(args.scene)
+    if args.activate and args.activate not in scenes:
+        raise SystemExit(f"--activate {args.activate}: not among the scenes being written ({', '.join(scenes)})")
     key = os.environ.get("HUE_KEY")
     if args.dry_run and not key:
         log.info("dry run with no HUE_KEY: the plan by light name, nothing sent")
@@ -193,11 +238,15 @@ def main(argv: list[str] | None = None) -> int:
             log.info("%s -> Hue scene %r in %r", slug, s["hue_scene"], s["room"])
             for t in s["targets"]:
                 log.info("  %s %s: %s", t.get("match", "exact"), t["names"], json.dumps(light_action(t)))
+        if args.activate:
+            log.info("would turn on %r", scenes[args.activate]["hue_scene"])
         return 0
     if not key:
         raise SystemExit("HUE_KEY is not set: run this through secret.py run --env HUE_KEY=op://... (see --help)")
 
-    bridge = Bridge(args.bridge or discover_bridge(), key)
+    host = args.bridge or discover_bridge()
+    check_pin(host, args.insecure)
+    bridge = Bridge(host, key)
     lights, rooms, existing = bridge.get("light"), bridge.get("room"), bridge.get("scene")
     status = 0
     for slug, s in scenes.items():
@@ -212,6 +261,8 @@ def main(argv: list[str] | None = None) -> int:
             method, path, body = "POST", "/scene", {"type": "scene", "metadata": {"name": s["hue_scene"]}, "group": {"rid": room_id, "rtype": "room"}, "actions": actions}
         if args.dry_run:
             log.info("%s %s\n%s", method, path, json.dumps(body, indent=2))
+            if args.activate == slug:
+                log.info("would turn on %r", s["hue_scene"])
             continue
         out = bridge.call(method, path, body)
         log.info("%s %r (%d lights)", "updated" if old else "created", s["hue_scene"], len(actions))
