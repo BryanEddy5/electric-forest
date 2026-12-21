@@ -95,8 +95,20 @@ body.ctl #pick{display:block}
 #spdock{position:fixed;right:0;bottom:0;width:300px;height:80px;opacity:.001;pointer-events:none;z-index:15}
 body.ctl #spdock{left:50%;right:auto;bottom:16px;width:min(360px,calc(100vw - 32px));transform:translateX(-50%);opacity:1;pointer-events:auto;border-radius:12px;overflow:hidden}
 #bar{position:fixed;top:12px;right:16px;display:flex;gap:8px;z-index:20}
-#bar button{border-radius:999px;padding:7px 14px;font-size:13px}
+#bar button,#guidebtn{border-radius:999px;padding:7px 14px;font-size:13px}
+#guidebtn{color:var(--text);border:1px solid var(--line);text-decoration:none;display:inline-flex;align-items:center;background:var(--panel)}
+#guidebtn:hover{border-color:rgba(255,255,255,.4)}
+#guidebtn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#card li a{color:var(--teal);font-weight:600}
+@media (max-width:720px){#bar{left:16px;flex-wrap:wrap;justify-content:flex-end}#pick{margin-top:92px}}
 #card:not(.open) ul{display:none}
+/* name labels: the map grows so every label stays readable; the 3D view from above gets them too */
+#tags{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+body.tags #tags{display:block}
+body.tags #mapbox{transform:none;opacity:1}
+body.tags #map{width:min(440px,38vw);height:calc(min(440px,38vw)*172/176)}
+@media (max-width:720px){body.tags #map{width:min(420px,calc(100vw - 36px));height:calc(min(420px,calc(100vw - 36px))*172/176)}}
+body.bare #tags{display:none!important}
 #card:not(.open) h2{margin-bottom:0}
 #card{width:min(380px,calc(100% - 32px))}
 #legend{display:none}
@@ -109,9 +121,10 @@ body.bare #top,body.bare #card,body.bare #mapbox,body.bare #bar{display:none!imp
 <button id="go" hidden aria-label="Start the music"><span>&#9654; Tap anywhere to start the music</span></button>
 <canvas id="gl" aria-label="3D view of the apartment"></canvas>
 <div id="vig" aria-hidden="true"></div>
+<canvas id="tags" aria-hidden="true"></canvas>
 
 <div id="spdock"><div id="spembed"></div></div>
-<div id="bar"><button id="np" aria-pressed="false">&#9654; we stayed up all night</button><button id="ctlbtn" aria-expanded="false">Controls</button></div>
+<div id="bar"><button id="np" aria-pressed="false">&#9654; we stayed up all night</button><a id="guidebtn" href="guide.html">Install guide</a><button id="tagbtn" aria-pressed="false">Labels</button><button id="ctlbtn" aria-expanded="false">Controls</button></div>
 <div id="top">
   <div id="name" class="panel">
     <h1>Electric Forest</h1>
@@ -263,14 +276,20 @@ col.push([X(495),Z(232),X(580),Z(272)]);
 box([505,240,525,266],1.25,mBlack,0,false);box([548,236,570,262],1.25,mBlack,0,false);
 (function(){var g=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.06,40),new THREE.MeshStandardMaterial({color:0xbfe0e8,transparent:true,opacity:.35,roughness:.05,metalness:.1,depthWrite:false}));
  g.scale.set(1.75,1,.95);g.rotation.y=.18;g.position.set(X(537),1.28,Z(252));scene.add(g);})();plan.push({c:[537,252,32],k:'furn'});
-/* owned: TV, wall-mounted on the wall shared with the bedroom, toward the window end between the two doorways; dark wood rack under it */
-box([502,429,594,445],2.0,M(0x3a2a1f,{roughness:.8}),0,true,'furn');
-var tv=box([490,441,604,444],2.5,mBlack,3.3,false);
-/* owned: Sony HT-S400 soundbar, 35.5 x 3.5 x 2.63 in (76 x 7.5 px), on the rack's top shelf under the TV, between the Hue bar spots */
-box([510,430,586,437.5],.219,mBlack,2.0,false);
-/* owned: Sony HT-S400 wireless subwoofer, black, 7.63 W x 15.75 D x 15.25 H in (16.3 x 33.7 px), on the floor right of the rack as you face the TV (the lower-x side), against the wall;
-   hidden in setup C, where the KEF tower and KC92 take its place */
-var sonySub=box([485.2,411.3,501.5,445],1.271,mBlack,0,false);
+/* owned: TV, wall-mounted on the wall shared with the bedroom, toward the window end between the two doorways, standing a little off the wall on its mount */
+var tv=box([490,436,604,439],2.5,mBlack,3.3,false);
+/* owned (from a photo of the room): an open dark wood etagere under the TV, narrower than it: four thin dark shelves held by curved side rails
+   that bow outward at the bottom, so you see through it to the wall. Top shelf at 3 ft, just under the TV. */
+(function(){var wood=M(0x3a2a1f,{roughness:.7}),shelf=M(0x16130f,{roughness:.8}),x0=506,x1=590;
+ [[x0,-1],[x1,1]].forEach(function(e){[431,443].forEach(function(py){
+   var c=new THREE.CatmullRomCurve3([[e[0]+e[1]*7,0],[e[0]+e[1]*3.2,.9],[e[0]+e[1]*.8,1.9],[e[0],3.0]].map(function(q){return new THREE.Vector3(X(q[0]),q[1],Z(py));}));
+   scene.add(new THREE.Mesh(new THREE.TubeGeometry(c,20,.045,8,false),wood));});});
+ [.3,1.2,2.1,2.94].forEach(function(y){box([x0-1,430,x1+1,444],.06,shelf,y,false);});
+ /* gear on the lower shelves */
+ box([514,433,540,442],.22,mBlack,1.26,false);box([552,434,572,442],.34,M(0x2a2b30),.36,false);box([576,435,584,442],.5,M(0x5a4636),.36,false);
+ col.push([X(x0-7),Z(429),X(x1+7),Z(445)]);plan.push({r:[x0-4,429,x1+4,445],k:'furn'});})();
+/* owned: Sony HT-S400 soundbar, 35.5 x 3.5 x 2.63 in (76 x 7.5 px), on the stand's third shelf, under the top shelf that holds the lights */
+box([510,431,586,438.5],.219,mBlack,2.16,false);
 /* owned: dark grey L-shaped sectional, back on the opposite long wall facing the TV, return at the window end */
 box([420,93,680,138],1.5,mSofa,0,true,'furn');box([420,78,680,93],2.8,mSofa,0,true,'furn');box([620,138,680,232],1.5,mSofa,0,true,'furn');
 box([420,93,433,138],2.1,mSofa,0,false);box([620,219,680,232],2.1,mSofa,0,false);
@@ -428,6 +447,7 @@ col.push([X(818),Z(285),X(852),Z(325)]);cyl(835,305,.65,1.2,M(0x3b2e24,{roughnes
 /* owned: the dark wood Wi-Fi and router box on the wall behind the sofa, about 14 x 11 x 4 in (tour video, 78 s, seen square-on).
    It sits near the window end, over the sofa's main run just before the corner (x 596-626), bottom edge about 11 in above the sofa back (centre 4.2 ft). */
 box([596,75,626,75+(4/12)/S],11/12,M(0x3b2a1e,{roughness:.7}),4.2-11/24,false,'furn');
+dots.push({p:[611,84],t:1,n:'BRIDGE',h:4.2}); /* the Hue Bridge Pro sits by the Wi-Fi box */
 /* owned (order SC46119, ordered Dec 3, 2026, delivered Dec 15): "In vs. Out of My Control" print, Social Culture Art, 60 x 40 in acrylic glass, about 1 in deep.
    A portrait design: 40 in wide, 60 in tall. Over the sofa's main run (x 420-680) on the wall behind it, shifted left of the Wi-Fi box so the two sit about 10 in apart (print x 487-573); bottom edge 8 in above the 2.8 ft sofa back,
    which leaves about 4 in below the 8.8 ft ceiling. The face is our own type layout after the print (drawControl), not the seller's image. */
@@ -467,11 +487,11 @@ var signes=[[425,84],[640,84]] /* moved apart Dec 6 so their glow clears the acr
   o.lo=cyl(p[0],p[1],.05,2.4,basic(),.06,gA);o.hi=cyl(p[0],p[1],.05,2.4,basic(),2.46,gA);
   o.l1=lamp(gA,x,1.5,z+.5,12);o.l2=lamp(gA,x,4.2,z+.5,12);
   o.g1=glow(x,1.4,z+.1,1.5,3,gA);o.g2=glow(x,3.8,z+.1,1.5,3,gA);
-  dots.push({p:p,t:1});return o;});
-/* A: Hue Play bars on the bench at the ends of the TV */
-var bars=[[506,437],[590,437]].map(function(p,i){
-  var o={ph:.5+i*.2};o.m=box([p[0]-3,p[1]-2,p[0]+3,p[1]+2],.85,basic(),2,false,null,gA);
-  o.l=lamp(gA,X(p[0]),3.3,Z(p[1])-.5,10);o.g=glow(X(p[0]),2.9,Z(p[1])-.1,2.2,3.4,gA);dots.push({p:p,t:1});return o;});
+  dots.push({p:p,t:1,n:'SIGNE '+(i+1),h:3});return o;});
+/* A: Hue Play bars on the stand's top shelf, tucked behind the TV at each side, aimed up the wall */
+var bars=[[513,442],[583,442]].map(function(p,i){
+  var o={ph:.5+i*.2};o.m=box([p[0]-3,p[1]-2,p[0]+3,p[1]+2],.85,basic(),3.0,false,null,gA);
+  o.l=lamp(gA,X(p[0]),3.9,Z(p[1])-.4,10);o.g=glow(X(p[0]),4.2,Z(p[1])+.05,2.2,3.6,gA);dots.push({p:p,t:1,n:i===0?'PLAY R':'PLAY L',h:3.4});return o;}); /* left and right as seen from the sofa */
 /* A: star field, nebula and laser points on the ceiling */
 function field(rect,n,size,colr,drop){
   var x0=X(rect[0])+.2,x1=X(rect[2])-.2,z0=Z(rect[1])+.2,z1=Z(rect[3])-.2,pos=new Float32Array(n*3);
@@ -490,8 +510,8 @@ function neb(px,py,size,colr){var m=new THREE.Mesh(new THREE.PlaneGeometry(size,
   m.rotation.x=Math.PI/2;m.position.set(X(px),H-.06,Z(py));m.userData={x:X(px),z:Z(py),ph:Math.random()*6};gA.add(m);return m;}
 var nebs=[neb(300,200,13,0x2f6bff),neb(520,260,15,0x9b3dff),neb(640,150,11,0x23d9a5),neb(450,570,10,0x2f6bff),neb(720,580,10,0x6a4dff)];
 var bedGlow=lamp(gA,X(470),7.6,Z(575),11);
-cyl(338,150,.22,.3,mWhite,0);dots.push({p:[338,150],t:1});          /* owned galaxy projector on the floor by the bistro table (seen in video); Homestar Flux is the upgrade */
-cyl(560,436,.14,.28,mBlack,2,gA);cyl(569,680,.14,.28,mBlack,1.97,gA);dots.push({p:[560,436],t:1});dots.push({p:[570,675],t:1}); /* BlissLights pair */
+cyl(338,150,.22,.3,mWhite,0);dots.push({p:[338,150],t:1,n:'GALAXY',h:.3});          /* owned galaxy projector on the floor by the bistro table (seen in video); Homestar Flux is the upgrade */
+cyl(560,434,.14,.28,mBlack,3.0,gA);cyl(569,680,.14,.28,mBlack,1.97,gA);dots.push({p:[560,434],t:1,n:'BLISS GREEN',h:3.2});dots.push({p:[570,675],t:1,n:'BLISS BLUE',h:2.3}); /* BlissLights pair */
 
 /* B: trees lit from the floor */
 var mLeaf=new THREE.MeshStandardMaterial({color:0x5c9c68,roughness:1,flatShading:true}),mTrunk=M(0xeae7de);
@@ -500,18 +520,19 @@ var trees=[[712,422,6],[706,190,6.4],[888,96,7]] /* [0] faux olive by the balcon
   cyl(t[0],t[1],.45,.9,mWhite,0,gB);cyl(t[0],t[1],.09,h*.62,mTrunk,.9,gB);
   for(var k=0;k<7;k++){var s=new THREE.Mesh(new THREE.IcosahedronGeometry(.75+Math.random()*.55,0),mLeaf);
     s.position.set(x+(Math.random()-.5)*1.5,h*.62+.3+Math.random()*(h*.36),z+(Math.random()-.5)*1.5);s.rotation.set(Math.random()*3,Math.random()*3,0);gB.add(s);}
-  o.l=lamp(gB,x-.7,1.1,z+(i===0?-.7:.7),11);o.g=glow(x,1.2,z,2.6,4.5,gB);dots.push({p:t,t:2});return o;});
+  o.l=lamp(gB,x-.7,1.1,z+(i===0?-.7:.7),11);o.g=glow(x,1.2,z,2.6,4.5,gB);dots.push({p:t,t:2,n:['OLIVE 1','FICUS','BALCONY TREE'][i],h:h*.8});return o;});
 /* B: lanterns and orbs over the rug */
 var lanterns=[[470,150,7.6,.4],[470,240,7.3,.5],[575,140,8.0,.3],[610,200,7.5,.42],[560,300,7.9,.34],[640,290,7.3,.45],[500,330,8.0,.3],[660,150,7.7,.35],[440,290,7.5,.38]].map(function(a,i){
   var x=X(a[0]),z=Z(a[1]),o={ph:i*.137};
   o.m=new THREE.Mesh(new THREE.SphereGeometry(a[3],20,14),new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,emissive:0x000000}));o.m.position.set(x,a[2],z);gB.add(o.m);
   var g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,a[2]+a[3],z),new THREE.Vector3(x,H,z)]);gB.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0x777777})));
-  o.g=glow(x,a[2],z,a[3]*5,a[3]*5,gB);dots.push({p:a,t:2});return o;});
+  o.g=glow(x,a[2],z,a[3]*5,a[3]*5,gB);dots.push({p:a,t:2,g:'lan'});return o;});
+dots.push({p:[547,232],t:2,n:'LANTERNS',h:7.6,g:'lan',only:true}); /* one label for the group, at its centre; no dot of its own */
 var lanL=[lamp(gB,X(500),7,Z(230),13),lamp(gB,X(620),7,Z(230),13)];
 /* B: mirror ball over the bistro table */
 var BX=X(300),BY=H-1.25,BZ=Z(160);
 var ball=new THREE.Mesh(new THREE.IcosahedronGeometry(.5,1),new THREE.MeshPhongMaterial({color:0xe3e8f2,specular:0xffffff,shininess:140,flatShading:true,emissive:0x15171c}));
-ball.position.set(BX,BY,BZ);gB.add(ball);var pin=lamp(gB,BX-1.3,BY-.2,BZ+1.1,4.5);dots.push({p:[300,160],t:2});
+ball.position.set(BX,BY,BZ);gB.add(ball);var pin=lamp(gB,BX-1.3,BY-.2,BZ+1.1,4.5);dots.push({p:[300,160],t:2,n:'MIRROR BALL',h:BY});
 gB.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(BX,BY+.5,BZ),new THREE.Vector3(BX,H,BZ)]),new THREE.LineBasicMaterial({color:0x777777})));
 var ND=150,dirs=[],dotPos=new Float32Array(ND*3);
 for(var i=0;i<ND;i++){var yy=.42-(i+.5)/ND*1.12,rr=Math.sqrt(Math.max(0,1-yy*yy)),th=i*2.39996;dirs.push([Math.cos(th)*rr,yy,Math.sin(th)*rr]);}
@@ -527,9 +548,9 @@ function spinDots(a){var c=Math.cos(a),s=Math.sin(a);
   dg.attributes.position.needsUpdate=true;}
 
 /* C: speakers, sub and the video projector */
-[[480,432],[606,432]].forEach(function(p){box([p[0]-5.5,p[1]-13,p[0]+5.5,p[1]+13],3.58,mWhite,0,false,null,gC);dots.push({p:p,t:3});});
+[[480,432],[606,432]].forEach(function(p){box([p[0]-5.5,p[1]-13,p[0]+5.5,p[1]+13],3.58,mWhite,0,false,null,gC);dots.push({p:p,t:3,n:p[0]<540?'KEF R':'KEF L',h:3.6});});
 box([440,412,468,440],1.15,mWhite,0,false,null,gC);
-cyl(547,85,.06,3.1,mBlack,0,gC);box([537,77,557,93],.45,mWhite,3.1,false,null,gC);dots.push({p:[547,85],t:3}); /* projector on a pole behind the sofa */
+cyl(547,85,.06,3.1,mBlack,0,gC);box([537,77,557,93],.45,mWhite,3.1,false,null,gC);dots.push({p:[547,85],t:3,n:'PROJECTOR',h:3.5}); /* projector on a pole behind the sofa */
 var pc=document.createElement('canvas');pc.width=256;pc.height=144;var pg=pc.getContext('2d'),ptex=new THREE.CanvasTexture(pc);
 var screen=new THREE.Mesh(new THREE.PlaneGeometry(5,2.81),new THREE.MeshBasicMaterial({map:ptex}));screen.rotation.y=Math.PI;screen.position.set(X(547),4.55,Z(445)-.22);gC.add(screen);
 var screenL=lamp(gC,X(547),4.6,Z(445)-2.5,14);
@@ -555,9 +576,10 @@ var P='Prices read from the sellers on Dec 6, 2026, before tax.';
 var stops=[
  {t:'Your apartment from above',cam:[470,850,25],look:[470,400,0],li:[
    [0,'Walls and rooms follow the apartment’s published floor plan.'],
-   [0,'The living room is laid out as in your walkthrough video: the TV is mounted on the wall shared with the bedroom, right of the balcony door and toward the window end (between the bedroom doorway and the flex-room doorway), over a dark wood rack, and your dark grey L-sectional sits against the opposite long wall facing it, its return at the window end.'],
+   [0,'The living room is laid out as in your walkthrough video: the TV is mounted on the wall shared with the bedroom, right of the balcony door and toward the window end (between the bedroom doorway and the flex-room doorway), over an open dark wood étagère, and your dark grey L-sectional sits against the opposite long wall facing it, its return at the window end.'],
    [0,'Also yours, from the video: the glass coffee table on the shaggy grey rug, the black bistro table and two bar chairs at the kitchen end, the black sputnik light, the round wall clock, the ficus, the gold table lamp, the arc floor lamp, the galaxy projector on the floor, the floor mirror by the entry and the balcony set. Nightstands, desk chair, coat rack and shoe rack come from your order emails at true size; pieces with no order email have estimated sizes. The bedroom and flex room follow the video too: your queen bed with the scroll headboard, the tower fan, and the white sit-stand desk with two monitors at the corner window.'],
-   [0,'The coloured dots on the map are the lights. Press Next stop to walk the room.']]},
+   [0,'The coloured dots on the map are the lights; press Labels to name them. Press Next stop to walk the room.'],
+   [0,'The <a href="guide.html">Install guide</a> shows where each light goes, how to set it up and what is still to buy.']]},
  {t:'Walking in',cam:[214,418],look:[640,235,4.8],li:[
    [0,'From the door you see the whole main room: the kitchen wall behind you on the left, your bistro table at its far end, the sectional along the left long wall, the TV on the right wall past the bedroom doorway, and the windows, clock and balcony door ahead.'],
    [0,'Every light in the design is in view from here, so the room reads as one scene when you open the door.'],
@@ -567,9 +589,9 @@ var stops=[
    [2,'It sends slow white dots across the walls and ceiling of the whole main room.'],
    [2,'Full tier only: at 3 to 5 lb it needs the existing pendant hook (with the building’s OK) or a floor pole, not adhesive hooks. Ball, motor and pin spots <b>$159.99</b>.']]},
  {t:'The TV wall, from the sofa',cam:[547,158,4.1],look:[547,445,4.0],li:[
-   [0,'Your TV is mounted on the wall shared with the bedroom, right of the balcony door: toward the window end, between the bedroom doorway and the flex-room doorway, with your dark wood rack under it. You face it from the sectional across the rug: no new couch needed.'],
-   [1,'Two Hue Play light bars sit on the rack at the ends of the TV and throw colour up the wall behind it. <b>$189.99</b> for the pair.'],
-   [3,'KEF LS60 Wireless towers in white on each side of the rack, with the KC92 sub. <b>$5,999.99</b> and <b>$2,499.99</b>.'],
+   [0,'Your TV is mounted on the wall shared with the bedroom, right of the balcony door: toward the window end, between the bedroom doorway and the flex-room doorway, with your open dark wood étagère under it. You face it from the sectional across the rug: no new couch needed.'],
+   [1,'Two Hue Play light bars sit on the étagère’s top shelf, tucked behind the TV at each side, and throw colour up the wall behind it. <b>$189.99</b> for the pair.'],
+   [3,'KEF LS60 Wireless towers in white on each side of the étagère, with the KC92 sub. <b>$5,999.99</b> and <b>$2,499.99</b>.'],
    [3,'A video projector on a pole behind the sofa throws slow visuals onto this TV wall, over a thin pull-down screen in front of the TV: Hisense C3 Ultra Max, <b>$2,848.97</b> at projectorscreen.com.']]},
  {t:'Look up',cam:[455,300],look:[545,185,9.4],li:[
    [1,'Your galaxy projector on the floor by the bistro table already puts stars on the ceiling, around your black sputnik light. The Homestar Flux (about <b>$210</b>) is the upgrade for a real star field.'],
@@ -696,7 +718,46 @@ function walk(dt){
 
 /* ---------- the map ---------- */
 var mp=document.getElementById('map'),mg=mp.getContext('2d'),MK=1;
-function mapSize(){var r=mp.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);mp.width=Math.round(r.width*d);mp.height=Math.round(r.height*d);MK=mp.width/880;}
+var MD=1;
+function mapSize(){var r=mp.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);mp.width=Math.round(r.width*d);mp.height=Math.round(r.height*d);MK=mp.width/880;MD=d;
+  var tc=document.getElementById('tags');tc.width=Math.round(tc.clientWidth*d);tc.height=Math.round(tc.clientHeight*d);}
+/* name labels: each tries spots around its dot (right, left, above, below, corners, then farther out with a leader line)
+   and takes the first that hits no other label, no dot and stays inside the box; crowded dots choose first */
+function tagLayout(g,items,W,Hh,fs,d){
+  g.font='600 '+fs+'px Figtree,"Avenir Next","Segoe UI",sans-serif';
+  var ph=fs*1.45,px=4*d,placed=[],out=[];
+  items.forEach(function(it){it.w=g.measureText(it.n).width+2*px;it.nb=0;
+    items.forEach(function(o){if(o!==it&&Math.abs(o.x-it.x)<it.w*1.2&&Math.abs(o.y-it.y)<ph*3)it.nb++;});});
+  var order=items.filter(function(it){return it.n;}).sort(function(a,b){return b.nb-a.nb||a.y-b.y;});
+  function hit(a,b){return a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];}
+  order.forEach(function(it){var best=null,bs=1e9,w=it.w,h=ph;
+    var cands=it.only?[[it.x-w/2,it.y-h/2,0]]:[];
+    for(var k=0;k<8;k++){var e=it.r+3*d+k*h*.9;
+      [[e,-h/2],[-e-w,-h/2],[-w/2,-e-h],[-w/2,e],[e*.75,-e*.75-h],[e*.75,e*.75],[-e*.75-w,-e*.75-h],[-e*.75-w,e*.75]].forEach(function(o){cands.push([it.x+o[0],it.y+o[1],k]);});}
+    cands.forEach(function(c){if(bs===0)return;var b=[c[0],c[1],w,h],sc=c[2]*.5;
+      if(b[0]<2*d||b[1]<2*d||b[0]+w>W-2*d||b[1]+h>Hh-2*d)sc+=200;
+      placed.forEach(function(p){if(hit(b,p))sc+=100;});
+      items.forEach(function(o){if(o.only||(it.g&&o.g===it.g))return;var rr=o.r+1.5*d;if(hit(b,[o.x-rr,o.y-rr,2*rr,2*rr]))sc+=o===it?20:6;});
+      if(sc<bs){bs=sc;best=b.concat(c[2]);}});
+    placed.push(best.slice(0,4));out.push({it:it,b:best});});
+  return out;}
+function tagDraw(g,lay,fs,d){
+  g.font='600 '+fs+'px Figtree,"Avenir Next","Segoe UI",sans-serif';g.textBaseline='middle';g.textAlign='left';
+  lay.forEach(function(L){var b=L.b,it=L.it;if(b[4]>0){var cx=Math.max(b[0],Math.min(it.x,b[0]+b[2])),cy=Math.max(b[1],Math.min(it.y,b[1]+b[3]));
+    g.strokeStyle=it.c;g.globalAlpha=.75;g.lineWidth=1*d;g.beginPath();g.moveTo(it.x,it.y);g.lineTo(cx,cy);g.stroke();g.globalAlpha=1;}});
+  lay.forEach(function(L){var b=L.b,it=L.it,r=b[3]/2;
+    g.fillStyle='rgba(7,9,16,.82)';g.beginPath();g.moveTo(b[0]+r,b[1]);g.arcTo(b[0]+b[2],b[1],b[0]+b[2],b[1]+b[3],r);g.arcTo(b[0]+b[2],b[1]+b[3],b[0],b[1]+b[3],r);
+    g.arcTo(b[0],b[1]+b[3],b[0],b[1],r);g.arcTo(b[0],b[1],b[0]+b[2],b[1],r);g.closePath();g.fill();
+    g.fillStyle=it.c;g.fillText(it.n,b[0]+4*d,b[1]+b[3]/2+.5*d);});}
+var tagsOn=false,tcv=document.getElementById('tags'),tg=tcv.getContext('2d');
+/* labels in the 3D view when it looks down from above (the overview stop) */
+function draw3dTags(){
+  tg.clearRect(0,0,tcv.width,tcv.height);
+  if(!tagsOn||camera.position.y<=H||window.innerWidth<=720)return; /* on a phone the enlarged map covers this view and carries the labels */
+  var d=MD,cl=['','#35e8cb','#ff58bd','#ffc45c'],v=new THREE.Vector3(),items=[];
+  dots.forEach(function(o){if(o.t>state.tier||(!o.n&&!o.g))return;v.set(X(o.p[0]),o.h||1,Z(o.p[1])).project(camera);if(v.z>1)return;
+    items.push({x:(v.x+1)/2*tcv.width,y:(1-v.y)/2*tcv.height,r:o.only?0:4*d,n:o.n,c:cl[o.t],g:o.g,only:o.only});});
+  var fs=12*d;tagDraw(tg,tagLayout(tg,items,tcv.width,tcv.height,fs,d),fs,d);}
 function mx(p){return (p-60)*MK;} function my(p){return (p-48)*MK;}
 function drawMap(){
   mg.clearRect(0,0,mp.width,mp.height);
@@ -704,8 +765,11 @@ function drawMap(){
   ['floor','balc','furn','wall','glass','door'].forEach(function(k){mg.fillStyle=fill[k];plan.forEach(function(o){if(o.k!==k)return;
     if(o.c){mg.beginPath();mg.arc(mx(o.c[0]),my(o.c[1]),o.c[2]*MK,0,7);mg.fill();}else mg.fillRect(mx(o.r[0]),my(o.r[1]),(o.r[2]-o.r[0])*MK,(o.r[3]-o.r[1])*MK);});});
   var cl=['','#35e8cb','#ff58bd','#ffc45c'];
-  dots.forEach(function(d){if(d.t>state.tier)return;mg.fillStyle=cl[d.t];mg.beginPath();mg.arc(mx(d.p[0]),my(d.p[1]),3.2*MK/.2,0,7);mg.fill();});
-  if(state.y<=H){var px=state.x/S+OX,py=state.z/S+OY,a=state.ry,u=7*MK/.2;
+  var dr=Math.min(3.2*MK/.2,4.2*MD),items=[];
+  dots.forEach(function(d){if(d.t>state.tier||d.only)return;mg.fillStyle=cl[d.t];mg.beginPath();mg.arc(mx(d.p[0]),my(d.p[1]),dr,0,7);mg.fill();});
+  if(tagsOn){dots.forEach(function(d){if(d.t>state.tier)return;items.push({x:mx(d.p[0]),y:my(d.p[1]),r:d.only?0:dr,n:d.n,c:cl[d.t],g:d.g,only:d.only});});
+    var fs=(mp.width/MD<300?9.5:10.5)*MD;tagDraw(mg,tagLayout(mg,items,mp.width,mp.height,fs,MD),fs,MD);}
+  if(state.y<=H){var px=state.x/S+OX,py=state.z/S+OY,a=state.ry,u=Math.min(7*MK/.2,8*MD);
     mg.save();mg.translate(mx(px),my(py));mg.rotate(-a);mg.fillStyle='#fff';mg.beginPath();mg.moveTo(0,-u*1.5);mg.lineTo(u*.9,u);mg.lineTo(-u*.9,u);mg.closePath();mg.fill();mg.restore();}
 }
 mp.addEventListener('click',function(e){var r=mp.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*880+60,py=(e.clientY-r.top)/r.height*(880*r.height/r.width)+48,x=X(px),z=Z(py),best=-1,bd=1e9;
@@ -781,7 +845,7 @@ function show(t,dt){
   function hue(ph){return sc==='stars'?.62:bassOn?fh(bn*.21+ph):fh(t*(reduce?.006:.03)+ph);}
   amb.intensity=sc==='day'?.62:(sc==='stars'?.035:.05)+(above?.24:0)+pulse*.03;hemi.intensity=sc==='day'?.5:0;sun.intensity=sc==='day'?.35:0;
   scene.background.setHex(sc==='day'?0x9db3c9:0x05070d);renderer.toneMappingExposure=sc==='day'?.68:sc==='stars'?1.5:1.3;
-  gB.visible=state.tier>=2;gC.visible=state.tier>=3;ceilG.visible=!above;wallG.scale.y=above?.4:1;tv.visible=!(state.tier>=3&&night);sonySub.visible=state.tier<3;
+  gB.visible=state.tier>=2;gC.visible=state.tier>=3;ceilG.visible=!above;wallG.scale.y=above?.4:1;tv.visible=!(state.tier>=3&&night);
   function paintMesh(m,h,l){if(night)m.material.color.setHSL(h,1,l);else m.material.color.setRGB(.82,.82,.8);}
   signes.forEach(function(o){var h1=hue(o.ph),h2=hue(o.ph+.14),l=.22+.38*Math.min(1,base);
     paintMesh(o.lo,h1,l);paintMesh(o.hi,h2,l);o.l1.color.setHSL(h1,1,.5);o.l2.color.setHSL(h2,1,.5);o.l1.intensity=o.l2.intensity=base*1.15;
@@ -809,6 +873,7 @@ function size(){var w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,fals
 window.addEventListener('resize',function(){size();if(state.stop===0&&!state.fly)go(0,true);});
 size();go(0,true);
 /* read-only handle for render scripts and checks (no effect on the page) */
+document.getElementById('tagbtn').onclick=function(){tagsOn=!tagsOn;this.setAttribute('aria-pressed',String(tagsOn));document.body.classList.toggle('tags',tagsOn);mapSize();drawMap();draw3dTags();};
 window.EF={scene:scene,sun:sun,state:state,go:go,stops:stops,pierArt:pierArt,clock:clockG,camera:camera,renderer:renderer};
 function tick(){
   var dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;frame++;
@@ -817,7 +882,7 @@ function tick(){
   walk(dt);
   if(!state.fly&&state.y<=H&&Math.abs(state.y-EYE)>.01)state.y+=(EYE-state.y)*Math.min(1,dt*6);
   camera.position.set(state.x,state.y,state.z);camera.rotation.y=state.ry;camera.rotation.x=state.rx;
-  show(t,dt);renderer.render(scene,camera);if(frame%2===0)drawMap();
+  show(t,dt);renderer.render(scene,camera);if(frame%2===0){drawMap();draw3dTags();}
   requestAnimationFrame(tick);
 }
 tick();
