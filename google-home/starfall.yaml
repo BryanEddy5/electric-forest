@@ -1,0 +1,39 @@
+metadata:
+  name: Electric Forest - Starfall
+  description: Midnight blue at 10 percent, faint cyan halo, both star skies on.
+automations:
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Starfall
+    actions:
+      - type: device.command.ActivateScene
+        devices: Starfall Hue - Living Room
+        activate: true
+      - type: device.command.ColorAbsolute
+        devices:
+          - Olive One - Living Room
+          - Olive Two - Living Room
+          - Ficus Uplight - Living Room
+          - Lanterns - Living Room
+        color:
+          spectrumRGB: 662095 # 0A1A4F midnight blue
+      - type: device.command.BrightnessAbsolute
+        devices:
+          - Olive One - Living Room
+          - Olive Two - Living Room
+          - Ficus Uplight - Living Room
+          - Lanterns - Living Room
+        brightness: 10
+      - type: device.command.OnOff
+        devices:
+          - Star Projector - Living Room
+          - Bedroom Sky - Bedroom
+        on: true
+      - type: device.command.OnOff
+        devices:
+          - TV Strip - Living Room
+          - Vines - Living Room
+          - Mirror Ball - Living Room
+          - Pin Spots - Living Room
+        on: false

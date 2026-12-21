@@ -1,0 +1,48 @@
+metadata:
+  name: Electric Forest - Bass Canopy
+  description: Red and UV purple at full level, mirror ball on, no strobe.
+automations:
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Bass Canopy
+    actions:
+      - type: device.command.ActivateScene
+        devices: Bass Canopy Hue - Living Room
+        activate: true
+      - type: device.command.ColorAbsolute
+        devices:
+          - Olive One - Living Room
+          - Olive Two - Living Room
+          - Lanterns - Living Room
+        color:
+          spectrumRGB: 16718362 # FF1A1A red
+      - type: device.command.ColorAbsolute
+        devices:
+          - Ficus Uplight - Living Room
+          - TV Strip - Living Room
+          - Vines - Living Room
+        color:
+          spectrumRGB: 5964031 # 5B00FF UV purple
+      - type: device.command.BrightnessAbsolute
+        devices:
+          - Olive One - Living Room
+          - Olive Two - Living Room
+          - Ficus Uplight - Living Room
+        brightness: 100
+      - type: device.command.BrightnessAbsolute
+        devices:
+          - TV Strip - Living Room
+          - Lanterns - Living Room
+          - Vines - Living Room
+        brightness: 80
+      - type: device.command.OnOff
+        devices:
+          - Star Projector - Living Room
+          - Mirror Ball - Living Room
+          - Pin Spots - Living Room
+        on: true
+      - type: device.command.OnOff
+        devices:
+          - Bedroom Sky - Bedroom
+        on: false

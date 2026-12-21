@@ -1,0 +1,46 @@
+{
+  "theme": "Bass Canopy",
+  "hue_scene": "Bass Canopy Hue",
+  "room": "Living room",
+  "description": "Heavy drops: UV purple halo, Signe gradient red to UV purple, red lanterns. No strobe.",
+  "targets": [
+    {
+      "match": "exact",
+      "names": [
+        "TV Halo Left",
+        "TV Halo Right"
+      ],
+      "on": true,
+      "color": "#5B00FF",
+      "brightness": 100
+    },
+    {
+      "match": "prefix",
+      "names": [
+        "Signe"
+      ],
+      "on": true,
+      "gradient": [
+        "#FF1A1A",
+        "#5B00FF"
+      ],
+      "brightness": 100
+    },
+    {
+      "match": "prefix",
+      "names": [
+        "Lantern"
+      ],
+      "on": true,
+      "color": "#FF1A1A",
+      "brightness": 80
+    },
+    {
+      "match": "exact",
+      "names": [
+        "Mirror Ball"
+      ],
+      "on": true
+    }
+  ]
+}

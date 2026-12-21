@@ -1,0 +1,52 @@
+metadata:
+  name: Electric Forest - Sherwood Dusk
+  description: Static forest greens, teal halo and amber lanterns at 40 percent.
+automations:
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Sherwood Dusk
+    actions:
+      - type: device.command.ColorAbsolute
+        devices:
+          - TV Halo Left - Living Room
+          - TV Halo Right - Living Room
+          - TV Strip - Living Room
+        color:
+          spectrumRGB: 32896 # 008080 teal
+      - type: device.command.ColorAbsolute
+        devices:
+          - Signe - Living Room
+          - Lanterns - Living Room
+        color:
+          spectrumRGB: 16756736 # FFB000 amber
+      - type: device.command.ColorAbsolute
+        devices:
+          - Olive One - Living Room
+          - Olive Two - Living Room
+          - Ficus Uplight - Living Room
+          - Vines - Living Room
+        color:
+          spectrumRGB: 747043 # 0B6623 forest green
+      - type: device.command.BrightnessAbsolute
+        devices:
+          - TV Halo Left - Living Room
+          - TV Halo Right - Living Room
+          - Signe - Living Room
+          - Olive One - Living Room
+          - Olive Two - Living Room
+          - Ficus Uplight - Living Room
+          - TV Strip - Living Room
+          - Lanterns - Living Room
+          - Vines - Living Room
+        brightness: 40
+      - type: device.command.OnOff
+        devices:
+          - Star Projector - Living Room
+        on: true
+      - type: device.command.OnOff
+        devices:
+          - Mirror Ball - Living Room
+          - Pin Spots - Living Room
+          - Bedroom Sky - Bedroom
+        on: false

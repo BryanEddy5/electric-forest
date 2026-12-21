@@ -1,0 +1,75 @@
+metadata:
+  name: Electric Forest - Balcony
+  description: Sets the balcony lights for each Electric Forest theme phrase.
+automations:
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Sherwood Dusk
+    actions:
+      - type: device.command.ColorAbsolute
+        devices:
+          - Balcony Spots - Balcony
+        color:
+          spectrumRGB: 747043 # 0B6623 forest green
+      - type: device.command.BrightnessAbsolute
+        devices:
+          - Balcony Spots - Balcony
+        brightness: 40
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Electric Forest
+    actions:
+      - type: device.command.ColorAbsolute
+        devices:
+          - Balcony Spots - Balcony
+        color:
+          spectrumRGB: 16711840 # FF00A0 magenta
+      - type: device.command.BrightnessAbsolute
+        devices:
+          - Balcony Spots - Balcony
+        brightness: 80
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Bass Canopy
+    actions:
+      - type: device.command.ColorAbsolute
+        devices:
+          - Balcony Spots - Balcony
+        color:
+          spectrumRGB: 16718362 # FF1A1A red
+      - type: device.command.BrightnessAbsolute
+        devices:
+          - Balcony Spots - Balcony
+        brightness: 100
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Starfall
+    actions:
+      - type: device.command.ColorAbsolute
+        devices:
+          - Balcony Spots - Balcony
+        color:
+          spectrumRGB: 662095 # 0A1A4F midnight blue
+      - type: device.command.BrightnessAbsolute
+        devices:
+          - Balcony Spots - Balcony
+        brightness: 10
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: All Off
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Movie time
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Wind Down
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - Balcony Spots - Balcony
+        on: false

@@ -1,0 +1,25 @@
+metadata:
+  name: Electric Forest - All Off
+  description: Turns off every Electric Forest light and plug.
+automations:
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: All Off
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - TV Halo Left - Living Room
+          - TV Halo Right - Living Room
+          - Signe - Living Room
+          - Olive One - Living Room
+          - Olive Two - Living Room
+          - Ficus Uplight - Living Room
+          - TV Strip - Living Room
+          - Star Projector - Living Room
+          - Lanterns - Living Room
+          - Vines - Living Room
+          - Mirror Ball - Living Room
+          - Pin Spots - Living Room
+          - Bedroom Sky - Bedroom
+        on: false
