@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Electric Forest placement guide</title>
-<meta name="claude:search" content="A phone-friendly placement guide for a festival-style apartment light setup. A numbered floor plan shows where each lamp, tree, projector and string light goes, with a card per item giving its photo, label, spot, install steps, buy links and whether it is bought or still to buy. Filter by room or by what is left to buy, tick items off as they are placed, and print the cards as cut-out box labels.">
+<meta name="claude:search" content="A phone-friendly placement guide for a festival-style apartment light setup. Wall-by-wall drawings and a numbered floor plan show where each lamp, tree, projector and string light goes, with a card per item giving its photo, label, spot, install steps, buy links and whether it is bought or still to buy. Filter by room or by what is left to buy, tick items off as they are placed, and print the cards as cut-out box labels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -58,6 +58,17 @@ a{color:var(--own)}
 .foot{color:var(--mut);font-size:13px}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.wallsband{margin:18px 0 26px}
+h3{font:800 26px/1.05 "Big Shoulders Display",Impact,sans-serif;margin:0 0 2px}
+.wnav{display:flex;gap:8px;margin:8px 0 12px;padding-bottom:4px}
+.wnav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;background:var(--panel)}
+.walls{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}
+.wall{background:var(--panel);border-radius:14px;padding:12px;scroll-margin-top:16px}
+.wall svg{border-radius:10px;margin-top:6px}
+.wl{fill:#cfe0d4;font:600 11px Inter,sans-serif}
+.mk text.tl{fill:#fff;font:700 12px Inter,sans-serif;text-anchor:start;dominant-baseline:central;pointer-events:none}
+.pl{fill:#0b1a12;opacity:.88;stroke:#fff;stroke-opacity:.35}
+
 .row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;margin-top:4px}
 .row img,.ph{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:10px;display:block}
 .ph{background:#1b3b29}
@@ -67,7 +78,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 details ol{margin:4px 0 6px;padding-left:20px}details li{margin:4px 0}
 .order{background:var(--panel);border-radius:14px;padding:14px 16px;margin-top:16px}
 .order ol{margin:6px 0 0;padding-left:20px}.order li{margin:3px 0}
-@media print{.nav{display:none}details{display:none}.row img,.ph{width:70px;height:70px}.buyl{display:none}.order{display:none}}
+@media print{.nav{display:none}.wallsband{display:none}details{display:none}.row img,.ph{width:70px;height:70px}.buyl{display:none}.order{display:none}}
 @media print{
  :root{--bg:#fff;--ink:#000;--mut:#333;--panel:#fff;--line:#000}
  .map,.left,.bar,.sub,.foot,.meta label,h2{display:none}
@@ -81,8 +92,14 @@ details ol{margin:4px 0 6px;padding-left:20px}details li{margin:4px 0}
 <body>
 <div class="band">
   <h1>Electric Forest placement guide</h1>
+  <p class="nav"><a class="btn" href="./">See it in 3D: the walkthrough</a> <button id="prt" type="button">Print box labels</button></p>
   <p class="sub">Every light and where it goes. Each card has a photo, where it goes, how to install it and, if it isn’t bought yet, where to buy it. Tap a number on the plan to jump to its card. Tick each one as you place it.</p>
-  <div class="nav"><a class="btn" href="./">Back to the walkthrough</a><button id="prt">Print box labels</button></div>
+  <div class="wallsband">
+    <h2>Wall by wall</h2>
+    <p class="sub">Each wall as you'd see it standing in the room, with every item drawn where it goes. Tap a number for its card.</p>
+    <nav class="scroll wnav" id="wnav"></nav>
+    <div id="walls" class="walls"></div>
+  </div>
   <div class="top">
     <div class="map">
       <svg id="plan" viewBox="0 0 360 520" role="img" aria-label="Floor plan with numbered item spots">
@@ -132,7 +149,7 @@ details ol{margin:4px 0 6px;padding-left:20px}details li{margin:4px 0}
   <li>Hue Bridge, wired to the router.</li>
   <li>Hue lights, then the Entertainment area and Spotify link.</li>
   <li>Govee lights on 2.4 GHz Wi-Fi, all in one group.</li>
-  <li>BlissLights and the galaxy projector, aimed at the ceiling.</li>
+  <li>Govee star projector in the living room and the Galaxy 2 Pro in the bedroom, both aimed at the ceiling.</li>
   <li>Command hooks and clips, then wait 1 hour.</li>
   <li>Lanterns with pucks, vines, mirror ball.</li>
   <li>Scenes: Sherwood Dusk, Electric Forest, and the rest in your setup note.</li>
@@ -142,37 +159,37 @@ details ol{margin:4px 0 6px;padding-left:20px}details li{margin:4px 0}
   <h2>Items</h2>
   <div class="bar" id="bar"></div>
   <div class="cards" id="cards"></div>
-  <p class="foot">On hold: KEF speakers. Skipped: video projector and Homestar Flux (your galaxy projector covers the ceiling). Print box labels prints every card as a cut-out label, two per row.</p>
+  <p class="foot">On hold: KEF speakers. Skipped: video projector, Homestar Flux and the BlissLights (replaced by the Govee star projector). Print box labels prints every card as a cut-out label, two per row.</p>
 </div>
 <script>
 {
-const S={buy:['To buy','c-buy'],got:['Bought','c-got'],due:['Arrives Dec 23','c-due'],own:['Owned','c-own']};
+const S={buy:['To buy','c-buy'],got:['Bought','c-got'],due:['Arrives Wed Dec 23','c-due'],thu:['Arrives Thu Dec 24','c-due'],ord:['Ordered','c-due'],own:['Owned','c-own']};
 const P={1:[[32,215]],2:[[230,160],[230,214]],3:[[32,160]],4:[[32,270]],5:[[222,82]],6:[[38,80]],7:[[204,98]],8:[[60,90]],9:[[124,92]],10:[[212,200]],11:[[212,176]],12:[[258,374]],13:[[60,320]],14:[[98,350]],15:[[124,196]],16:[[158,232]],17:[[110,70]],21:[[56,32]],22:[[92,32]]};
 const I=[
 [1,'BRIDGE','Hue Bridge Pro','Living','Beside the Wi-Fi box on the wall behind the sofa, wired to it by ethernet.','got','bridge',['Plug it into power, and into the router with the ethernet cable.','Wait for its lights to settle. In the Hue app, add the bridge and follow the pairing step.','Let it install any update before you add lights.','Keep it wired to the router: on Wi-Fi only, music sync lags.']],
 [2,'PLAY L + R','Hue Play light bars, 2','Living','On the top shelf of the TV stand, one each side, tucked behind the TV and aimed up the wall.','got','play',['Stand each bar on the top shelf behind the TV, facing the wall, not the room.','Connect both bars to the power supply in the box, then plug it in.','In the Hue app: add device, put both in the room "Living room".','Add them to the Entertainment area (see Signe 1).']],
 [3,'SIGNE 1','Hue Signe floor lamp','Living','Against the long wall behind the sectional, opposite the TV.','got','signe',['Assemble the base and pole and stand it close to the wall.','Plug in. In the Hue app: add device. If it isn\u2019t found, add it by the serial number printed on it.','Check the box says "Gradient".','Create an Entertainment area with the Signe and both Play bars, place each on the app\u2019s room map where it really sits, then link Spotify in the Hue app settings.']],
-[4,'SIGNE 2','Second Hue Signe floor lamp','Living','Beside Signe 1, behind the other end of the sectional.','buy','signe',['Same as Signe 1, then add it to the Entertainment area.'],[['Philips Hue, $379.99','https://www.philips-hue.com/en-us/p/hue-white-and-color-ambiance-signe-gradient-floor-light/046677803506'],['Amazon (where Signe 1 came from)','https://www.amazon.com/dp/B09BDKBYX4']]],
+[4,'SIGNE 2','Second Hue Signe floor lamp (Amazon, ordered Dec 20)','Living','Beside Signe 1, behind the other end of the sectional.','thu','signe',['Same as Signe 1, then add it to the Entertainment area.'],[['Philips Hue, $379.99','https://www.philips-hue.com/en-us/p/hue-white-and-color-ambiance-signe-gradient-floor-light/046677803506'],['Amazon, $362.99, in stock (where Signe 1 came from)','https://www.amazon.com/dp/B09BDKBYX4']]],
 [5,'OLIVE 1','Romswi 6 ft olive tree','Living','Window corner right of the balcony door, by the TV wall.','got','olive',['Unbox and fluff the branches.','Stand it in the corner, clear of the structural column.','Place both trees before aiming any lamps at them.']],
 [6,'OLIVE 2','Romswi 6 ft olive tree','Living','Window corner by the sofa, left of the clock pier. Move the ficus beside it.','got','olive',['Unbox and fluff the branches.','Stand it in the corner and move the ficus next to it.']],
 [7,'LYRA','Govee Lyra floor lamp','Living','On the floor behind Olive 1\u2019s pot, aimed up through the leaves.','got','lyra',['Assemble it and set it behind the pot, aimed up.','Plug in. In Govee Home: add device, pick the model, join it to the 2.4 GHz Wi-Fi.','Add it to one Govee group with the other Govee lights.','Keep it out from behind furniture so its mic hears the bass.']],
 [8,'TABLE LAMP','Govee table lamp','Living','On the floor behind Olive 2\u2019s pot, aimed up.','got','tablelamp',['Set it on the floor behind the pot, aimed up.','Plug in and add it in Govee Home on 2.4 GHz Wi-Fi; add it to the Govee group.']],
 [9,'UPLIGHTER','Govee Uplighter floor lamp','Living','Beside the ficus, next to Olive 2, its head throwing the nebula onto the ceiling over the sofa.','got','uplighter',['Stand it next to the ficus.','Plug in and add it in Govee Home on 2.4 GHz Wi-Fi; add it to the Govee group.','Point the nebula head at the ceiling, away from the TV.']],
 [10,'STRIP','Govee 9.8 ft LED strip','Living','Along the back edge of the TV stand\u2019s top shelf, under the TV, stuck to the furniture, not the wall.','got','strip',['Lay the strip out along the route and plug it in to test it before peeling anything.','Wipe the shelf edge with rubbing alcohol and let it dry.','Stick it down a little at a time.','If it\u2019s too long, cut only at the marked cut lines; the cut-off piece won\u2019t work again.','Add it in Govee Home and to the Govee group.']],
-[11,'BLISS GREEN','BlissLights Sky Lite Evolve, green stars','Living','On the top shelf of the TV stand, aimed straight up. Beams on the ceiling only, never at eye level.','buy','bliss',['Plug in and aim it at the ceiling.','Add it in the BlissHome app on Wi-Fi for phone or voice control.','Class 2 laser: ceiling only, and close the blinds when it\u2019s on.'],[['BlissLights store','https://blisslights.com/products/sky-lite-evolve'],['Target (green, $34.99 per search; page not opened)','https://www.target.com/p/-/A-89728673'],['Guitar Center, green','https://www.guitarcenter.com/BlissLights/Sky-Lite-Evolve-Green-Stars-1500000384600.gc'],['Amazon: currently unavailable','https://www.amazon.com/dp/B0B4TYK7V6']]],
-[12,'BLISS BLUE','BlissLights Sky Lite Evolve, blue stars','Bedroom','On a black nightstand, aimed at the bedroom ceiling. Open the sliding panel and the glow reaches the flex room.','buy','bliss',['Plug in and aim it at the ceiling.','Add it in the BlissHome app.','Ceiling only; blinds closed.'],[['BlissLights store','https://blisslights.com/products/sky-lite-evolve'],['Target, blue','https://www.target.com/p/sky-lite-evolve-galaxy-projector-blue-stars-blisslights/-/A-89728672'],['Walmart, blue','https://www.walmart.com/ip/1632187139'],['Guitar Center, blue','https://www.guitarcenter.com/BlissLights/Sky-Lite-Evolve-Blue-Stars-Blue-Stars-1500000388033.gc'],['Amazon: currently unavailable','https://www.amazon.com/dp/B0B4V3JQG9']]],
+[11,'STAR PROJECTOR','Govee Star Light Projector (H6093): laser stars and aurora, music sync. Ordered Dec 20','Living','On the top shelf of the TV stand, aimed straight up. Beams on the ceiling only, never at eye level.','ord','govstar',['Plug in and aim it at the ceiling over the sofa and rug.','In Govee Home: add device on 2.4 GHz Wi-Fi and add it to the Govee group.','Try its music mode with the other Govee lights.','Laser: ceiling only, and close the blinds when it\u2019s on.'],[['Govee, $89.99 (code SL6093 takes $10 off)','https://us.govee.com/products/govee-star-light-projector']]],
+[12,'BEDROOM SKY','Govee Galaxy Light Projector 2 Pro (blue laser). Ordered Dec 20','Bedroom','On a black nightstand, aimed at the bedroom ceiling. Open the sliding panel and the glow reaches the flex room.','ord','gov2pro',['Plug in on the nightstand and aim at the ceiling.','Add it in Govee Home.'],[['Govee, $149.99 to $179.99','https://us.govee.com/products/govee-galaxy-light-projector-2-pro']]],
 [13,'MIRROR BALL','Eliminator M502EL mirror ball kit: ball, motor, 2 pin spots, gels','Living','Over the bistro table. Pin spots on the counter, aimed at the ball.','due','ball',['Mount first: 3 to 5 lb is too heavy for Command hooks. Use the dining pendant hook only with the building\u2019s OK, or a floor-standing lighting pole.','Hang the motor from the hook or pole, add a safety cable, then fit the ball to the motor.','Set the pin spots a few feet away, pick a gel, and aim them at the ball.','Plug motor and pin spots into a power strip or smart plug so they switch with the scenes.','Hang it high enough to clear heads at the table.']],
-[14,'GALAXY','Your galaxy projector','Living','On the floor by the bistro table, aimed at the ceiling.','own','galaxy',['Aim it at the ceiling. It is on in every scene.']],
-[15,'LANTERNS','Paper lanterns','Living','From the ceiling over the rug, at staggered heights, above head height.','buy','lantern',['Put up the toggle hooks first and wait an hour (see Toggle hooks).','Open each shade and put a puck light inside.','Hang them at mixed heights, all above head height.'],[['IKEA GULLSUDARE 27\u00bd in, $9.99 (x1)','https://www.ikea.com/us/en/p/gullsudare-pendant-lamp-shade-white-handmade-80583616/'],['IKEA GULLSUDARE 17\u00be in, $4.99 (x2)','https://www.ikea.com/us/en/p/gullsudare-pendant-lamp-shade-white-handmade-90603869/'],['Or Home Depot lantern string, $18.32','https://www.homedepot.com/p/Nylon-Lantern-String-Lights-in-White-76001/204192803']]],
+[14,'GALAXY','Your galaxy projector','Living','Stays on the floor by the bistro table, adding stars over the kitchen end. Or retire it if the Govee star projector covers the ceiling.','own','galaxy',['Aim it at the ceiling over the kitchen end.','Put it on a smart plug if you want it in the scenes.']],
+[15,'LANTERNS','Paper lanterns: white shades; the colour comes from the puck lights inside','Living','From the ceiling over the rug, at staggered heights, above head height.','buy','lantern',['Put up the toggle hooks first and wait an hour (see Toggle hooks).','Open each shade and put a puck light inside.','Hang them at mixed heights, all above head height.'],[['IKEA GULLSUDARE 27\u00bd in, $9.99 (x1)','https://www.ikea.com/us/en/p/gullsudare-pendant-lamp-shade-white-handmade-80583616/'],['IKEA GULLSUDARE 17\u00be in, $4.99 (x2)','https://www.ikea.com/us/en/p/gullsudare-pendant-lamp-shade-white-handmade-90603869/'],['Or Home Depot lantern string, $18.32, free delivery Dec 28\u201329','https://www.homedepot.com/p/Nylon-Lantern-String-Lights-in-White-76001/204192803']]],
 [16,'PUCKS','Energizer puck lights, 4','Living','Inside the paper lanterns, one each.','got','pucks',['Fit 3 AAA in each puck: 12 AAA in all, not yet bought.','Test each one and pick a colour before it goes into a lantern.']],
 [17,'VINES','Room Essentials vine lights, 2','Living','One along the curtain track, one wound up the sides of the TV stand.','got','vines',['Power up and test before hanging.','Hang with the Command clips.']],
 [18,'CLIPS','Command clear decoration clips','Living','Curtain track and TV stand, holding the vines.','got','clips',['Clean each spot with rubbing alcohol, not a cleaner, and let it dry.','Press each clip on for about 30 seconds.','Wait 1 hour before hanging anything.','To remove: pull the tab straight down along the wall, slowly.']],
 [19,'TOGGLE HOOKS','Command mini wire toggle hooks','Living','Ceiling over the rug, holding the lanterns.','got','toggle',['Same as the clips: alcohol, dry, press 30 seconds, wait 1 hour.']],
 [20,'UTILITY HOOKS','Command medium utility hooks','Living','Spares for anything up to 3 lb. Not for the mirror ball.','got','utility',['Same as the clips: alcohol, dry, press 30 seconds, wait 1 hour.']],
-[21,'BALCONY TREE','Vitalismo 5 ft outdoor olive','Balcony','Beside the egg chair and loveseat, where it shows through the glass.','buy','balconytree',['Stand it where it shows through the glass.','Weigh down or tie the pot so wind can\u2019t tip it (a suggestion).'],[['Target, $49.99 (5 ft)','https://www.target.com/p/5ft-6ft-7ft-tall-artificial-olive-tree-with-black-pot-realistic-indoor-outdoor-faux-plant-for-modern-home-decor/-/A-1004596184']]],
-[22,'BALCONY SPOTS','Govee Outdoor Spotlights 2, 4-pack','Balcony','At the base of the balcony tree, aimed up.','buy','spots',['Check the balcony has an outdoor outlet first.','Stake or set the spots around the tree base, aimed up.','Add them in Govee Home and to the Govee group.'],[['Govee, $109.99','https://us.govee.com/products/govee-outdoor-spotlights-2']]]
+[21,'BALCONY TREE','Vitalismo 5 ft outdoor olive','Balcony','Beside the egg chair and loveseat, where it shows through the glass.','buy','balconytree',['Stand it where it shows through the glass.','Weigh down or tie the pot so wind can\u2019t tip it (a suggestion).'],[['Target (open it for today\u2019s price; was $49.99 for 5 ft)','https://www.target.com/p/5ft-6ft-7ft-tall-artificial-olive-tree-with-black-pot-realistic-indoor-outdoor-faux-plant-for-modern-home-decor/-/A-1004596184']]],
+[22,'BALCONY SPOTS','Govee Outdoor Spotlights 2, 4-pack (Govee order #1123842, ships in 1 business day)','Balcony','At the base of the balcony tree, aimed up.','ord','spots',['Check the balcony has an outdoor outlet first.','Stake or set the spots around the tree base, aimed up.','Add them in Govee Home and to the Govee group.'],[['Govee, $79.99 to $129.99 (check the 4-pack price), in stock','https://us.govee.com/products/govee-outdoor-spotlights-2']]]
 ].map(([n,lab,item,room,spot,st,img,steps,buy])=>({n,lab,item,room,spot,st,img,steps,buy:buy||[],pts:P[n]||[]}));
-const col={buy:'#ff3d9a',got:'#9be15d',due:'#ffb000',own:'#7cc8ff'};
+const col={buy:'#ff3d9a',got:'#9be15d',due:'#ffb000',thu:'#ffb000',ord:'#ffb000',own:'#7cc8ff'};
 const $=id=>document.getElementById(id);
 let done={};try{done=JSON.parse(localStorage.getItem('ef-placed')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('ef-placed',JSON.stringify(done))}catch(e){}};
@@ -181,8 +198,8 @@ let f='all',sel=0;
 const show=i=>f==='all'||(f==='buy'?i.st==='buy':f==='left'?!done[i.n]:i.room===f);
 const buy=I.filter(i=>i.st==='buy');
 const extra=['12 AAA batteries for the puck lights'];
-$('tot').textContent='About $255';
-$('totn').textContent='Before tax, without the second Signe ($380 more). BlissLights counted at about $75 for the pair; Amazon has neither colour in stock, so buy from the store, Target, Walmart or Guitar Center.';
+$('tot').textContent='About $70';
+$('totn').textContent='Before tax: paper lanterns (about $20), the balcony tree (about $50) and 12 AAA batteries.';
 $('buy').innerHTML=buy.map(i=>'<li><a href="#c'+i.n+'" data-go="'+i.n+'">'+i.lab+'</a>: '+i.item+'</li>').join('')+extra.map(x=>'<li>'+x+'</li>').join('');
 const ICON={"ball": "<svg viewBox=\"0 0 80 80\" class=\"ph\"><line x1=\"40\" y1=\"2\" x2=\"40\" y2=\"14\" stroke=\"#a9c3ae\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"44\" r=\"28\" fill=\"#9aa8b0\"/><g stroke=\"#0d1f16\" stroke-width=\"1.2\" opacity=\".5\"><path d=\"M12 44h56M40 16v56M18 30h44M18 58h44M26 20c-6 16-6 32 0 48M54 20c6 16 6 32 0 48\"/></g><circle cx=\"30\" cy=\"34\" r=\"5\" fill=\"#fff\" opacity=\".8\"/></svg>", "galaxy": "<svg viewBox=\"0 0 80 80\" class=\"ph\"><ellipse cx=\"40\" cy=\"62\" rx=\"22\" ry=\"8\" fill=\"#28503a\"/><circle cx=\"40\" cy=\"44\" r=\"18\" fill=\"#2f3f6b\"/><circle cx=\"40\" cy=\"38\" r=\"7\" fill=\"#7cc8ff\"/><g fill=\"#fff\"><circle cx=\"14\" cy=\"12\" r=\"1.6\"/><circle cx=\"62\" cy=\"10\" r=\"1.6\"/><circle cx=\"30\" cy=\"6\" r=\"1.2\"/><circle cx=\"70\" cy=\"24\" r=\"1.2\"/></g></svg>"};
 const pic=i=>ICON[i.img]||'<img src="img/'+i.img+'.jpg" alt="'+i.item.replace(/"/g,'&quot;')+'" loading="lazy">';
@@ -202,6 +219,75 @@ $('prt').addEventListener('click',()=>{f='all';draw();window.print()});
 document.addEventListener('change',e=>{if(e.target.id?.[0]==='p'){const n=+e.target.id.slice(1);done[n]=e.target.checked;if(!done[n])delete done[n];save();draw()}});
 addEventListener('claude:export',e=>e.detail.setRows('#cards',I.map(i=>({'#':i.n,Label:i.lab,Item:i.item,Room:i.room,Placement:i.spot,Install:i.steps.join(' / '),Buy:i.buy.map(b=>b[0]+': '+b[1]).join(' / '),Status:S[i.st][0],Placed:done[i.n]?'yes':'no'}))));
 draw();
+const WL={buy:'#ff3d9a',got:'#9be15d',due:'#ffb000',thu:'#ffb000',ord:'#ffb000',own:'#7cc8ff'};
+const fl=220,ce=20;
+const tree=(x,h,c)=>{const t=fl-h;return '<rect x="'+(x-12)+'" y="'+(fl-22)+'" width="24" height="22" rx="4" fill="#e9ece6"/><line x1="'+x+'" y1="'+(fl-22)+'" x2="'+x+'" y2="'+(t+30)+'" stroke="#8a6a4a" stroke-width="3"/><ellipse cx="'+x+'" cy="'+(t+40)+'" rx="26" ry="44" fill="'+(c||'#3f8f55')+'"/><ellipse cx="'+(x-10)+'" cy="'+(t+24)+'" rx="14" ry="22" fill="#5fae6c"/>';};
+const glow=(x,y,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="30" ry="60" fill="'+c+'" opacity=".22"/>';
+const can=(x,c)=>'<rect x="'+(x-5)+'" y="'+(fl-16)+'" width="10" height="16" rx="3" fill="#222"/><rect x="'+(x-4)+'" y="'+(fl-18)+'" width="8" height="3" fill="'+c+'"/>';
+const door=(x,w,t)=>'<rect x="'+x+'" y="'+(fl-168)+'" width="'+w+'" height="168" fill="#0e2418" stroke="#4f7a5f"/><text class="wl" x="'+(x+w/2)+'" y="'+(fl-90)+'" text-anchor="middle">'+t+'</text>';
+const wall='<rect x="0" y="0" width="400" height="250" fill="#10261a"/><rect x="10" y="'+ce+'" width="380" height="'+(fl-ce)+'" fill="#1f4430"/><rect x="0" y="'+fl+'" width="400" height="30" fill="#163323"/>';
+const W=[
+{id:'tv',t:'TV wall',d:'What you see from the sofa. Window wall to your left, kitchen to your right.',s:wall+
+ tree(40,150)+glow(40,150,'#9be15d')+can(56,'#9be15d')+door(80,48,'flex room')+
+ '<rect x="150" y="62" width="130" height="74" rx="3" fill="#050807" stroke="#333"/>'+
+ '<path d="M180 150 Q168 190 176 220 M250 150 Q262 190 254 220" stroke="#6b4a2e" stroke-width="5" fill="none"/>'+
+ [150,172,194,214].map(y=>'<line x1="178" y1="'+y+'" x2="252" y2="'+y+'" stroke="#3a2a1c" stroke-width="4"/>').join('')+
+ '<rect x="160" y="128" width="7" height="22" rx="2" fill="#e9f5ff"/><rect x="263" y="128" width="7" height="22" rx="2" fill="#e9f5ff"/>'+
+ '<line x1="180" y1="148" x2="250" y2="148" stroke="#ff3d9a" stroke-width="2"/>'+
+ '<circle cx="215" cy="142" r="6" fill="#f2f2f2"/><path d="M186 152 q-6 10 0 20 q6 10 0 20 M244 152 q6 10 0 20 q-6 10 0 20" stroke="#7fd07f" stroke-width="2" fill="none" stroke-dasharray="3 3"/>'+
+ door(300,48,'bedroom'),
+ tags:[[5,40,70,40,34],[7,56,200,70,240],[2,163,128,140,100,'l','PLAY L'],[2,266,128,290,100,'r','PLAY R'],[10,200,148,150,240],[11,215,142,215,40],[17,250,180,300,240]]},
+{id:'win',t:'Window wall',d:'Facing the windows. Sofa side on the left, TV side on the right.',s:wall+
+ '<rect x="150" y="'+(ce+6)+'" width="236" height="'+(fl-ce-6)+'" fill="#24425a"/>'+
+ '<g opacity=".55">'+tree(200,120,'#2f6f45')+'<circle cx="185" cy="214" r="3" fill="#ffd27a"/><circle cx="215" cy="214" r="3" fill="#ffd27a"/></g>'+
+ '<rect x="262" y="'+(fl-170)+'" width="40" height="170" fill="none" stroke="#9fc8e8" stroke-width="2"/><text class="wl" x="282" y="'+(fl-90)+'" text-anchor="middle">door</text>'+
+ '<rect x="96" y="'+ce+'" width="54" height="'+(fl-ce)+'" fill="#1f4430"/><rect x="108" y="70" width="30" height="46" fill="#111" stroke="#888"/>'+
+ '<line x1="12" y1="'+(ce+4)+'" x2="388" y2="'+(ce+4)+'" stroke="#bbb" stroke-width="2"/><path d="M14 28 q12 6 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#7fd07f" stroke-width="2" fill="none" stroke-dasharray="3 3"/>'+
+ tree(30,150)+glow(30,150,'#ff3d9a')+can(46,'#ff3d9a')+tree(72,120,'#2e7a4a')+'<line x1="88" y1="'+fl+'" x2="88" y2="120" stroke="#222" stroke-width="3"/><ellipse cx="88" cy="118" rx="12" ry="4" fill="#9b6dff"/>'+
+ tree(368,150)+glow(368,150,'#9be15d')+can(352,'#9be15d'),
+ tags:[[6,30,70,30,46],[8,46,200,30,240],[9,88,118,112,150],[17,200,28,200,48],[21,200,130,232,96],[22,200,214,180,240],[5,368,70,380,46,'l'],[7,352,200,380,200,'l']],
+ notes:[[123,128,'your art'],[72,110,'ficus']]},
+{id:'sofa',t:'Sofa wall',d:'Facing the sofa from the TV. Kitchen end on the left, windows on the right.',s:wall+
+ '<rect x="12" y="150" width="56" height="70" fill="#2b3a33"/><rect x="12" y="40" width="56" height="50" fill="#2b3a33"/><text class="wl" x="40" y="140" text-anchor="middle">kitchen</text>'+
+ '<rect x="44" y="140" width="12" height="10" fill="#ddd"/><rect x="58" y="140" width="12" height="10" fill="#ddd"/><path d="M50 140 L102 92 M64 140 L104 94" stroke="#fff" opacity=".35"/>'+
+ '<line x1="105" y1="'+ce+'" x2="105" y2="70" stroke="#aaa"/><circle cx="105" cy="84" r="14" fill="#c8d2d8"/><path d="M93 84h24M105 70v28" stroke="#556" stroke-width="1"/>'+
+ '<ellipse cx="105" cy="176" rx="26" ry="5" fill="#111"/><line x1="105" y1="176" x2="105" y2="'+fl+'" stroke="#111" stroke-width="3"/>'+
+ 
+ '<circle cx="146" cy="212" r="8" fill="#2f3f6b"/><rect x="162" y="150" width="212" height="40" rx="8" fill="#3a3f44"/><rect x="162" y="185" width="212" height="35" rx="6" fill="#30353a"/>'+
+ '<line x1="176" y1="'+fl+'" x2="176" y2="100" stroke="#eee" stroke-width="3"/><line x1="176" y1="106" x2="176" y2="150" stroke="#ff3d9a" stroke-width="3"/>'+
+ '<line x1="360" y1="'+fl+'" x2="360" y2="100" stroke="#eee" stroke-width="3"/><line x1="360" y1="106" x2="360" y2="150" stroke="#9b6dff" stroke-width="3"/>'+
+ '<rect x="322" y="118" width="18" height="12" rx="2" fill="#ddd"/><rect x="324" y="134" width="14" height="10" rx="2" fill="#fff"/>'+
+ '<rect x="226" y="8" width="84" height="125" fill="none" stroke="#ff3d9a" stroke-width="2" stroke-dasharray="5 4"/><text class="wl" x="268" y="66" text-anchor="middle">print 40 \u00d7 60 in</text><text class="wl" x="268" y="82" text-anchor="middle">measure first</text>',
+ tags:[[13,105,84,130,40,'r'],[13,57,140,30,240,'r','PIN SPOTS'],[14,146,212,170,240,'r'],[4,176,100,150,118,'l'],[3,360,100,385,150,'l'],[1,331,139,331,240,'l']],
+ notes:[[331,112,'Wi-Fi box']]},
+{id:'ceil',t:'Ceiling over the rug',d:'Looking up from the rug. Hang the lanterns at different heights, all above head height.',s:'<rect x="0" y="0" width="400" height="250" fill="#141a30"/>'+
+ [...Array(40)].map((_,i)=>'<circle cx="'+((i*97)%390+5)+'" cy="'+((i*53)%240+5)+'" r="1.4" fill="#cfe"/>').join('')+
+ '<circle cx="200" cy="125" r="8" fill="#111"/>'+[0,60,120,180,240,300].map(a=>{const r=a*Math.PI/180;return '<line x1="200" y1="125" x2="'+(200+36*Math.cos(r))+'" y2="'+(125+36*Math.sin(r))+'" stroke="#111" stroke-width="3"/><circle cx="'+(200+36*Math.cos(r))+'" cy="'+(125+36*Math.sin(r))+'" r="4" fill="#eee"/>'}).join('')+
+ '<text class="wl" x="200" y="178" text-anchor="middle">your sputnik light</text>'+
+ [[90,80,30],[300,70,20],[120,190,20]].map(([x,y,r])=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff6e0" stroke="#ffb000" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="#ffb000"/><circle cx="'+x+'" cy="'+(y-r-6)+'" r="3" fill="#9be15d"/>').join(''),
+ tags:[[15,90,80,40,30],[16,300,70,362,136,'l'],[19,120,164,60,230]],
+ notes:[[90,124,'27\u00bd in'],[300,104,'17\u00be in'],[168,196,'17\u00be in']]},
+{id:'bed',t:'Bedroom',d:'Facing the bed. The Govee Galaxy 2 Pro goes on a nightstand, aimed at the ceiling.',s:'<rect x="0" y="0" width="400" height="250" fill="#0f1a30"/><rect x="10" y="'+ce+'" width="380" height="'+(fl-ce)+'" fill="#1a2a48"/><rect x="0" y="'+fl+'" width="400" height="30" fill="#141f36"/>'+
+ [...Array(30)].map((_,i)=>'<circle cx="'+((i*71)%370+15)+'" cy="'+((i*37)%70+28)+'" r="1.6" fill="#6fa8ff"/>').join('')+
+ '<path d="M130 160 Q200 100 270 160 Z" fill="#dfe3ea"/><rect x="120" y="160" width="160" height="40" rx="6" fill="#9aa3ad"/><rect x="120" y="196" width="160" height="24" fill="#222"/>'+
+ '<rect x="80" y="180" width="34" height="40" fill="#111"/><rect x="286" y="180" width="34" height="40" fill="#111"/>'+
+ '<circle cx="97" cy="172" r="7" fill="#f2f2f2"/><path d="M97 166 L80 40 M97 166 L120 40" stroke="#6fa8ff" opacity=".45"/>',
+ tags:[[12,97,172,60,120]]},
+{id:'bal',t:'Balcony',d:'From inside, through the glass. Check there is an outdoor outlet before buying the spotlights.',s:'<rect x="0" y="0" width="400" height="250" fill="#0d1b2a"/><rect x="0" y="'+fl+'" width="400" height="30" fill="#1d2b36"/><line x1="0" y1="150" x2="400" y2="150" stroke="#556" stroke-width="2"/>'+
+ tree(110,130)+[92,104,116,128].map(x=>'<circle cx="'+x+'" cy="214" r="4" fill="#ffd27a"/><path d="M'+x+' 210 L'+(x-6)+' 120 M'+x+' 210 L'+(x+6)+' 120" stroke="#ffd27a" opacity=".25"/>').join('')+
+ '<ellipse cx="220" cy="170" rx="26" ry="36" fill="#c9c2b3"/><line x1="220" y1="206" x2="220" y2="'+fl+'" stroke="#333" stroke-width="3"/><text class="wl" x="220" y="174" text-anchor="middle">egg chair</text>'+
+ '<rect x="270" y="176" width="100" height="40" rx="8" fill="#6d6a63"/><text class="wl" x="320" y="200" text-anchor="middle">loveseat</text>',
+ tags:[[21,110,110,60,50],[22,116,214,170,240]]}
+];
+const pill=(s,lx,ly,sd)=>{const w=s.length*7.4+14,x=Math.min(Math.max((sd?sd==='l':lx>290)?lx-13-w:lx+13,2),398-w);return '<rect class="pl" x="'+x+'" y="'+(ly-10)+'" width="'+w+'" height="20" rx="10"/><text class="tl" x="'+(x+7)+'" y="'+ly+'">'+s+'</text>';};
+function wallSvg(w){
+  const lab=n=>(I.find(i=>i.n===n)||{}).lab||'';const st=n=>(I.find(i=>i.n===n)||{}).st||'own';
+  const tg=w.tags.map(([n,x,y,lx,ly,sd,ov])=>'<g class="mk" data-n="'+n+'"><line x1="'+x+'" y1="'+y+'" x2="'+lx+'" y2="'+ly+'" stroke="#fff" stroke-width="1" opacity=".7"/><circle cx="'+lx+'" cy="'+ly+'" r="9" fill="'+WL[st(n)]+'"/><text x="'+lx+'" y="'+ly+'">'+n+'</text>'+pill(ov||lab(n),lx,ly,sd)+'</g>').join('');
+  const nt=(w.notes||[]).map(([x,y,t])=>'<text class="wl" x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>').join('');
+  return '<section class="wall" id="w-'+w.id+'"><h3>'+w.t+'</h3><p class="sub">'+w.d+'</p><svg viewBox="0 0 400 250" role="img" aria-label="'+w.t+' with item positions">'+w.s+nt+tg+'</svg></section>';
+}
+$('wnav').innerHTML=W.map(w=>'<a href="#w-'+w.id+'">'+w.t+'</a>').join('');
+$('walls').innerHTML=W.map(wallSvg).join('');
 }
 </script>
 </body>
