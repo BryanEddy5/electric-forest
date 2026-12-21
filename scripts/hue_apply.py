@@ -10,7 +10,7 @@ The app key comes from the HUE_KEY environment variable only. Run it through sec
 the 1Password reference and never prints the value:
 
     python3 ~/repos/claude-os/scripts/secret.py run \\
-      --env "HUE_KEY=op://Personal AI Access/Hue Bridge local API key (Electric Forest)/credential" \\
+      --env "HUE_KEY=op://Personal AI Access/eyoxehdmhko3ynjcsbb3ayaioa/credential" \\
       -- python3 scripts/hue_apply.py --dry-run
 
 Flags:

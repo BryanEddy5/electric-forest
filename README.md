@@ -27,7 +27,7 @@ It reads `guide/index.html` by default. To check against the artifact itself, sa
 The bridge's app key is read from 1Password by reference, never stored. The bridge is found by mDNS, or pass `--bridge <host>`.
 
 ```
-python3 ~/repos/claude-os/scripts/secret.py run --env "HUE_KEY=op://Personal AI Access/Hue Bridge local API key (Electric Forest)/credential" -- python3 scripts/hue_apply.py --dry-run
+python3 ~/repos/claude-os/scripts/secret.py run --env "HUE_KEY=op://Personal AI Access/eyoxehdmhko3ynjcsbb3ayaioa/credential" -- python3 scripts/hue_apply.py --dry-run
 ```
 
 Drop `--dry-run` to write them. `--scene <name>` picks one scene; `--activate <name>` turns it on. The lights must be named in the Hue app first: `TV Halo Left`, `TV Halo Right`, `Signe`, `Signe 2`, `Lantern 1` to `Lantern 5`, and `Mirror Ball` (the smart plug), in the room "Living room". Each scene is saved as "<theme> Hue", so a Google Home theme and its Hue scene never share a name.
@@ -37,6 +37,10 @@ Drop `--dry-run` to write them. `--scene <name>` picks one scene; `--activate <n
 Paste each file in `google-home/` into the Script Editor at home.google.com (Automations, Add new), Validate and Save. The Script Editor needs Google Home Public Preview. Device names must match the themes note exactly.
 
 The scripts are copied as-is from the themes note, which names one `Signe` and one `Lanterns` device. With the second Signe and five Hue Go lanterns, either group them so one device of each name syncs to Google Home, or add `Signe 2` and each lantern name under `devices:` in every script (the note's own workaround). Until then, the Google Home themes, All Off included, don't reach Signe 2 or the lanterns; the Hue scenes do.
+
+## Speaker and music sync
+
+The iPhone or either MacBook plays music to the Bluetooth speaker "1 Home Jams". The Hue lights follow it through the Hue app's Spotify sync on the bridge's music Entertainment area, "Electric Forest", and the Govee lights through their own Music mode (microphone). Every step runs from the iPhone or either MacBook. Steps: `skill/electric-forest/SKILL.md`, sections "Play music on the speaker" and "Make the lights follow the music".
 
 ## Keep out of this repo
 
