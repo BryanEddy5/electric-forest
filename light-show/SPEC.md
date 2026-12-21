@@ -102,7 +102,7 @@ Use these names everywhere: notes, messages to Bryan, LedFx display names. Left 
 |---|---|---|---|---|
 | **Tree Lamp** | Govee floor lamp H8072 | Left of the TV, behind the plant | Glows on the wall, dips and lifts with the song | `govee-floor-lamp` |
 | **Ceiling Light** ("Baddie Lamp" to Bryan) | Govee Uplighter H60B0 | Right of the TV, by the plant | Throws the moving pattern on the ceiling | `govee-floor-lamp-2` (driven by the helper over LAN) |
-| **Table Lamp** | Govee H8022 | Left side by the window, next to the gold lamp | Slow, calm swells; no beat hits | `govee-new` |
+| **Table Lamp** | Govee H8022 (read from the lamp, 2026-12-21) | Left side by the window, next to the gold lamp | Slow, calm swells; no beat hits | `govee-new` |
 | **Bedroom Lamp** | Philips Hue Signe floor lamp | Bedroom | Not in the show: steady deep green, 5% | `hue-electric-forest` |
 
 Old names, don't use: "Left Tree" (now Tree Lamp), "Uplighter" (now Ceiling Light), "Right Tree" (was the Hue, and for a while the Table Lamp).
@@ -111,6 +111,19 @@ Old names, don't use: "Left Tree" (now Tree Lamp), "Uplighter" (now Ceiling Ligh
 - Never the Bedroom Lamp. Check before and after every helper restart that its LedFx virtual is inactive and its Entertainment stream is off.
 - The Ceiling Light moved from beside the couch to the right of the TV on 2026-12-21, because the ceiling's different levels cast a shadow (Bryan).
 - When a light moves, update this table in the same step and redo the camera regions.
+
+## LED maps (light seen by the couch camera)
+
+### Table Lamp, mapped 2026-12-21, 3:03 PM PT
+
+- Model H8022. 20 segments addressed (0-19), all light up, none dark, none an exact repeat. More than 20 was not tried, so 20 is a working count, not a proven one.
+- Order: 0 at the bottom, 19 at the top. The light climbs steadily as the number goes up.
+- Around the lamp: sides alternate in pairs, about 4 segments a turn. Left or front: 1, 4, 5, 8, 9, 12, 13, 16. Right, towards the gold lamp: 0, 3, 6, 7, 10, 11, 14, 15, 18. Spread or unclear: 2, 17, 19.
+- Not known: whether it is a true spiral or a zigzag, and which way it turns. The camera sees one side only.
+- Repeatable: 19 of 20 segments looked the same in the second, reversed pass (match 0.96-0.99). Segment 0 was seen once; the recording ended before its second turn.
+- The shade spreads each segment over about a third of the lamp's height.
+- Update limit: not measured. LedFx pixel_count is still 1.
+- Data, picture and script: `calib/map_table_1/` (`sheet.png`; `analyze.py` runs from that folder).
 
 ## Lights arriving
 
