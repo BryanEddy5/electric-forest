@@ -510,17 +510,24 @@ function neb(px,py,size,colr){var m=new THREE.Mesh(new THREE.PlaneGeometry(size,
   m.rotation.x=Math.PI/2;m.position.set(X(px),H-.06,Z(py));m.userData={x:X(px),z:Z(py),ph:Math.random()*6};gA.add(m);return m;}
 var nebs=[neb(300,200,13,0x2f6bff),neb(520,260,15,0x9b3dff),neb(640,150,11,0x23d9a5),neb(450,570,10,0x2f6bff),neb(720,580,10,0x6a4dff)];
 var bedGlow=lamp(gA,X(470),7.6,Z(575),11);
-cyl(338,150,.22,.3,mWhite,0);dots.push({p:[338,150],t:1,n:'GALAXY',h:.3});          /* owned galaxy projector on the floor by the bistro table (seen in video); Homestar Flux is the upgrade */
-cyl(560,434,.14,.28,mBlack,3.0,gA);cyl(569,680,.14,.28,mBlack,1.97,gA);dots.push({p:[560,434],t:1,n:'BLISS GREEN',h:3.2});dots.push({p:[570,675],t:1,n:'BLISS BLUE',h:2.3}); /* BlissLights pair */
+cyl(338,150,.22,.3,mWhite,0);dots.push({p:[338,150],t:1,n:'GALAXY',h:.3});          /* owned galaxy projector on the floor by the bistro table (seen in video) */
+cyl(560,434,.14,.28,mBlack,3.0,gA);dots.push({p:[560,434],t:1,n:'STAR PROJECTOR',h:3.2}); /* Govee star light projector on the TV stand's top shelf */
+cyl(569,680,.2,.28,mBlack,1.97,gA);dots.push({p:[570,675],t:1,n:'BEDROOM SKY',h:2.3}); /* Govee Galaxy 2 Pro projector on a bedroom nightstand */
 
 /* B: trees lit from the floor */
 var mLeaf=new THREE.MeshStandardMaterial({color:0x5c9c68,roughness:1,flatShading:true}),mTrunk=M(0xeae7de);
-var trees=[[712,422,6],[706,190,6.4],[888,96,7]] /* [0] faux olive by the balcony door; [1] is the owner's own ficus in the window corner by the sofa (seen in video) */.map(function(t,i){
+var trees=[[712,422,6],[706,190,6.4],[888,96,7],[714,148,6]] /* [0] faux olive by the balcony door; [3] the second 6 ft faux olive, in the sofa-side window corner beside the ficus; [1] is the owner's own ficus in the window corner by the sofa (seen in video) */.map(function(t,i){
   var x=X(t[0]),z=Z(t[1]),h=t[2],o={ph:i*.31};
   cyl(t[0],t[1],.45,.9,mWhite,0,gB);cyl(t[0],t[1],.09,h*.62,mTrunk,.9,gB);
   for(var k=0;k<7;k++){var s=new THREE.Mesh(new THREE.IcosahedronGeometry(.75+Math.random()*.55,0),mLeaf);
     s.position.set(x+(Math.random()-.5)*1.5,h*.62+.3+Math.random()*(h*.36),z+(Math.random()-.5)*1.5);s.rotation.set(Math.random()*3,Math.random()*3,0);gB.add(s);}
-  o.l=lamp(gB,x-.7,1.1,z+(i===0?-.7:.7),11);o.g=glow(x,1.2,z,2.6,4.5,gB);dots.push({p:t,t:2,n:['OLIVE 1','FICUS','BALCONY TREE'][i],h:h*.8});return o;});
+  o.l=lamp(gB,x-.7,1.1,z+(i===0?-.7:.7),11);o.g=glow(x,1.2,z,2.6,4.5,gB);dots.push({p:t,t:2,n:['OLIVE 1','FICUS','BALCONY TREE','OLIVE 2'][i],h:h*.8});return o;});
+/* B: the Govee lamps that light the trees: Lyra floor lamp behind OLIVE 1's pot, the table lamp behind OLIVE 2's pot,
+   and the Uplighter (a tall pole with a round head) beside the ficus, throwing a nebula onto the ceiling */
+cyl(726,434,.18,.05,mBlack,0,gB);cyl(726,434,.07,4.6,mWhite,.05,gB);dots.push({p:[726,434],t:2,n:'LYRA',h:4.6});
+cyl(728,140,.2,.9,mWhite,0,gB);cyl(728,140,.16,.25,mWhite,.9,gB);dots.push({p:[728,140],t:2,n:'TABLE LAMP',h:1.2});
+cyl(690,204,.2,.05,mBlack,0,gB);cyl(690,204,.04,5.3,mBlack,.05,gB);cyl(690,204,.32,.22,mWhite,5.35,gB);dots.push({p:[690,204],t:2,n:'UPLIGHTER',h:5.5});
+(function(){var n=neb(675,200,7,0x7a3dff);gA.remove(n);gB.add(n);nebs.push(n);})();
 /* B: lanterns and orbs over the rug */
 var lanterns=[[470,150,7.6,.4],[470,240,7.3,.5],[575,140,8.0,.3],[610,200,7.5,.42],[560,300,7.9,.34],[640,290,7.3,.45],[500,330,8.0,.3],[660,150,7.7,.35],[440,290,7.5,.38]].map(function(a,i){
   var x=X(a[0]),z=Z(a[1]),o={ph:i*.137};
@@ -568,7 +575,7 @@ function blob(r,a,y){var pad=14,m=new THREE.Mesh(new THREE.PlaneGeometry((r[2]-r
   m.rotation.x=-Math.PI/2;m.position.set(X((r[0]+r[2])/2),y||.035,Z((r[1]+r[3])/2));m.renderOrder=1;scene.add(m);}
 [[420,78,680,138],[620,138,680,232],[502,429,594,445],[495,232,580,272],[268,92,312,136],[419,523,548,690],[381,667,415,692],[552,667,586,692],
  [816,452,876,568],[834,576,874,610],[872,250,908,370],[818,285,852,325],[164,505,188,564],[152,80,205,380]].forEach(function(r){blob(r);});
-[[712,422],[706,190],[888,96],[706,110],[190,470],[290,114],[587,472],[774,511]].forEach(function(p){blob([p[0]-12,p[1]-12,p[0]+12,p[1]+12],.5);});
+[[712,422],[706,190],[888,96],[714,148],[706,110],[190,470],[290,114],[587,472],[774,511]].forEach(function(p){blob([p[0]-12,p[1]-12,p[0]+12,p[1]+12],.5);});
 scene.traverse(function(o){if(!o.isMesh)return;var m=o.material;if(m.transparent||m.isMeshBasicMaterial){o.castShadow=o.receiveShadow=false;return;}o.castShadow=true;o.receiveShadow=true;});
 
 /* ---------- the tour ---------- */
@@ -594,21 +601,21 @@ var stops=[
    [3,'KEF LS60 Wireless towers in white on each side of the étagère, with the KC92 sub. <b>$5,999.99</b> and <b>$2,499.99</b>.'],
    [3,'A video projector on a pole behind the sofa throws slow visuals onto this TV wall, over a thin pull-down screen in front of the TV: Hisense C3 Ultra Max, <b>$2,848.97</b> at projectorscreen.com.']]},
  {t:'Look up',cam:[455,300],look:[545,185,9.4],li:[
-   [1,'Your galaxy projector on the floor by the bistro table already puts stars on the ceiling, around your black sputnik light. The Homestar Flux (about <b>$210</b>) is the upgrade for a real star field.'],
-   [1,'A BlissLights Sky Lite Evolve adds drifting nebula and green laser points. <b>$74.99</b> for two; the blue one goes in the bedroom.'],
+   [1,'Your galaxy projector on the floor by the bistro table already puts stars on the ceiling, around your black sputnik light.'],
+   [1,'A Govee star projector on the top shelf of the TV stand adds drifting stars, nebula and green laser points across the ceiling.'],
    [2,'Paper lanterns and orbs hang over the rug at mixed heights.']]},
  {t:'Trees at the glass',cam:[480,370],look:[730,260,4.8],li:[
-   [2,'Your ficus already stands in the window corner by the sofa, left of the clock pier. The corner right of the balcony door, by the TV wall, gets a 6 ft faux olive in a white planter (<b>$79.99</b>, Target). Each is lit from the floor in a saturated colour: the Sherwood Forest look.'],
+   [2,'Two 6 ft faux olives in white planters (<b>$79.99</b> each, Target), one in each window corner. Olive 1 stands right of the balcony door, by the TV wall. Olive 2 stands in the corner by the sofa, left of the clock pier, beside your ficus. Each is lit from the floor in a saturated colour: the Sherwood Forest look.'],
    [2,'A third on the balcony, beside your egg chair and loveseat, glows through the glass and makes the room feel deeper.'],
    [0,'Your Insigne <i>Woman Shadow</i> glass art (35 × 55 in, delivered Dec 14) hangs on the window pier; the clock moves to another wall.','pier'],
-   [2,'Uplights: the Govee floor lamp and table lamp from today’s Target pickup.']]},
+   [2,'Uplights, from today’s Target pickup: the Govee Lyra floor lamp behind Olive 1’s pot, the Govee table lamp behind Olive 2’s pot, and the Govee Uplighter, a tall pole with a round head, beside the ficus, throwing a nebula onto the ceiling.']]},
  {t:'The wall behind the sofa',cam:[540,345],look:[540,78,3.4],li:[
    [1,'Hue Signe gradient floor lamps in white stand against the long wall behind your sectional, opposite the TV, and wash it in colour. <b>$379.99</b> each; the recommended kit has one, the Full tier adds the second.'],
    [0,'Your <i>In vs. Out of My Control</i> acrylic print (40 in wide, 60 in tall, delivered Dec 15, not hung yet) goes over the sofa: the planned spot is 8 in above the sofa back, about 10 in left of your Wi-Fi box. Acrylic reflects, so keep lasers and the projector beam off it.'],
    [0,'Your gold-base table lamp with the cream shade stays beside the sofa at the window end as warm fill, and your black arc lamp curves over the sofa.'],
    [1,'The Hue Bridge Pro runs every Hue light, the scenes and the music sync. <b>$149.99</b>.']]},
  {t:'Bedroom',cam:[585,478],look:[470,640,3.6],li:[
-   [1,'The blue BlissLights projector on one of your black nightstands gives the bedroom its own quiet sky.'],
+   [1,'A Govee Galaxy 2 Pro projector on one of your black nightstands gives the bedroom its own quiet sky.'],
    [0,'As in your video: the queen bed on its low black frame, grey duvet, white sheets and two grey pillows, against the ornate white and silver scroll headboard, with a black Huuger nightstand on each side.'],
    [0,'The white sliding closet doors run along the wall by the door, the frosted sliding panels close off the flex room, and your black tower fan stands in the corner by them. Your floor mirror is out by the entry.'],
    [0,'Nothing else is added, so it stays a place to sleep.']]},
@@ -718,29 +725,34 @@ function walk(dt){
 
 /* ---------- the map ---------- */
 var mp=document.getElementById('map'),mg=mp.getContext('2d'),MK=1;
-var MD=1;
+var MD=1,mapLay={key:''};
 function mapSize(){var r=mp.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);mp.width=Math.round(r.width*d);mp.height=Math.round(r.height*d);MK=mp.width/880;MD=d;
   var tc=document.getElementById('tags');tc.width=Math.round(tc.clientWidth*d);tc.height=Math.round(tc.clientHeight*d);}
 /* name labels: each tries spots around its dot (right, left, above, below, corners, then farther out with a leader line)
    and takes the first that hits no other label, no dot and stays inside the box; crowded dots choose first */
-function tagLayout(g,items,W,Hh,fs,d){
+function tagLayout(g,items,W,Hh,fs,d,seed){
   g.font='600 '+fs+'px Figtree,"Avenir Next","Segoe UI",sans-serif';
   var ph=fs*1.45,px=4*d,placed=[],out=[];
   items.forEach(function(it){it.w=g.measureText(it.n).width+2*px;it.nb=0;
     items.forEach(function(o){if(o!==it&&Math.abs(o.x-it.x)<it.w*1.2&&Math.abs(o.y-it.y)<ph*3)it.nb++;});});
-  var order=items.filter(function(it){return it.n;}).sort(function(a,b){return b.nb-a.nb||a.y-b.y;});
+  var order=items.filter(function(it){return it.n;}).sort(function(a,b){return b.nb-a.nb||a.y-b.y;}),total=0;
+  if(seed){var q=seed;for(var j=order.length-1;j>0;j--){q=(q*1103515245+12345)%2147483648;var k2=q%(j+1),tmp=order[j];order[j]=order[k2];order[k2]=tmp;}}
   function hit(a,b){return a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];}
   order.forEach(function(it){var best=null,bs=1e9,w=it.w,h=ph;
     var cands=it.only?[[it.x-w/2,it.y-h/2,0]]:[];
     for(var k=0;k<8;k++){var e=it.r+3*d+k*h*.9;
-      [[e,-h/2],[-e-w,-h/2],[-w/2,-e-h],[-w/2,e],[e*.75,-e*.75-h],[e*.75,e*.75],[-e*.75-w,-e*.75-h],[-e*.75-w,e*.75]].forEach(function(o){cands.push([it.x+o[0],it.y+o[1],k]);});}
-    cands.forEach(function(c){if(bs===0)return;var b=[c[0],c[1],w,h],sc=c[2]*.5;
+      [[e,-h/2],[-e-w,-h/2],[-w/2,-e-h],[-w/2,e],[e*.75,-e*.75-h],[e*.75,e*.75],[-e*.75-w,-e*.75-h],[-e*.75-w,e*.75],[it.r-w,e],[it.r-w,-e-h],[-it.r,e],[-it.r,-e-h]].forEach(function(o){cands.push([it.x+o[0],it.y+o[1],k]);});}
+    cands.forEach(function(c){if(bs===0)return;var b=[c[0],c[1],w,h],sc=c[2]*1.5;
+      if(c[2]>0){var ex=Math.max(b[0],Math.min(it.x,b[0]+w)),ey=Math.max(b[1],Math.min(it.y,b[1]+h)),vx=ex-it.x,vy=ey-it.y,L2=vx*vx+vy*vy||1;
+        items.forEach(function(o){if(o===it||o.only)return;var u=Math.max(0,Math.min(1,((o.x-it.x)*vx+(o.y-it.y)*vy)/L2)),dx=it.x+u*vx-o.x,dy=it.y+u*vy-o.y;
+          if(dx*dx+dy*dy<Math.pow(o.r+2*d,2))sc+=8;});
+        placed.forEach(function(p){if(ex!==p[0]&&hit([Math.min(it.x,ex),Math.min(it.y,ey),Math.abs(vx)+1,Math.abs(vy)+1],p)&&!hit(b,p))sc+=3;});}
       if(b[0]<2*d||b[1]<2*d||b[0]+w>W-2*d||b[1]+h>Hh-2*d)sc+=200;
       placed.forEach(function(p){if(hit(b,p))sc+=100;});
-      items.forEach(function(o){if(o.only||(it.g&&o.g===it.g))return;var rr=o.r+1.5*d;if(hit(b,[o.x-rr,o.y-rr,2*rr,2*rr]))sc+=o===it?20:6;});
+      items.forEach(function(o){if(o.only||(it.g&&o.g===it.g))return;var rr=o.r+1.5*d;if(hit(b,[o.x-rr,o.y-rr,2*rr,2*rr]))sc+=o===it?20:25;});
       if(sc<bs){bs=sc;best=b.concat(c[2]);}});
-    placed.push(best.slice(0,4));out.push({it:it,b:best});});
-  return out;}
+    placed.push(best.slice(0,4));out.push({it:it,b:best});total+=bs;});
+  out.score=total;return out;}
 function tagDraw(g,lay,fs,d){
   g.font='600 '+fs+'px Figtree,"Avenir Next","Segoe UI",sans-serif';g.textBaseline='middle';g.textAlign='left';
   lay.forEach(function(L){var b=L.b,it=L.it;if(b[4]>0){var cx=Math.max(b[0],Math.min(it.x,b[0]+b[2])),cy=Math.max(b[1],Math.min(it.y,b[1]+b[3]));
@@ -768,7 +780,11 @@ function drawMap(){
   var dr=Math.min(3.2*MK/.2,4.2*MD),items=[];
   dots.forEach(function(d){if(d.t>state.tier||d.only)return;mg.fillStyle=cl[d.t];mg.beginPath();mg.arc(mx(d.p[0]),my(d.p[1]),dr,0,7);mg.fill();});
   if(tagsOn){dots.forEach(function(d){if(d.t>state.tier)return;items.push({x:mx(d.p[0]),y:my(d.p[1]),r:d.only?0:dr,n:d.n,c:cl[d.t],g:d.g,only:d.only});});
-    var fs=(mp.width/MD<300?9.5:10.5)*MD;tagDraw(mg,tagLayout(mg,items,mp.width,mp.height,fs,MD),fs,MD);}
+    var fs=(mp.width/MD<300?9.5:10.5)*MD,key=state.tier+'|'+mp.width+'|'+mp.height;
+    /* the map never moves, so try a few placement orders once per tier and size and keep the tidiest */
+    if(mapLay.key!==key){var best=null;for(var sd=0;sd<60;sd++){var L=tagLayout(mg,items,mp.width,mp.height,fs,MD,sd&&sd*7919);if(!best||L.score<best.score)best=L;if(best.score<1)break;}mapLay={key:key,lay:best};}
+    else{var byN={};items.forEach(function(it){byN[it.n]=it;});mapLay.lay.forEach(function(L){if(byN[L.it.n])L.it=byN[L.it.n];});}
+    tagDraw(mg,mapLay.lay,fs,MD);}
   if(state.y<=H){var px=state.x/S+OX,py=state.z/S+OY,a=state.ry,u=Math.min(7*MK/.2,8*MD);
     mg.save();mg.translate(mx(px),my(py));mg.rotate(-a);mg.fillStyle='#fff';mg.beginPath();mg.moveTo(0,-u*1.5);mg.lineTo(u*.9,u);mg.lineTo(-u*.9,u);mg.closePath();mg.fill();mg.restore();}
 }
