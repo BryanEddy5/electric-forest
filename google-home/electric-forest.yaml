@@ -1,0 +1,55 @@
+metadata:
+  name: Electric Forest - Electric Forest
+  description: Magenta and electric blue trees, lime accents, violet halo, mirror ball on.
+automations:
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Electric Forest
+    actions:
+      - type: device.command.ActivateScene
+        devices: Electric Forest Hue - Living Room
+        activate: true
+      - type: device.command.ColorAbsolute
+        devices:
+          - Olive One - Living Room
+          - Ficus Uplight - Living Room
+        color:
+          spectrumRGB: 16711840 # FF00A0 magenta
+      - type: device.command.ColorAbsolute
+        devices:
+          - Olive Two - Living Room
+          - Lanterns - Living Room
+        color:
+          spectrumRGB: 1982719 # 1E40FF electric blue
+      - type: device.command.ColorAbsolute
+        devices:
+          - TV Strip - Living Room
+          - Vines - Living Room
+        color:
+          spectrumRGB: 8191744 # 7CFF00 lime
+      - type: device.command.BrightnessAbsolute
+        devices:
+          - Olive One - Living Room
+          - Olive Two - Living Room
+          - Ficus Uplight - Living Room
+        brightness: 80
+      - type: device.command.BrightnessAbsolute
+        devices:
+          - Lanterns - Living Room
+        brightness: 70
+      - type: device.command.BrightnessAbsolute
+        devices:
+          - TV Strip - Living Room
+          - Vines - Living Room
+        brightness: 60
+      - type: device.command.OnOff
+        devices:
+          - Star Projector - Living Room
+          - Mirror Ball - Living Room
+          - Pin Spots - Living Room
+        on: true
+      - type: device.command.OnOff
+        devices:
+          - Bedroom Sky - Bedroom
+        on: false

@@ -1,0 +1,46 @@
+{
+  "theme": "Starfall",
+  "hue_scene": "Starfall Hue",
+  "room": "Living room",
+  "description": "Wind-down after 10pm: faint cyan halo, Signe gradient midnight blue to cyan, midnight blue lanterns, all at 10%.",
+  "targets": [
+    {
+      "match": "exact",
+      "names": [
+        "TV Halo Left",
+        "TV Halo Right"
+      ],
+      "on": true,
+      "color": "#00E5FF",
+      "brightness": 10
+    },
+    {
+      "match": "prefix",
+      "names": [
+        "Signe"
+      ],
+      "on": true,
+      "gradient": [
+        "#0A1A4F",
+        "#00E5FF"
+      ],
+      "brightness": 10
+    },
+    {
+      "match": "prefix",
+      "names": [
+        "Lantern"
+      ],
+      "on": true,
+      "color": "#0A1A4F",
+      "brightness": 10
+    },
+    {
+      "match": "exact",
+      "names": [
+        "Mirror Ball"
+      ],
+      "on": false
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "theme": "Movie",
+  "hue_scene": "Movie Hue",
+  "room": "Living room",
+  "description": "Dim white halo behind the TV; every other Hue light off.",
+  "targets": [
+    {
+      "match": "exact",
+      "names": [
+        "TV Halo Left",
+        "TV Halo Right"
+      ],
+      "on": true,
+      "color": "#FFFFFF",
+      "brightness": 10
+    },
+    {
+      "match": "prefix",
+      "names": [
+        "Signe"
+      ],
+      "on": false
+    },
+    {
+      "match": "prefix",
+      "names": [
+        "Lantern"
+      ],
+      "on": false
+    },
+    {
+      "match": "exact",
+      "names": [
+        "Mirror Ball"
+      ],
+      "on": false
+    }
+  ]
+}

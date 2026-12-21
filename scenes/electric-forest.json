@@ -1,0 +1,46 @@
+{
+  "theme": "Electric Forest",
+  "hue_scene": "Electric Forest Hue",
+  "room": "Living room",
+  "description": "The main scene: violet halo, Signe gradient violet to magenta, electric blue lanterns; start Spotify sync in the Hue app for the beat.",
+  "targets": [
+    {
+      "match": "exact",
+      "names": [
+        "TV Halo Left",
+        "TV Halo Right"
+      ],
+      "on": true,
+      "color": "#8A2BE2",
+      "brightness": 80
+    },
+    {
+      "match": "prefix",
+      "names": [
+        "Signe"
+      ],
+      "on": true,
+      "gradient": [
+        "#8A2BE2",
+        "#FF00A0"
+      ],
+      "brightness": 80
+    },
+    {
+      "match": "prefix",
+      "names": [
+        "Lantern"
+      ],
+      "on": true,
+      "color": "#1E40FF",
+      "brightness": 70
+    },
+    {
+      "match": "exact",
+      "names": [
+        "Mirror Ball"
+      ],
+      "on": true
+    }
+  ]
+}

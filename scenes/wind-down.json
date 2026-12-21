@@ -1,0 +1,41 @@
+{
+  "theme": "Wind Down",
+  "hue_scene": "Wind Down Hue",
+  "room": "Living room",
+  "description": "Warm and low: warm candle Signe and lanterns; halo off.",
+  "targets": [
+    {
+      "match": "exact",
+      "names": [
+        "TV Halo Left",
+        "TV Halo Right"
+      ],
+      "on": false
+    },
+    {
+      "match": "prefix",
+      "names": [
+        "Signe"
+      ],
+      "on": true,
+      "color": "#FF9329",
+      "brightness": 15
+    },
+    {
+      "match": "prefix",
+      "names": [
+        "Lantern"
+      ],
+      "on": true,
+      "color": "#FF9329",
+      "brightness": 20
+    },
+    {
+      "match": "exact",
+      "names": [
+        "Mirror Ball"
+      ],
+      "on": false
+    }
+  ]
+}

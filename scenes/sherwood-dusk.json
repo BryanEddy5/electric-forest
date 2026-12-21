@@ -1,0 +1,43 @@
+{
+  "theme": "Sherwood Dusk",
+  "hue_scene": "Sherwood Dusk Hue",
+  "room": "Living room",
+  "description": "Arriving, dinner, talking: static teal halo, amber Signe and lanterns at 40%.",
+  "targets": [
+    {
+      "match": "exact",
+      "names": [
+        "TV Halo Left",
+        "TV Halo Right"
+      ],
+      "on": true,
+      "color": "#008080",
+      "brightness": 40
+    },
+    {
+      "match": "prefix",
+      "names": [
+        "Signe"
+      ],
+      "on": true,
+      "color": "#FFB000",
+      "brightness": 40
+    },
+    {
+      "match": "prefix",
+      "names": [
+        "Lantern"
+      ],
+      "on": true,
+      "color": "#FFB000",
+      "brightness": 40
+    },
+    {
+      "match": "exact",
+      "names": [
+        "Mirror Ball"
+      ],
+      "on": false
+    }
+  ]
+}

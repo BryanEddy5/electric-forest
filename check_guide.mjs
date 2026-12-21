@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // check_guide.mjs: fail when the walkthrough (index.html) and the placement guide disagree on any item.
 //
-//   node check_guide.mjs --guide <guide.html | https://...> [--walk <index.html | https://...>]
+//   node check_guide.mjs [--guide <guide.html | https://...>] [--walk <index.html | https://...>]
 //
 // The guide is the claude.ai artifact "Electric Forest placement guide" (https://claude.ai/artifact/NMSCaHFBy5No3wG6SmxgRH).
 // claude.ai serves it inside a signed frame, so save its HTML first (the claude-artifacts read_artifact tool returns it)
-// and pass the file. --walk defaults to index.html next to this script; pass https://bryaneddy5.github.io/electric-forest/
+// and pass the file. --guide defaults to guide/index.html, the repo's copy of the guide; --walk defaults to index.html next to this script; pass https://bryaneddy5.github.io/electric-forest/
 // to check the live site.
 //
 // Compared for every item: number, label, item text, room, spot text and status (key and wording).
@@ -17,8 +17,7 @@ import { fileURLToPath } from 'url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
-const guideSrc = arg('--guide'), walkSrc = arg('--walk') || path.join(here, 'index.html');
-if (!guideSrc) { console.error('usage: node check_guide.mjs --guide <guide.html|url> [--walk <index.html|url>]'); process.exit(2); }
+const guideSrc = arg('--guide') || path.join(here, 'guide', 'index.html'), walkSrc = arg('--walk') || path.join(here, 'index.html');
 const load = async s => /^https?:/.test(s) ? (await fetch(s)).text() : fs.readFileSync(s, 'utf8');
 
 // items with no fixed spot in the room, so no dot in the 3D scene
