@@ -545,7 +545,7 @@ function neb(px,py,size,colr){var m=new THREE.Mesh(new THREE.PlaneGeometry(size,
   m.rotation.x=Math.PI/2;m.position.set(X(px),H-.06,Z(py));m.userData={x:X(px),z:Z(py),ph:Math.random()*6};gA.add(m);return m;}
 var nebs=[neb(300,200,13,0x2f6bff),neb(520,260,15,0x9b3dff),neb(640,150,11,0x23d9a5),neb(450,570,10,0x2f6bff),neb(720,580,10,0x6a4dff)];
 var bedGlow=lamp(gA,X(470),7.6,Z(575),11);
-/* guide item 14: the old galaxy projector is retired; the two Govee projectors cover the ceiling */          /* owned galaxy projector on the floor by the bistro table (seen in video) */
+/* guide item 14: the old galaxy projector is retired; the two Govee projectors cover the ceiling */
 cyl(560,436,.14,.28,mBlack,3.0,gA);dots.push({p:[560,436],t:1,id:11,n:gname(11),h:3.2}); /* guide item 11: Govee star light projector on the stand's top shelf, aimed straight up */
 /* A: Govee LED strip (guide item 10) along the back edge of the stand's top shelf, under the TV */
 var strip={m:box([506,442,590,443.4],.035,basic(),3.0,false,null,gA)};
@@ -598,7 +598,7 @@ var lanterns=[[485,222,6.35],[595,222,6.85],[480,292,6.6],[600,290,6.2],[540,190
   var hk=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),mWhite);hk.position.set(x,H-.05,z);gB.add(hk);
   o.g=glow(x,a[2],z,r*4.2,r*4.2,gB);dots.push({p:a,t:2,id:15,g:'lan'});return o;});
 dots.push({p:[540,256],t:2,id:15,n:gname(15),h:6.6,g:'lan',only:true}); /* one label for the group; no dot of its own */
-dots.push({p:[600,290],t:2,id:19,n:gname(19),h:H,g:'lan',only:true});dots.push({p:[485,222],t:2,id:23,n:gname(23),h:6.35,g:'lan',only:true});
+dots.push({p:[600,290],t:2,id:19,n:gname(19),h:H,g:'lan'});dots.push({p:[485,222],t:2,id:23,n:gname(23),h:6.35,g:'lan'}); /* a hook over one lantern, the Hue Go inside another */
 var lanL=[lamp(gB,X(500),6.4,Z(240),12),lamp(gB,X(590),6.4,Z(260),12)];
 /* B: mirror ball over the bistro table */
 var BX=X(290),BY=H-1.25,BZ=Z(114); /* guide item 13: over the bistro table */
@@ -608,7 +608,7 @@ ball.position.set(BX,BY,BZ);gC.add(ball);var pin=lamp(gC,BX-1.0,BY-.4,BZ+.9,4.5)
 [[199,146],[199,168]].forEach(function(p){cyl(p[0],p[1],.09,.28,mBlack,3.02,gC);});
 dots.push({p:[199,157],t:3,id:13,n:gname(13,'PIN SPOTS'),h:3.2});
 /* guide item 25: the Hue Smart Plug the motor plugs into, on the wall over the counter */
-box([152,182,154.5,190],.3,mWhite,3.25,false,null,gC);dots.push({p:[156,186],t:3,id:25,n:gname(25),h:3.4});
+box([210,75,218,76.4],.32,mWhite,1.0,false,null,gC);dots.push({p:[214,80],t:3,id:25,n:gname(25),h:1.15}); /* at outlet height on the kitchen-end wall */
 gC.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(BX,BY+.5,BZ),new THREE.Vector3(BX,H,BZ)]),new THREE.LineBasicMaterial({color:0x777777})));
 var ND=150,dirs=[],dotPos=new Float32Array(ND*3);
 for(var i=0;i<ND;i++){var yy=.42-(i+.5)/ND*1.12,rr=Math.sqrt(Math.max(0,1-yy*yy)),th=i*2.39996;dirs.push([Math.cos(th)*rr,yy,Math.sin(th)*rr]);}
@@ -639,9 +639,9 @@ var P='';
 var stops=[
  {k:'top',t:'Your apartment from above',cam:[470,850,25],look:[470,400,0],li:[
    [0,'Walls and rooms follow the apartment’s published floor plan; the furniture follows your walkthrough video.'],
-   [0,'Every light is one of the 22 items in the <a href="https://claude.ai/artifact/NMSCaHFBy5No3wG6SmxgRH" target="_blank" rel="noopener">placement guide</a>, with the same number, name, spot and status. Press Items for the list, Labels to name the dots.'],
+   [0,'Every light is one of the {#} items in the <a href="https://claude.ai/artifact/NMSCaHFBy5No3wG6SmxgRH" target="_blank" rel="noopener">placement guide</a>, with the same number, name, spot and status. Press Items for the list, Labels to name the dots.'],
    [0,'Dot colours follow the guide: green bought, amber ordered or arriving, pink to buy, blue owned.'],
-   [0,'Setup A is the Hue lights, the strip and the projectors; B adds the trees, Govee lamps, lanterns with their Hue Go, the vines with their Twinkly strings and the balcony lights; C adds the mirror ball on its Hue plug. The scenes are the five in your setup note.'],
+   [0,'Setup A is the Hue lights, the strip and the projectors; B adds the trees, Govee lamps, lanterns with their Hue Go, the vines with their Twinkly strings and the balcony lights; C adds the mirror ball on its Hue plug. The scenes are the four in your setup note, plus Lights on.'],
    [0,'Press Next stop to walk the guide’s walls in order: TV wall, window wall, sofa wall, the ceiling over the rug, bedroom, balcony.']]},
  {k:'in',t:'Walking in',cam:[214,418],look:[640,235,4.8],li:[
    [0,'From the door you see the whole main room: the kitchen wall behind you on the left, your bistro table at its far end, the sectional along the left long wall, the TV on the right wall past the bedroom doorway, and the windows, pier and balcony door ahead.'],
@@ -701,7 +701,7 @@ function card(){var s=stops[state.stop];
   document.getElementById('title').textContent=s.t;
   var tags=['','A','B','C'];
   document.getElementById('lines').innerHTML=s.li.filter(function(l){return l[2]!=='pier'||state.pierArt;}).map(function(l){var off=l[0]>state.tier;
-    return '<li class="'+(off?'off':'')+'">'+l[1].replace(/\{(\d+)\}/g,function(_,n){return itemRef(+n);})+(off?'<span class="tag">in setup '+tags[l[0]]+'</span>':'')+'</li>';}).join('');
+    return '<li class="'+(off?'off':'')+'">'+l[1].replace(/\{#\}/g,String(GUIDE.length)).replace(/\{(\d+)\}/g,function(_,n){return itemRef(+n);})+(off?'<span class="tag">in setup '+tags[l[0]]+'</span>':'')+'</li>';}).join('');
   document.getElementById('prev').disabled=state.stop===0;document.getElementById('prev').style.opacity=state.stop===0?.4:1;
   document.getElementById('next').textContent=state.stop===stops.length-1?'Back to the top':'Next stop';
   document.getElementById('hint').textContent=/\$/.test(s.li.map(function(l){return l[1];}).join(''))?P:(coarse?'Pad to walk, drag to look.':'W A S D to walk, drag to look.');
@@ -782,9 +782,12 @@ function walk(dt){
   if(turn){state.fly=null;state.ry+=turn*1.7*dt;}
   if(Math.abs(f)<.05&&Math.abs(s)<.05)return;
   if(state.y>H){go(1);return;}
-  state.fly=null;state.walked=true;
+  state.fly=null;
   var sp=6.5*dt,sn=Math.sin(state.ry),cs=Math.cos(state.ry),nx=state.x+(-sn*f+cs*s)*sp,nz=state.z+(-cs*f-sn*s)*sp;
-  if(free(nx,state.z))state.x=nx;if(free(state.x,nz))state.z=nz;
+  /* a stop can start inside furniture (on the sofa, at the table): let the first steps walk out of it */
+  var stuck=!free(state.x,state.z),ox=state.x,oz=state.z;
+  if(stuck||free(nx,state.z))state.x=nx;if(stuck||free(state.x,nz))state.z=nz;
+  if(state.x!==ox||state.z!==oz)state.walked=true;
 }
 
 /* ---------- the map ---------- */
