@@ -1,0 +1,71 @@
+# Star Projector
+
+**Status:** arriving. **Version:** 1
+
+Govee Star Light Projector (H6093). Aurora and laser stars on the ceiling.
+
+## Place
+
+- Suggested: low, away from the couch, aimed straight up
+
+## Size and build
+
+Looked up, not measured.
+
+- 0.15 x 0.16 x 0.22 m; the head pivots up and down ([Space.com](https://www.space.com/stargazing/astronomy-kit/govee-star-light-projector-review))
+- Covers up to about 60 square metres, more than this ceiling
+
+## Layers and zones
+
+Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is measured.
+
+| Layer | Zones | Where it lights | Control | Speed | Map |
+|---|---|---|---|---|---|
+| Aurora | unknown | ceiling | on, off and brightness are likely; colour is unproven | unknown | not mapped |
+| Laser stars | not zones: fixed points | ceiling | unknown | unknown | not mapped |
+| Motors | 3, from the maker's page | turn the patterns | unknown | unknown | not mapped |
+
+## Job in the show
+
+- Accent: on for big moments only, at least 8 bars at a time
+
+## Not used yet
+
+- Everything: it has not arrived
+
+## Settings and limits
+
+- No beam at eye level for anyone lying, sitting or standing
+- Laser class: one excerpt says Class 2. Check the label
+
+Draft settings:
+
+```json
+{"job": "accent", "on": "big moments", "share": 0.3, "min_on_bars": 8}
+```
+
+## Feedback and history
+
+- none yet
+
+Full history: [`METRICS.md`](../METRICS.md).
+
+## Tests before it is approved
+
+- [ ] Read the laser label and check every eye level first
+- [ ] Right light: a slow colour fade, and Bryan says which lamp moved
+- [ ] Control: colour, brightness and off, and it comes back after being unplugged
+- [ ] Which of aurora, stars and motors answer on their own
+- [ ] Alone on the loop: 5 loops against the limits above
+- [ ] With the approved lamps: balance, sync, and 3 flashes a second at most for all together
+- [ ] Stays out unless listed in `show_lights`, checked after a restart
+- [ ] Bryan, from the couch, after dark
+
+## Open questions
+
+- Does its aurora fight with the Ceiling Light's ripple? Try one at a time
+
+## Change log
+
+- 2026-12-21, v1: first version.
+- 2026-12-21: size and build added from published sources.

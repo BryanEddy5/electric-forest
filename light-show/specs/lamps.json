@@ -1,0 +1,1130 @@
+{
+ "about": "Zone data per lamp; shape in LAMP-MODEL.md. null = unknown. height_in_lamp: 0 lowest to 1 highest zone, from the centre of the light in the picture. side_seen: as the couch camera sees it.",
+ "zones": [
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 0,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.18,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "right",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": {
+    "value": "between the two",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 1,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.04,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "left",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.98,
+   "facing": {
+    "value": "towards the camera or left",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 2,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.0,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "unclear",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.99,
+   "facing": {
+    "value": "between the two",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 3,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.76,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "right",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.98,
+   "facing": {
+    "value": "right, away from the camera",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 4,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.1,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "left",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.98,
+   "facing": {
+    "value": "between the two",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 5,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.22,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "left",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.97,
+   "facing": {
+    "value": "towards the camera or left",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 6,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.45,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "right",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.97,
+   "facing": {
+    "value": "right, away from the camera",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 7,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.55,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "right",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.96,
+   "facing": {
+    "value": "right, away from the camera",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 8,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.28,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "left",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.97,
+   "facing": {
+    "value": "towards the camera or left",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 9,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.36,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "left",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.97,
+   "facing": {
+    "value": "towards the camera or left",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 10,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.65,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "right",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.96,
+   "facing": {
+    "value": "right, away from the camera",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 11,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.75,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "right",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.97,
+   "facing": {
+    "value": "right, away from the camera",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 12,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.42,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "left",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.96,
+   "facing": {
+    "value": "towards the camera or left",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 13,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.5,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "left",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.98,
+   "facing": {
+    "value": "towards the camera or left",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 14,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.86,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "right",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.97,
+   "facing": {
+    "value": "right, away from the camera",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 15,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.72,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "right",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.98,
+   "facing": {
+    "value": "right, away from the camera",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 16,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.65,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "left",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.98,
+   "facing": {
+    "value": "towards the camera or left",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 17,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.73,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "right",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.99,
+   "facing": {
+    "value": "right, away from the camera",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 18,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 1.0,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "right",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.98,
+   "facing": {
+    "value": "right, away from the camera",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "table-lamp",
+   "layer": "body",
+   "zone": 19,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.65,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": "unclear",
+   "lit": true,
+   "seen_as": "direct",
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": 0.98,
+   "facing": {
+    "value": "between the two",
+    "from": "seen",
+    "sure": "medium"
+   }
+  },
+  {
+   "lamp": "tree-lamp",
+   "layer": "strip",
+   "zone": 0,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.0,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "wall behind",
+    "from": "seen",
+    "sure": "medium"
+   },
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "tree-lamp",
+   "layer": "strip",
+   "zone": 1,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.09,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "wall behind",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "tree-lamp",
+   "layer": "strip",
+   "zone": 2,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.18,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "wall behind",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "tree-lamp",
+   "layer": "strip",
+   "zone": 3,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.27,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "wall behind",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "tree-lamp",
+   "layer": "strip",
+   "zone": 4,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.36,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "wall behind",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "tree-lamp",
+   "layer": "strip",
+   "zone": 5,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.45,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "wall behind",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "tree-lamp",
+   "layer": "strip",
+   "zone": 6,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.55,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "wall behind",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "tree-lamp",
+   "layer": "strip",
+   "zone": 7,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.64,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "wall behind",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "tree-lamp",
+   "layer": "strip",
+   "zone": 8,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.73,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "wall behind",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "tree-lamp",
+   "layer": "strip",
+   "zone": 9,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.82,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "wall behind",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "tree-lamp",
+   "layer": "strip",
+   "zone": 10,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.91,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "wall behind",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "tree-lamp",
+   "layer": "strip",
+   "zone": 11,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 1.0,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "wall behind",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "stream",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "ceiling-light",
+   "layer": "ring",
+   "zone": 0,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": 270,
+    "height_in_lamp": null,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "direct",
+   "facing": {
+    "value": "right",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "lan",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "ceiling-light",
+   "layer": "ring",
+   "zone": 1,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": 315,
+    "height_in_lamp": null,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "direct",
+   "facing": {
+    "value": "right, towards the room",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "lan",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "ceiling-light",
+   "layer": "ring",
+   "zone": 2,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": 0,
+    "height_in_lamp": null,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "direct",
+   "facing": {
+    "value": "towards the room",
+    "from": "seen",
+    "sure": "medium"
+   },
+   "control": {
+    "path": "lan",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "ceiling-light",
+   "layer": "ring",
+   "zone": 3,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": 45,
+    "height_in_lamp": null,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "direct",
+   "facing": {
+    "value": "left, towards the room",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "lan",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "ceiling-light",
+   "layer": "ring",
+   "zone": 4,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": 90,
+    "height_in_lamp": null,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "direct",
+   "facing": {
+    "value": "left",
+    "from": "seen",
+    "sure": "high"
+   },
+   "control": {
+    "path": "lan",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "ceiling-light",
+   "layer": "ring",
+   "zone": 5,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": 135,
+    "height_in_lamp": null,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "left, towards the wall",
+    "from": "seen",
+    "sure": "medium"
+   },
+   "control": {
+    "path": "lan",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "ceiling-light",
+   "layer": "ring",
+   "zone": 6,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": 180,
+    "height_in_lamp": null,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "wall behind",
+    "from": "seen",
+    "sure": "medium"
+   },
+   "control": {
+    "path": "lan",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  },
+  {
+   "lamp": "ceiling-light",
+   "layer": "ring",
+   "zone": 7,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": 225,
+    "height_in_lamp": null,
+    "from": "seen"
+   },
+   "aim": null,
+   "lit": true,
+   "seen_as": "wall",
+   "facing": {
+    "value": "right, towards the wall",
+    "from": "seen",
+    "sure": "medium"
+   },
+   "control": {
+    "path": "lan",
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb"
+  }
+ ],
+ "notes": {
+  "table-lamp/body": "Facing from direct light against the reflection in the gold lamp and spill on the window behind. Zones fall into two facings, two zones at a time; the two zones of a pair (6-7, 8-9, 10-11, 12-13) look nearly the same. That fits a zigzag up two sides better than a true spiral of four facings. Not proven.",
+  "tree-lamp/strip": "height_in_lamp is by order (even spacing assumed). 12 zones tried, all lit, each higher than the last. More than 12 not tried; the TV hides anything above zone 11.",
+  "ceiling-light/ring": "around: degrees from above, clockwise, 0 towards the couch; steps of 45 from the picture, so an estimate. The numbers run clockwise seen from above."
+ }
+}
