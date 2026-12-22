@@ -33,7 +33,7 @@ As of 2026-12-21. A song moves up only when the stage is really finished. Stage 
 | Stage | Finished when |
 |---|---|
 | 1 Spec written | feel, colours and limits are set |
-| 2 Beat map ready | the map is checked and repaired, or was clean |
+| 2 Beat map ready | bar spacing is checked, and repaired where it was uneven |
 | 3 Draft reviewed | the whole song is planned, simulated, and checked by someone who didn't write it |
 | 4 In the show, first draft | it plays on the lamps |
 | 5 Parts approved | Bryan approved at least one part on the lamps |
@@ -43,10 +43,10 @@ As of 2026-12-21. A song moves up only when the stage is really finished. Stage 
 |---|---|---|---|
 | [Moon Over Tacoma](moon-over-tacoma.md) | 5 of 6 | 1 | One full play judged from the couch after dark, with the smoother brightness |
 | [Soft Blankets](soft-blankets.md) | 4 of 6 | 2 | Watch it; then its slow close |
-| [So Much](so-much.md) | 4 of 6 | 2 | Watch it: does the lime ceiling work? |
+| [So Much](so-much.md) | 4 of 6 | 2 | Second check of the revised draft; then watch it: does the lime ceiling work? |
 | [Sweet Dreams](sweet-dreams.md) | 4 of 6 | 2 | Watch it; then its slow close |
 | [Butterflies and Bass](butterflies-and-bass.md) | 4 of 6 | 2 | Bryan picks three or four big moments |
-| [Heavy](heavy.md) | 3 of 6 | 2 | Measure its flashes, then put it in the show |
+| [Heavy](heavy.md) | 3 of 6 | 2 | Measure its flashes, then install its beat map and draft together |
 | [Slow Dance](slow-dance.md) | 2 of 6 | 3 | Draft |
 | [Sunday Morning](sunday-morning.md) | 2 of 6 | 3 | Draft |
 | [Over the Moon](over-the-moon.md) | 2 of 6 | 3 | Draft |

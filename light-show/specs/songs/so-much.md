@@ -72,3 +72,4 @@ None recorded here yet. Add: date, part, numbers, commands sent or light seen, p
 
 - 2026-12-21, v1: first version.
 - 2026-12-21: added the song's intended sound, shape, light idea and ending, from its Suno prompt.
+- 2026-12-21: beat map repaired, bar spacing checked, live. Bar 1 not yet checked by ear.

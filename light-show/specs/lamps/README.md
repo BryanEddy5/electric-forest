@@ -4,8 +4,8 @@ One file per light: where it is, its layers and zones, its job, limits, feedback
 
 | Light | Status | Layers | Zone map |
 |---|---|---|---|
-| [Tree Lamp](tree-lamp.md) | in the show | 1 | not mapped |
-| [Ceiling Light](ceiling-light.md) | in the show | 3 | not mapped |
+| [Tree Lamp](tree-lamp.md) | in the show | 1 | order and height mapped |
+| [Ceiling Light](ceiling-light.md) | in the show | 3 | mapped |
 | [Table Lamp](table-lamp.md) | in the show | 1 | height mapped |
 | [Couch Lamp](couch-lamp.md) | arriving | 1 | - |
 | [Left Window Lamp](left-window-lamp.md) | arriving | 1 | - |

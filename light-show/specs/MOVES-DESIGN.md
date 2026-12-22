@@ -72,7 +72,7 @@ Steps 4 to 6 are worked out by `choreo/moves.py`, from a draft to a full score. 
 - **Build**
   - Now: `cap`, `pace_bars`, colours narrowed to one family.
   - New: `cap_to` for the climb. Faster colour changes (4, 2, 1 bars) come from splitting the build into parts.
-  - Can't: climb the Tree Lamp. Its zones are unmapped and its music effect fills by loudness, not by place.
+  - Can't: climb the Tree Lamp. Its zones are mapped now, but its music effect fills by loudness, not by place; a climb needs the helper to set the zones itself.
 - **Dip**
   - Now: `dip_s`, `dip_level` (Ceiling Light). `dip_s` 0 turns it off.
   - New, only for songs with real silence: a dip to dark. The Tree Lamp's dip is fixed at 0.4 x; keep that.

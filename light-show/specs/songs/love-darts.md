@@ -33,7 +33,7 @@ From the Suno style and section tags. It is what was asked for; the audio decide
 - Length: 2:41
 - Tempo: 150.0 BPM listed, 150.0 in the repaired beat map
 - One bar: 1.60 s (102 bars)
-- Beat map: repaired (half-time stretches, early intro downbeats), accepted; goes live after Moon Over Tacoma (choreo/grids/4wTUbc1LWoLDNfj65td0pn.repair.json; original kept)
+- Beat map: repaired (half-time stretches, early intro downbeats), accepted; live since 2026-12-21 (choreo/grids/4wTUbc1LWoLDNfj65td0pn.repair.json; original kept)
 
 ## Song map
 
@@ -67,5 +67,5 @@ None recorded here yet. Add: date, part, numbers, commands sent or light seen, p
 ## Change log
 
 - 2026-12-21, v1: first version.
-- 2026-12-21: beat map diagnosed and repaired offline; tempo 150.0 BPM, bar 1.60 s. repaired (half-time stretches, early intro downbeats), accepted; goes live after Moon Over Tacoma.
+- 2026-12-21: beat map diagnosed and repaired offline; tempo 150.0 BPM, bar 1.60 s. repaired (half-time stretches, early intro downbeats), accepted; live since 2026-12-21.
 - 2026-12-21: added the song's intended sound, shape, light idea and ending, from its Suno prompt.

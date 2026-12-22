@@ -120,7 +120,7 @@ Old names, don't use: "Left Tree" (now Tree Lamp), "Uplighter" (now Ceiling Ligh
 ### Table Lamp, mapped 2026-12-21
 
 - Model H8022. 20 segments addressed (0-19), all light up, none dark, none an exact repeat. More than 20 was not tried, so 20 is a working count, not a proven one.
-- Order: 0 at the bottom, 19 at the top. The light climbs steadily as the number goes up.
+- Order: roughly bottom to top, but not steady: in the measured heights zone 3 sits far too high for its number, and 19 sits below 18 (`specs/lamps.json`). Settle this before building a climb from zone numbers.
 - Around the lamp: sides alternate in pairs, about 4 segments a turn. Left or front: 1, 4, 5, 8, 9, 12, 13, 16. Right, towards the gold lamp: 0, 3, 6, 7, 10, 11, 14, 15, 18. Spread or unclear: 2, 17, 19.
 - Not known: whether it is a true spiral or a zigzag, and which way it turns. The camera sees one side only.
 - Repeatable: 19 of 20 segments looked the same in the second, reversed pass (match 0.96-0.99). Segment 0 was seen once; the recording ended before its second turn.
