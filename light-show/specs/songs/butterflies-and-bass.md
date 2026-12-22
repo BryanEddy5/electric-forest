@@ -1,6 +1,6 @@
 # Butterflies and Bass
 
-**Status:** not started. **Version:** 1. **Issue:** [#23](https://github.com/BryanEddy5/electric-forest/issues/23)
+**Status:** 4 In the show, first draft. **Version:** 1. **Issue:** [#23](https://github.com/BryanEddy5/electric-forest/issues/23)
 
 Targets for this song only. The limits every song keeps are in [`SPEC.md`](../../SPEC.md).
 

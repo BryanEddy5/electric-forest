@@ -1,6 +1,6 @@
 # Sunday Morning
 
-**Status:** not started. **Version:** 1. **Issue:** [#12](https://github.com/BryanEddy5/electric-forest/issues/12)
+**Status:** 2 Beat map ready. **Version:** 1. **Issue:** [#12](https://github.com/BryanEddy5/electric-forest/issues/12)
 
 Targets for this song only. The limits every song keeps are in [`SPEC.md`](../../SPEC.md).
 

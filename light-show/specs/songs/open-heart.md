@@ -1,6 +1,6 @@
 # Open Heart
 
-**Status:** not started. **Version:** 1. **Issue:** [#16](https://github.com/BryanEddy5/electric-forest/issues/16)
+**Status:** 2 Beat map ready. **Version:** 1. **Issue:** [#16](https://github.com/BryanEddy5/electric-forest/issues/16)
 
 Targets for this song only. The limits every song keeps are in [`SPEC.md`](../../SPEC.md).
 

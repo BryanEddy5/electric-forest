@@ -1,6 +1,6 @@
 # Twitterpated
 
-**Status:** not started. **Version:** 1. **Issue:** [#18](https://github.com/BryanEddy5/electric-forest/issues/18)
+**Status:** 1 Spec written. **Version:** 1. **Issue:** [#18](https://github.com/BryanEddy5/electric-forest/issues/18)
 
 Targets for this song only. The limits every song keeps are in [`SPEC.md`](../../SPEC.md).
 

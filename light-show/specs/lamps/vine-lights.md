@@ -8,6 +8,12 @@ Twinkly Dots, two sets. A string of small colour points.
 
 - Suggested: curtain track and TV console
 
+## Size and build
+
+Looked up, not measured.
+
+- The 200-light set is 10 m lit, one light every 5 cm, with a 2.5 m lead
+
 ## Layers and zones
 
 Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is measured.
@@ -59,3 +65,4 @@ Full history: [`METRICS.md`](../METRICS.md).
 ## Change log
 
 - 2026-12-21, v1: first version.
+- 2026-12-21: size and build added from published sources.

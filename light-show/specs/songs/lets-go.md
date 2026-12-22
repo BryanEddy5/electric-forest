@@ -1,6 +1,6 @@
 # Let's Go
 
-**Status:** not started. **Version:** 1. **Issue:** [#22](https://github.com/BryanEddy5/electric-forest/issues/22)
+**Status:** 2 Beat map ready. **Version:** 1. **Issue:** [#22](https://github.com/BryanEddy5/electric-forest/issues/22)
 
 Targets for this song only. The limits every song keeps are in [`SPEC.md`](../../SPEC.md).
 

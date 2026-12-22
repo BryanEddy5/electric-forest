@@ -8,6 +8,14 @@ Govee Floor Lamp 3 (H16B0). A 5 ft column of light. One of three.
 
 - Suggested: behind the couch, aimed at the wall
 
+## Size and build
+
+Looked up, not measured.
+
+- 1.52 m tall, base 0.15 m across ([review](https://www.reviewed.com/home-outdoors/content/govee-floor-lamp-3-review))
+- Lights front and back: 288 LEDs in the column, plus two rings of 48 and 60 LEDs in the base ([review](https://basic-tutorials.com/reviews/gadget-reviews/govee-floor-lamp-3-review/)). So it probably has three layers, not one
+- Test on arrival: how the 17 zones split between the column and the rings
+
 ## Layers and zones
 
 Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is measured.
@@ -60,3 +68,4 @@ Full history: [`METRICS.md`](../METRICS.md).
 ## Change log
 
 - 2026-12-21, v1: first version.
+- 2026-12-21: size and build added from published sources.

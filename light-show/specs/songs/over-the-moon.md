@@ -1,6 +1,6 @@
 # Over the Moon
 
-**Status:** not started. **Version:** 1. **Issue:** [#14](https://github.com/BryanEddy5/electric-forest/issues/14)
+**Status:** 2 Beat map ready. **Version:** 1. **Issue:** [#14](https://github.com/BryanEddy5/electric-forest/issues/14)
 
 Targets for this song only. The limits every song keeps are in [`SPEC.md`](../../SPEC.md).
 

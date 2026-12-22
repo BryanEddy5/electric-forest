@@ -8,6 +8,13 @@ Eliminator M502EL, 12 inch ball with a motor and two pin spots.
 
 - Suggested: dining side, on a floor pole, or the hook only with the building's OK
 
+## Size and build
+
+Looked up, not measured.
+
+- Ball 0.30 m across and about 1.7 kg; each pin spot about 1.45 kg
+- One turn takes 10 s
+
 ## Layers and zones
 
 Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is measured.
@@ -19,7 +26,7 @@ Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is me
 
 ## Job in the show
 
-- Accent: Twitterpated first, and a few big moments elsewhere
+- Accent: Twitterpated only at first; other songs once it has passed its flicker test
 
 ## Not used yet
 
@@ -58,3 +65,4 @@ Full history: [`METRICS.md`](../METRICS.md).
 ## Change log
 
 - 2026-12-21, v1: first version.
+- 2026-12-21: size and build added from published sources.

@@ -8,6 +8,13 @@ Govee Outdoor Spotlights 2, set of 4 (H7094). Narrow uplights.
 
 - Suggested: balcony, at the outdoor tree
 
+## Size and build
+
+Looked up, not measured.
+
+- Stake or wall mount. About 2.9 m of cable between lights, from one owner review
+- Measure at home: beam angle and first cable
+
 ## Layers and zones
 
 Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is measured.
@@ -59,3 +66,4 @@ Full history: [`METRICS.md`](../METRICS.md).
 ## Change log
 
 - 2026-12-21, v1: first version.
+- 2026-12-21: size and build added from published sources.

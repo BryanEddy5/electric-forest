@@ -1,6 +1,6 @@
 # Magic
 
-**Status:** not started. **Version:** 1. **Issue:** [#21](https://github.com/BryanEddy5/electric-forest/issues/21)
+**Status:** 2 Beat map ready. **Version:** 1. **Issue:** [#21](https://github.com/BryanEddy5/electric-forest/issues/21)
 
 Targets for this song only. The limits every song keeps are in [`SPEC.md`](../../SPEC.md).
 

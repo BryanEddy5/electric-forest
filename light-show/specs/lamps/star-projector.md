@@ -8,6 +8,13 @@ Govee Star Light Projector (H6093). Aurora and laser stars on the ceiling.
 
 - Suggested: low, away from the couch, aimed straight up
 
+## Size and build
+
+Looked up, not measured.
+
+- 0.15 x 0.16 x 0.22 m; the head pivots up and down ([Space.com](https://www.space.com/stargazing/astronomy-kit/govee-star-light-projector-review))
+- Covers up to about 60 square metres, more than this ceiling
+
 ## Layers and zones
 
 Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is measured.
@@ -61,3 +68,4 @@ Full history: [`METRICS.md`](../METRICS.md).
 ## Change log
 
 - 2026-12-21, v1: first version.
+- 2026-12-21: size and build added from published sources.

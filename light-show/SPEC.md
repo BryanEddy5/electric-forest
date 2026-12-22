@@ -69,8 +69,8 @@ Bryan, 2026-12-21: "I would think one thing ok the softer songs when they come t
 - **Moves with the beat.** Each fall lands on a downbeat, or every second one in slow songs, and eases down over most of the bar, like a breath out. It should feel like it is settling with the beat, not stepping.
 - If the drums stop before the end, the lights stop following the beat and glide down with the last notes.
 - No beat flashes. Colour settles slowly on the song's deepest shade.
-- Lamps close in turn, each on a downbeat: Ceiling Light, Tree Lamp, then Table Lamp.
-- The last light goes with the last sound. This is the one exception to "no lamp goes fully dark".
+- **The song's close decides the timing.** Lamps close in turn, each on a downbeat. Default order when the music allows it: Ceiling Light, Tree Lamp, Table Lamp. The Table Lamp is always last, or level with the last lamp, never before the others.
+- The last light goes with the last sound. This is one of the two exceptions to "no lamp goes fully dark".
 - The next song, or a repeat, starts from dark and rises over about 4 s.
 - Other songs end their own way: a held glow or a clean stop on the last hit.
 
@@ -125,10 +125,23 @@ Old names, don't use: "Left Tree" (now Tree Lamp), "Uplighter" (now Ceiling Ligh
 - Not known: whether it is a true spiral or a zigzag, and which way it turns. The camera sees one side only.
 - Repeatable: 19 of 20 segments looked the same in the second, reversed pass (match 0.96-0.99). Segment 0 was seen once; the recording ended before its second turn.
 - The shade spreads each segment over about a third of the lamp's height.
-- Update limit: not measured. LedFx pixel_count is still 1.
+- Update limit: not measured. LedFx sends it 20 zones since 2026-12-21.
 - Data, picture and script: `calib/map_table_1/` (`sheet.png`; `analyze.py` runs from that folder).
 
 Each light has its own spec in [`specs/lamps/`](specs/lamps/README.md).
+
+### Tree Lamp and Ceiling Light, mapped 2026-12-21
+
+- **Tree Lamp:** 12 segments tried, all light up, each a separate step up the wall. 0 is at the floor, 11 just under the TV. Not mirrored. More than 12 not tried. LedFx still sends 10.
+- **Ceiling Light, three layers,** each switched and set over the local network:
+  - Ripple: the moving pattern on the ceiling. Follows its own colour and the plain one.
+  - Ring: 8 zones, each on its own. 0 is on the right (seen from the couch side), then towards the room, left, and round the back.
+  - Lower light: warm white, lights the plant, wall and door. Already strong at 5%.
+- A plain colour changes the ripple and the ring together. That is what the show sends today.
+- Two layers at most: switching on a third switched off the one that had been on longest.
+- **It does follow the live stream** with ripple and ring on: 8 slots. The first ones light parts of the ring in order, and the ripple took the colour of the last one. This corrects the earlier note that it ignores the stream.
+- **Speed (ring, seen):** it follows colour changes at 3 a second with about three quarters of the size it shows at one every 2 s, about 0.14 s behind, camera delay included. Faster was not tried. The ripple's speed was not measured.
+- Pictures and script: `calib/map_tree_ceiling_1/`.
 
 ## Lights arriving
 
@@ -167,3 +180,4 @@ Each song has its own spec in [`specs/songs/`](specs/songs/README.md). A song's 
 - 2026-12-21: endings follow the beat and the song's own close, instead of one straight fade (Bryan).
 - 2026-12-21: arriving lights now have their own spec.
 - 2026-12-21: one spec per light added.
+- 2026-12-21: Endings: the song's own close now outranks the lamp order; the Table Lamp stays last or level with the last. Reason: Soft Blankets swells just before its end, and Bryan asked for the dim to "match the closing out".

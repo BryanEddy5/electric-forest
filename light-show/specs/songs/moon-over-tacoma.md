@@ -1,6 +1,6 @@
 # Moon Over Tacoma
 
-**Status:** tuning: first big lift. **Version:** 3. **Issue:** [#13](https://github.com/BryanEddy5/electric-forest/issues/13)
+**Status:** 5 Parts approved. **Version:** 3. **Issue:** [#13](https://github.com/BryanEddy5/electric-forest/issues/13)
 
 Targets for this song only. The limits every song keeps are in [`SPEC.md`](../../SPEC.md).
 
@@ -105,7 +105,7 @@ Flips are from the run before the 0.07 s lead was added. All pass. Bryan has app
 
 - Peak into Valley, the intro and the full song are still to be tuned.
 
-## Version 3 (2026-12-21, live from)
+## Version 3 (2026-12-21)
 
 Why, in Bryan's words after the first full play: "the baddie lamp (floor lamp) seems to have many hard transitions in color".
 
