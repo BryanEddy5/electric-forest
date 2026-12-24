@@ -25,3 +25,5 @@ Light names here are the show's names. The [placement guide](../guide/index.html
 The Hue lights on the bridge (the Bedroom Lamp and the Play bars Moonpetal and Starpetal, all in the bedroom) are out of this show. `skill/electric-forest/SKILL.md` describes a separate setup that uses Hue lights; don't run both.
 
 What the hardware can do that the show does not use yet: [`specs/CAPABILITIES.md`](specs/CAPABILITIES.md).
+
+The xLights trial (writing a song's look in xLights instead of the show's JSON) and why today's show stays: [`specs/XLIGHTS-TRIAL.md`](specs/XLIGHTS-TRIAL.md).
