@@ -1,6 +1,6 @@
 metadata:
   name: Electric Forest - Electric Forest
-  description: Magenta lamps either side of the TV, electric blue Firefly, stars on.
+  description: Magenta lamps either side of the TV, electric blue Firefly, stars on. Bedroom lamp magenta, bars blue.
 automations:
   - starters:
       - type: assistant.event.OkGoogle
@@ -12,11 +12,14 @@ automations:
           - Neon Willow - Living room
           - Dusk Sprite - Living room
           - Baddie Lamp - Living room
+          - Bedroom Lamp - Bedroom
         color:
           spectrumRGB: FF00A0 # magenta
       - type: device.command.ColorAbsolute
         devices:
           - Firefly - Living room
+          - Moonpetal - Bedroom
+          - Starpetal - Bedroom
         color:
           spectrumRGB: 1E40FF # electric blue
       - type: device.command.BrightnessAbsolute
@@ -25,6 +28,9 @@ automations:
           - Dusk Sprite - Living room
           - Firefly - Living room
           - Baddie Lamp - Living room
+          - Bedroom Lamp - Bedroom
+          - Moonpetal - Bedroom
+          - Starpetal - Bedroom
         brightness: 80
       - type: device.command.OnOff
         devices:

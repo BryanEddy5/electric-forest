@@ -39,7 +39,7 @@ As of 2026-12-24, from this repo and the owner's report of what Google Home and 
 | Dusk Sprite | unknown | done | done | done | not done (d) | not done (e) | not done | not done | not done | done |
 | Stargazer | unknown | done | unknown | done | not done | not done | not done | not done | not done (b) | done |
 | Bedroom Lamp | unknown | done | n/a | n/a | n/a | unknown | not done (f) | n/a | not done (g) | done |
-| Moonpetal | unknown | not done (h) | n/a | n/a | n/a | unknown | not done (f) | n/a | not done (g) | done |
+| Moonpetal | unknown | done | n/a | n/a | n/a | unknown | not done (f) | n/a | not done (g) | done |
 | Starpetal | unknown | done | n/a | n/a | n/a | unknown | not done (f) | n/a | not done (g) | done |
 | Dawn Sprite (arrives Dec 27) | not done | not done | not done | not done | not done | not done | not done | not done | not done | done |
 | Third Floor Lamp 3 (no name yet) | unknown | not done | unknown | not done | not done | not done | not done | not done | not done | not done |
@@ -57,9 +57,8 @@ Notes:
 - **(c)** Height is mapped. The angle round the lamp and the turning direction are not.
 - **(d)** All 17 zones were seen on camera, with their order. They are not in `lamps.json` yet.
 - **(e)** Making it dance went over 3 flashes a second. Gentle only.
-- **(f)** No theme names it, All Off included.
+- **(f)** Named in every theme but Movie time. No camera check yet.
 - **(g)** The guide still shows this kind of lamp at its planned living room spot, not in the bedroom.
-- **(h)** In Google Home, but still being moved into the room `Bedroom`.
 - **(i)** It has a page, but no `LAMPS.md` row.
 
 The guide also plans a second Signe, five Hue Go lights and a Hue smart plug. They have no onboarding record here; add a row when each one is set up.
