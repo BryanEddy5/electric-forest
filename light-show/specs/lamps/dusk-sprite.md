@@ -9,6 +9,10 @@ Govee Floor Lamp 3 (H16B0), LedFx id `govee-dusk-sprite`. A tall stick of light.
 - Living room, on the TV wall: right of the TV as seen from the couch, behind the olive tree, between the TV and the open door
 - Across the TV from Neon Willow: the two lamp sticks either side of the TV
 
+## Zones
+
+17 zones, all seen on camera (2026-12-24): zone 0 at the top, zone 16 at the floor, evenly spaced. No separate base ring showed over local control.
+
 ## Job in the show
 
 - Gentle: slow colour drift and a swell over 4 bars. No beat hits.
