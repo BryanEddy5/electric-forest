@@ -39,6 +39,19 @@ Paste each file in `google-home/` into the Script Editor at home.google.com (Aut
 
 The scripts name the lamps in Google Home on 2026-12-24: `Neon Willow`, `Baddie Lamp`, `Firefly`, `Stargazer` and `Dusk Sprite` in the living room, and `Bedroom Lamp`, `Moonpetal` and `Starpetal` in the bedroom. Every theme also sets the bedroom: it runs the Hue scene of the same name in the room "Bedroom" (All Off switches the three lamps off). `living-room-only.yaml` holds the same themes without the bedroom, said as "Living <theme>". The themes note keeps the full design; add a lamp's lines back from it (or from git history) when the lamp is added to Google Home. `balcony-add-on.yaml` is not trimmed: don't load it until the balcony lights and a "Balcony" room exist. Whether a theme phrase clashes with the Hue bedroom scene of the same name is not tested.
 
+## Bedroom scenes
+
+The themes run these Hue scenes, saved on the bridge in the room "Bedroom". `scenes/` and `hue_apply.py` don't make them (those are the living room "<theme> Hue" scenes), so they are recorded here.
+
+| Scene | Bedroom Lamp | Moonpetal and Starpetal | Brightness |
+|---|---|---|---|
+| Sherwood Dusk | #FFB000 | #008080 | 40 |
+| Electric Forest | #FF00A0 | #8A2BE2 | 80 |
+| Bass Canopy | #FF1A1A | #5B00FF | 100 |
+| Starfall | #0A1A4F | #00E5FF | 10 |
+| Movie | off | #FFFFFF | 10 |
+| Wind Down | #FF9329 | #FF9329 | 15 |
+
 ## Speaker and music sync
 
 The iPhone or either MacBook plays music to the Bluetooth speaker "1 Home Jams". The Hue lights follow it through the Hue app's Spotify sync on the bridge's music Entertainment area, "Electric Forest", and the Govee lights through their own Music mode (microphone). Every step runs from the iPhone or either MacBook. Steps: `skill/electric-forest/SKILL.md`, sections "Play music on the speaker" and "Make the lights follow the music".
