@@ -13,6 +13,7 @@ automations:
       - type: device.command.ColorAbsolute
         devices:
           - Neon Willow - Living room
+          - Dusk Sprite - Living room
           - Baddie Lamp - Living room
         color:
           spectrumRGB: 16711840 # FF00A0 magenta
@@ -31,6 +32,7 @@ automations:
       - type: device.command.BrightnessAbsolute
         devices:
           - Neon Willow - Living room
+          - Dusk Sprite - Living room
           - Firefly - Living room
           - Baddie Lamp - Living room
         brightness: 80

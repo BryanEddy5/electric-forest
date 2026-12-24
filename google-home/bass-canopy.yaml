@@ -13,6 +13,7 @@ automations:
       - type: device.command.ColorAbsolute
         devices:
           - Neon Willow - Living room
+          - Dusk Sprite - Living room
           - Firefly - Living room
           - Lanterns - Living room
         color:
@@ -27,6 +28,7 @@ automations:
       - type: device.command.BrightnessAbsolute
         devices:
           - Neon Willow - Living room
+          - Dusk Sprite - Living room
           - Firefly - Living room
           - Baddie Lamp - Living room
         brightness: 100
