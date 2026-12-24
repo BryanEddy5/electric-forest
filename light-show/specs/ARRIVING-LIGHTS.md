@@ -6,6 +6,8 @@ Draft, 2026-12-21. Nothing here is live. Spots are suggestions until Bryan confi
 
 ## Overview
 
+**Three Floor Lamp 3s in all, not four** (2026-12-24): one is [Dusk Sprite](lamps/dusk-sprite.md), already placed. Two are left, Dawn Sprite included, and their spots are not decided. The Couch, Left Window and Right Window entries are only suggestions, and which of them Dusk Sprite takes the place of is not assigned.
+
 | Name | Model | Type | Suggested spot | Control, likely | Job |
 |---|---|---|---|---|---|
 | Couch Lamp | Govee Floor Lamp 3 (H16B0) | Tall wall wash and glow, 17 sections, 2,100 lm | Behind the couch, aimed at the wall | One colour over Wi-Fi; sections unproven | Beat, gentle |

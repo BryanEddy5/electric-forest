@@ -2,11 +2,12 @@
 
 **Status:** here, gentle only. **Version:** 1
 
-Govee Floor Lamp 3 (H16B0), LedFx id `govee-dusk-sprite`. A tall stick of light. Which of the planned entries (Couch, Left Window or Right Window Lamp) it fills is not decided.
+Govee Floor Lamp 3 (H16B0), LedFx id `govee-dusk-sprite`. A tall stick of light. It is one of the three Floor Lamp 3s, at none of the three suggested spots.
 
 ## Place
 
-- Living room, across the TV from Neon Willow: the two lamp sticks either side of the TV
+- Living room, on the TV wall: right of the TV as seen from the couch, behind the olive tree, between the TV and the open door
+- Across the TV from Neon Willow: the two lamp sticks either side of the TV
 
 ## Job in the show
 

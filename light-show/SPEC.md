@@ -106,7 +106,7 @@ Use these names in notes and messages. Ids, file names, code and LedFx's display
 | **Neon Willow** (was Tree Lamp) | Govee floor lamp H8072 | Left of the TV, behind the plant | Glows on the wall, dips and lifts with the song | `govee-floor-lamp` |
 | **Baddie Lamp** (was Ceiling Light) | Govee Uplighter H60B0 | Right of the TV, by the plant | Throws the moving pattern on the ceiling | `govee-floor-lamp-2` (driven by the helper over LAN) |
 | **Firefly** (was Table Lamp) | Govee H8022 (read from the lamp, 2026-12-21) | Left side by the window, next to the gold lamp | Slow, calm swells; no beat hits | `govee-new` |
-| **Dusk Sprite** | Govee Floor Lamp 3 H16B0 | Across the TV from Neon Willow | Slow colour drift and a 4-bar swell; no beat hits | `govee-dusk-sprite` |
+| **Dusk Sprite** | Govee Floor Lamp 3 H16B0 | Right of the TV as seen from the couch, behind the olive tree, by the open door | Slow colour drift and a 4-bar swell; no beat hits | `govee-dusk-sprite` |
 | **Bedroom Lamp** | Philips Hue Signe floor lamp | Bedroom | Not in the show: steady deep green, 5% | `hue-electric-forest` |
 
 Old names, don't use: "Tree Lamp" and "Left Tree" (now Neon Willow), "Ceiling Light" and "Uplighter" (now Baddie Lamp), "Table Lamp" (now Firefly), "Star Projector" (now Stargazer), "Right Tree" (was the Hue, and for a while Firefly).
@@ -149,6 +149,8 @@ Each light has its own spec in [`specs/lamps/`](specs/lamps/README.md).
 Type, suggested spot, draft settings and first test for each: [`specs/ARRIVING-LIGHTS.md`](specs/ARRIVING-LIGHTS.md).
 
 Not in the show until each passes its own test and Bryan says yes. Names and spots are suggestions. Wi-Fi control is unverified for all of them.
+
+**Three Floor Lamp 3s in all, not four** (2026-12-24): one is [Dusk Sprite](specs/lamps/dusk-sprite.md), already placed. Two are left, Dawn Sprite included, and their spots are not decided. The Couch, Left Window and Right Window entries are only suggestions, and which of them Dusk Sprite takes the place of is not assigned.
 
 | Name | Model | Planned job |
 |---|---|---|
