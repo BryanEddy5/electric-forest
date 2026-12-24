@@ -31,7 +31,7 @@ The bridge's app key is read from 1Password by reference, never stored. The brid
 python3 ~/repos/claude-os/scripts/secret.py run --env "HUE_KEY=op://Personal AI Access/eyoxehdmhko3ynjcsbb3ayaioa/credential" -- python3 scripts/hue_apply.py --dry-run
 ```
 
-Drop `--dry-run` to write them. `--scene <name>` picks one scene; `--activate <name>` turns it on. The lights must be named in the Hue app first: `TV Halo Left`, `TV Halo Right`, `Signe`, `Signe 2`, `Lantern 1` to `Lantern 5`, and `Mirror Ball` (the smart plug), in the room "Living room". Each scene is saved as "<theme> Hue", so a Google Home theme and its Hue scene never share a name.
+Drop `--dry-run` to write them. `--scene <name>` picks one scene; `--activate <name>` turns it on. The lights must be named in the Hue app first: `TV Halo Left`, `TV Halo Right`, `Signe`, `Signe 2`, `Lantern 1` to `Lantern 5`, and `Mirror Ball` (the smart plug), in the room "Living room". The two Play bars and the first Signe are not among them: they stand in the bedroom as `Moonpetal`, `Starpetal` and `Bedroom Lamp`, so `TV Halo Left`, `TV Halo Right` and `Signe` match no light in the living room until one there gets the name. Each scene is saved as "<theme> Hue", so a Google Home theme and its Hue scene never share a name.
 
 ## Load the Google Home themes
 
