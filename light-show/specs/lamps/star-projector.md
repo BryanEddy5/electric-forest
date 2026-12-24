@@ -8,8 +8,9 @@ Govee Star Light Projector (H6093). Aurora and laser stars on the ceiling.
 
 ## Place
 
-- Where it stands now is not recorded
-- Suggested: low, away from the couch, aimed straight up
+- "On the corner of the chaise couch pointing inwards at an angle" (Bryan, 2026-12-24)
+- Not recorded: which corner of the chaise, the tilt, and which way "inwards" is beyond those words
+- Not checked: whether the beam clears eye level. The rule under [Settings and limits](#settings-and-limits) still holds, and the laser label is still unread
 
 ## Size and build
 
@@ -74,3 +75,4 @@ Full history: [`METRICS.md`](../METRICS.md).
 - 2026-12-21: size and build added from published sources.
 - 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
 - 2026-12-24: it is in Google Home, so no longer "arriving". Its spot, laser label and LAN control are not recorded.
+- 2026-12-24: spot recorded, on the corner of the chaise couch, in place of the suggested one. Eye level is not checked and the laser label is still unread.

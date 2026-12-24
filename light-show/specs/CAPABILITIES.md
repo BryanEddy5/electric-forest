@@ -21,7 +21,7 @@ The limit for every row: 3 flashes in any second at most, all lights together. U
 ## Outside the show
 
 - **Google Home themes** can set only one colour and brightness for a whole lamp. Zones might be reachable by voice: a DIY scene per lamp saved in Govee Home, put in one Tap-to-Run, synced to Google Home and called with "Activate <name>". This comes from Govee and community pages and is not tested on these lamps; a routine may need it as a typed custom action, and snapshots may lose zone settings.
-- **Hue:** the bridge has three colour lights, all in the bedroom and never in the show: the Bedroom Lamp and two Play bars, Moonpetal and Starpetal.
+- **Hue:** the bridge has three colour lights, all in the bedroom and never in the show: the Bedroom Lamp and two Play bars, Moonpetal (right nightstand) and Starpetal (left), facing the headboard.
   - Used today: every theme runs the Hue scene of the same name in the bedroom, and All Off switches the three off.
   - Next step: check each theme on camera, and check which end of the Bedroom Lamp shows the first gradient colour.
 
