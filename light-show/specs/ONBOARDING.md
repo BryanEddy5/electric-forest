@@ -18,8 +18,8 @@ Before steps 5 to 8, read the recorded runs for the same or the closest model an
    - Passes when: the page, its row in the `lamps/` list and its `LAMPS.md` row all use the same id and name.
 5. **Zone map and smoke test.** Run the [discovery and smoke test](LAMP-MODEL.md#discovery-and-smoke-test) and map the zones as in [`LAMP-MODEL.md`](LAMP-MODEL.md#how-to-map-a-zone). Fill in the [zone spec](LAMP-MODEL.md#zone-spec-for-a-new-lamp).
    - Passes when: every smoke test step is `pass`, the count, order and position are on the lamp's page and in [`lamps.json`](lamps.json). Anything not seen is marked `unknown`, never guessed.
-6. **Flash safety.** The limit is 3 flashes in any one second for all lights together, not per lamp. Projectors have no flash limit ([`SPEC.md`](../SPEC.md)). Keep a new lamp gentle (slow drift and swells: no dance, strobe or beat hits) until it is tested.
-   - Passes when (projectors: not needed): a test with every other light in use stays at 3 flashes a second or fewer, and the lamp's own limits are on its page.
+6. **Movement test.** There is no flash limit ([`SPEC.md`](../SPEC.md)). Try the lamp moving with every other light in use, and turn off any pattern of its own that ignores the music.
+   - Passes when: it follows what the show sends, and Bryan likes how it moves. Its settings are on its page.
 7. **Scene test.** Add the lamp to the themes in [`google-home/`](../../google-home/), using the exact name and room from step 2. Paste each theme into the Script Editor, Validate, Save and activate it. Colours are bare hex, such as `spectrumRGB: FF00A0`; the editor rejects whole numbers.
    - Passes when: every theme that names the lamp validates, and saying each phrase, All Off included, shows the right result on camera.
 8. **Show test.** Run the lamp alone, then with the lamps already in the show. The show's code is in a separate private lab: use its `add-light` skill to add the lamp and its `test-show` skill to test it.
@@ -33,7 +33,7 @@ Before steps 5 to 8, read the recorded runs for the same or the closest model an
 
 As of 2026-12-24, from this repo and the owner's report of what Google Home and the Hue bridge hold. "Unknown" means no record either way. "n/a" means the step doesn't apply. Update a lamp's row in the same PR as the step.
 
-| Lamp | 1 Label | 2 Name, room | 3 LAN | 4 Page | 5 Zones | 6 Flash | 7 Scenes | 8 Show | 9 Guide | 10 Capabilities |
+| Lamp | 1 Label | 2 Name, room | 3 LAN | 4 Page | 5 Zones | 6 Movement | 7 Scenes | 8 Show | 9 Guide | 10 Capabilities |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Neon Willow | unknown | done | done | done | done | unknown | not done | not done (a) | not done (b) | done |
 | Baddie Lamp | unknown | done | done | done | done | unknown | not done | not done (a) | not done (b) | done |
@@ -57,7 +57,7 @@ Notes:
 - **(a)** In the show and listed in `show_lights`, but the after-dark check on its page is still open.
 - **(b)** The guide has the item under an older name, and not the lamp's new spot where it moved.
 - **(c)** Height is mapped. The angle round the lamp and the turning direction are not.
-- **(e)** Making it dance went over 3 flashes a second. Gentle only.
+- **(e)** It dances in the show; Bryan has asked to keep iterating on it.
 - **(f)** Every theme sets it through the Hue scene of the same name. No camera check yet.
 - **(g)** The repo's guide and walkthrough show it in the bedroom: Bedroom Lamp is item 3 (Signe 1), Moonpetal and Starpetal are item 2 (Play L + R), one behind each nightstand. Facing the headboard from the foot of the bed, Moonpetal is on the right and Starpetal on the left (Bryan, 2026-12-24). Not recorded: Bedroom Lamp's exact spot. The live placement guide artifact still has the old living room spots.
 - **(h)** Its page has a [checklist for when it arrives](lamps/dawn-sprite.md#when-it-arrives), with the theme and zone lines to add.

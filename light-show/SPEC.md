@@ -36,9 +36,9 @@ The camera resolves about 33 ms. Don't tune finer than one or two frames.
 
 A flip is a brightness change of 10% or more.
 
-- **Projectors (Stargazer, Bedroom Projector) have no flash limit** (Bryan, 2026-12-24: "they are a different beast"), and their flashes don't count towards the limits below. A flashing projector can trigger a seizure in a person with photosensitive epilepsy, so check before using it with guests.
-- **Whole room, all other lamps together: 3 flashes in any one second at most.** A flash is one up and one down, so 2 flips
-- Hard limit, any one lamp: 3 flips a second
+- **There is no flash limit**, on any lamp or colour (Bryan, 2026-12-24: "Remove it completely", after being told what the limit was for). No build, plan or test fails for its flash count.
+- Fast flashing, red above all, can trigger a seizure in a person with photosensitive epilepsy, and some people don't know they have it. Tell guests before the show runs.
+- The numbers below are taste, not safety: what Bryan has liked so far. A livelier version may go past them when Bryan likes it by eye.
 - Neon Willow and Baddie Lamp: 2 a second or less
 - Firefly (Table Lamp): 0.5 a second or less; it is always the calmest lamp
 - Beat pulses outside big moments: under 10% in every song, until Bryan decides whether bouncy and heavy songs may pulse more

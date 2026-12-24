@@ -45,7 +45,7 @@ Bryan, 2026-12-21: "We we should think through some transitions, opening closing
 - **Do:** Neon Willow and Baddie Lamp (Ceiling Light) hit together at the song's lift; Firefly eases in over about 1 s. New colours arrive with the hit in heavy songs, or ease in over 2 s in flowing ones. Colour runs up from the base of Neon Willow. Then settle by 15% over 2 bars so the groove has room.
 - **After:** pulse on every downbeat in bouncy songs, every second one in heavy songs. Pulses stay under 10% (`SPEC.md`) until Bryan decides otherwise. Heavy songs go low between hits, never dark.
 - **Second drop:** same colours plus one accent. **Last drop:** full peak and every accent the song is allowed.
-- **Check:** lift target met; the last drop is the brightest; 3 flashes or fewer in any second for all lamps together.
+- **Check:** lift target met; the last drop is the brightest.
 
 ### Chorus
 - **Do:** wider than a drop, less sharp. The song's main colour pair on all lamps, `L` 70 to 90% of peak, colours changing every 2 bars. Rise into it over the last bar rather than hitting.

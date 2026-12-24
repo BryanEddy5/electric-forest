@@ -51,9 +51,7 @@ Zone map, home Mac camera facing the TV, 2026-12-24 (seen; the strip still lies 
 
 ## Settings and limits
 
-- At most 3 flashes a second for all lights together. The strip is not a projector, so the limit applies
-- Gentle only (slow drift and swells) until it is tested
-- Its own pattern changed up to about 4.5 times a second on camera (2026-12-24, auto exposure, other lamps on), over the limit. Set a steady colour instead
+- Its own pattern changed up to about 4.5 times a second on camera (2026-12-24, auto exposure, other lamps on) and ignores the music. Set a steady colour instead
 - Dancing trial: its colours move along the strip, one zone a bar, at one steady total light and with no saturated red, so it adds no flash. Replayed over the album with the lab's counters: 0.0 flashes and 0.0 red flashes in the worst second. That light is dimmer than full steady amber
 
 ## Feedback and history
@@ -69,7 +67,7 @@ Full history: [`METRICS.md`](../METRICS.md).
 - [ ] Zones: one at a time, dim, forward and backward; count, order, position (0 to 6 done; 7 to 9 out of view)
 - [ ] Speed: raise the update rate until it stutters
 - [ ] Alone on the loop: 5 loops against the limits above
-- [ ] With the approved lamps: balance, sync, and 3 flashes a second at most for all together
+- [ ] With the approved lamps: balance and sync
 - [ ] Stays out unless listed in `show_lights`, checked after a restart
 - [ ] Bryan, from the couch, after dark
 

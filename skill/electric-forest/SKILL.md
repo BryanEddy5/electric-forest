@@ -57,7 +57,7 @@ One row per run and lamp:
 
 Write `unknown` for anything not recorded; never guess or backfill from memory. Add rows; don't rewrite old ones, except to fill in a result that arrives after the run.
 
-Before tuning or onboarding a lamp, read the rows for that model, or the closest one, and start from the best-rated settings. A baseline never skips the flash safety test.
+Before tuning or onboarding a lamp, read the rows for that model, or the closest one, and start from the best-rated settings.
 
 ## Coordinating lamp sessions
 
@@ -86,7 +86,7 @@ Name the lights in the Hue app first: `TV Halo Left`, `TV Halo Right`, `Signe`, 
 
 1. The account must be in Google Home Public Preview for the Script Editor (Bryan's call; see the themes note).
 2. On home.google.com, Automations, Add new: paste one file from `google-home/`, Validate, Save.
-3. Fix any flagged device from the auto-complete list. Names must match the themes note letter for letter. `Dusk Sprite` (Govee H16B0 floor lamp) takes static colour only, never a dancing or music effect from a script: making it dance went over 3 flashes a second.
+3. Fix any flagged device from the auto-complete list. Names must match the themes note letter for letter. `Dusk Sprite` (Govee H16B0 floor lamp) takes static colour only from a script; its dancing comes from the show.
 4. Test each phrase ("Hey Google, Sherwood Dusk", and the rest).
 
 The scripts name only the lamps Google Home has: `Neon Willow`, `Baddie Lamp`, `Firefly`, `Stargazer` and `Dusk Sprite` in the living room, and `Bedroom Lamp`, `Moonpetal` and `Starpetal` in the bedroom (`balcony-add-on.yaml` is the exception: don't load it yet); a script naming a missing device fails Validate. The themes note keeps the full design. Never tap a Google Home group tile to open it: it toggles the lights.
