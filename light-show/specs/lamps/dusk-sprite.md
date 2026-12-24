@@ -1,6 +1,6 @@
 # Dusk Sprite
 
-**Status:** here, gentle only. **Version:** 1
+**Status:** here, in the show. **Version:** 1
 
 Govee Floor Lamp 3 (H16B0), LedFx id `govee-dusk-sprite`. A tall stick of light. It is one of the three Floor Lamp 3s, at none of the three suggested spots.
 
