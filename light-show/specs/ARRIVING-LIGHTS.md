@@ -6,7 +6,9 @@ Draft, 2026-12-21. Nothing here is live. Spots are suggestions until Bryan confi
 
 ## Overview
 
-**Three Floor Lamp 3s in all, not four** (2026-12-24): one is [Dusk Sprite](lamps/dusk-sprite.md), already placed. Two are left, Dawn Sprite included, and their spots are not decided. The Couch, Left Window and Right Window entries are only suggestions, and which of them Dusk Sprite takes the place of is not assigned.
+**Three Floor Lamp 3s in all, not four** (2026-12-24): one is [Dusk Sprite](lamps/dusk-sprite.md), already placed. Two are left, [Dawn Sprite](lamps/dawn-sprite.md) included, and their spots are not decided. The Couch, Left Window and Right Window entries are only suggestions, and which of them Dusk Sprite takes the place of is not assigned. On Dusk Sprite all 17 sections were seen on camera over local control; the other two are not tested.
+
+**Stargazer** is already in Google Home (2026-12-24). It stays on this list because its spot is not recorded and its parts are not tested.
 
 | Name | Model | Type | Suggested spot | Control, likely | Job |
 |---|---|---|---|---|---|
@@ -74,3 +76,4 @@ Then the six-step test plan in `SPEC.md`, one light at a time.
 
 - 2026-12-21: first draft.
 - 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
+- 2026-12-24: added what Dusk Sprite showed about this model, and that Stargazer is in Google Home.

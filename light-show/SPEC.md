@@ -150,7 +150,9 @@ Type, suggested spot, draft settings and first test for each: [`specs/ARRIVING-L
 
 Not in the show until each passes its own test and Bryan says yes. Names and spots are suggestions. Wi-Fi control is unverified for all of them.
 
-**Three Floor Lamp 3s in all, not four** (2026-12-24): one is [Dusk Sprite](specs/lamps/dusk-sprite.md), already placed. Two are left, Dawn Sprite included, and their spots are not decided. The Couch, Left Window and Right Window entries are only suggestions, and which of them Dusk Sprite takes the place of is not assigned.
+**Three Floor Lamp 3s in all, not four** (2026-12-24): one is [Dusk Sprite](specs/lamps/dusk-sprite.md), already placed. Two are left, [Dawn Sprite](specs/lamps/dawn-sprite.md) included, and their spots are not decided. The Couch, Left Window and Right Window entries are only suggestions, and which of them Dusk Sprite takes the place of is not assigned.
+
+Stargazer is already in Google Home (2026-12-24), but not tested for the show.
 
 | Name | Model | Planned job |
 |---|---|---|
@@ -187,3 +189,4 @@ Each song has its own spec in [`specs/songs/`](specs/songs/README.md). A song's 
 - 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
 - 2026-12-23: LedFx's display names no longer follow the show's names. They keep the old words for now.
 - 2026-12-24: added Dusk Sprite to the Lights table.
+- 2026-12-24: noted that Stargazer is in Google Home, and linked Dawn Sprite's page.
