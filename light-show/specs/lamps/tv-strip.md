@@ -8,7 +8,11 @@ Govee RGBIC LED strip, 9.8 ft, H612F. Name in the Govee app: Glow Moss (Bryan, 2
 
 - Along the back edge of the TV stand's top shelf, under the TV, stuck to the furniture, not the wall (placement guide, item 10)
 - Now, being tested: laid there with the backing still on, its ends hanging down both sides of the stand (camera, 2026-12-24)
-- Another spot to try: behind the picture on the wall section left of the TV wall
+- Tried 2026-12-24: behind the picture on the wall section left of the TV wall, backing on, iPhone camera, music playing, in daylight
+  - The zone test saw no zone above the room's own changing light. The strip is hidden, so only its glow on the wall shows
+  - At full steady white its glow lit about 1.5% of the phone's picture above the room's own change (amber 0.6%, blue 0.4%)
+  - Not a fair comparison with the TV stand: another camera, another light level, music on. The fair test is the same camera at both spots after dark, judged by Bryan
+- Recommended: the TV stand, where the zones show one by one in a known order and the couch sees the strip directly. Bryan has not chosen
 
 ## Size and build
 
@@ -68,7 +72,7 @@ Full history: [`METRICS.md`](../METRICS.md).
 ## Open questions
 
 - Can each zone be set over LAN, and how many are there?
-- Which spot is better: the TV stand or behind the picture?
+- Which spot does Bryan pick: the TV stand (recommended) or behind the picture?
 
 ## Change log
 
@@ -78,3 +82,4 @@ Full history: [`METRICS.md`](../METRICS.md).
 - 2026-12-24, v2: model (H619Z, wrong), spot from the placement guide, LAN support as claimed, and the check that it is not set up yet.
 - 2026-12-24, v3: model corrected to H612F from the Govee account, zone counts as claimed, the spot it is tested in, and its own pattern over the flash limit.
 - 2026-12-24, v4: named Glow Moss, LAN Control on, zones 0 to 6 mapped on camera.
+- 2026-12-24: tried behind the picture; TV stand recommended.
