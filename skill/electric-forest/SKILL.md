@@ -52,6 +52,13 @@ Write `unknown` for anything not recorded; never guess or backfill from memory. 
 
 Before tuning or onboarding a lamp, read the rows for that model, or the closest one, and start from the best-rated settings. A baseline never skips the flash safety test.
 
+## Coordinating lamp sessions
+
+Several sessions may work on the lamps at once.
+
+- Before reporting on a session, read what it is waiting on; never say it needs something without saying what.
+- A question already open in another session is answered there. Don't ask it again here: an answer passed on doesn't close that session's dialog, so Bryan has to answer twice. Say which session to open and what it asks.
+
 ## Apply the Hue scenes
 
 The app key is in 1Password, in the vault Personal AI Access, referenced by its item ID. Read it by reference only:
