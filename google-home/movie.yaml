@@ -9,27 +9,27 @@ automations:
     actions:
       - type: device.command.ColorAbsolute
         devices:
-          - TV Halo Left - Living Room
-          - TV Halo Right - Living Room
-          - TV Strip - Living Room
+          - TV Halo Left - Living room
+          - TV Halo Right - Living room
+          - TV Strip - Living room
         color:
           spectrumRGB: 16777215 # FFFFFF white
       - type: device.command.BrightnessAbsolute
         devices:
-          - TV Halo Left - Living Room
-          - TV Halo Right - Living Room
-          - TV Strip - Living Room
+          - TV Halo Left - Living room
+          - TV Halo Right - Living room
+          - TV Strip - Living room
         brightness: 10
       - type: device.command.OnOff
         devices:
-          - Signe - Living Room
-          - Olive One - Living Room
-          - Olive Two - Living Room
-          - Ficus Uplight - Living Room
-          - Star Projector - Living Room
-          - Lanterns - Living Room
-          - Vines - Living Room
-          - Mirror Ball - Living Room
-          - Pin Spots - Living Room
+          - Signe - Living room
+          - Neon Willow - Living room
+          - Firefly - Living room
+          - Baddie Lamp - Living room
+          - Stargazer - Living room
+          - Lanterns - Living room
+          - Vines - Living room
+          - Mirror Ball - Living room
+          - Pin Spots - Living room
           - Bedroom Sky - Bedroom
         on: false

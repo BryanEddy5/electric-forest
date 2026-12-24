@@ -8,39 +8,39 @@ automations:
         is: Bass Canopy
     actions:
       - type: device.command.ActivateScene
-        devices: Bass Canopy Hue - Living Room
+        devices: Bass Canopy Hue - Living room
         activate: true
       - type: device.command.ColorAbsolute
         devices:
-          - Olive One - Living Room
-          - Olive Two - Living Room
-          - Lanterns - Living Room
+          - Neon Willow - Living room
+          - Firefly - Living room
+          - Lanterns - Living room
         color:
           spectrumRGB: 16718362 # FF1A1A red
       - type: device.command.ColorAbsolute
         devices:
-          - Ficus Uplight - Living Room
-          - TV Strip - Living Room
-          - Vines - Living Room
+          - Baddie Lamp - Living room
+          - TV Strip - Living room
+          - Vines - Living room
         color:
           spectrumRGB: 5964031 # 5B00FF UV purple
       - type: device.command.BrightnessAbsolute
         devices:
-          - Olive One - Living Room
-          - Olive Two - Living Room
-          - Ficus Uplight - Living Room
+          - Neon Willow - Living room
+          - Firefly - Living room
+          - Baddie Lamp - Living room
         brightness: 100
       - type: device.command.BrightnessAbsolute
         devices:
-          - TV Strip - Living Room
-          - Lanterns - Living Room
-          - Vines - Living Room
+          - TV Strip - Living room
+          - Lanterns - Living room
+          - Vines - Living room
         brightness: 80
       - type: device.command.OnOff
         devices:
-          - Star Projector - Living Room
-          - Mirror Ball - Living Room
-          - Pin Spots - Living Room
+          - Stargazer - Living room
+          - Mirror Ball - Living room
+          - Pin Spots - Living room
         on: true
       - type: device.command.OnOff
         devices:

@@ -9,35 +9,35 @@ automations:
     actions:
       - type: device.command.ColorAbsolute
         devices:
-          - Signe - Living Room
-          - Lanterns - Living Room
-          - Olive One - Living Room
-          - Olive Two - Living Room
+          - Signe - Living room
+          - Lanterns - Living room
+          - Neon Willow - Living room
+          - Firefly - Living room
         color:
           spectrumRGB: 16749353 # FF9329 warm candle
       - type: device.command.BrightnessAbsolute
         devices:
-          - Signe - Living Room
+          - Signe - Living room
         brightness: 15
       - type: device.command.BrightnessAbsolute
         devices:
-          - Lanterns - Living Room
+          - Lanterns - Living room
         brightness: 20
       - type: device.command.BrightnessAbsolute
         devices:
-          - Olive One - Living Room
-          - Olive Two - Living Room
+          - Neon Willow - Living room
+          - Firefly - Living room
         brightness: 10
       - type: device.command.OnOff
         devices:
-          - TV Halo Left - Living Room
-          - TV Halo Right - Living Room
-          - Ficus Uplight - Living Room
-          - TV Strip - Living Room
-          - Star Projector - Living Room
-          - Vines - Living Room
-          - Mirror Ball - Living Room
-          - Pin Spots - Living Room
+          - TV Halo Left - Living room
+          - TV Halo Right - Living room
+          - Baddie Lamp - Living room
+          - TV Strip - Living room
+          - Stargazer - Living room
+          - Vines - Living room
+          - Mirror Ball - Living room
+          - Pin Spots - Living room
         on: false
       - type: device.command.OnOff
         devices:
