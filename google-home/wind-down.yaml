@@ -13,7 +13,7 @@ automations:
           - Dusk Sprite - Living room
           - Firefly - Living room
         color:
-          spectrumRGB: 16749353 # FF9329 warm candle
+          spectrumRGB: FF9329 # warm candle
       - type: device.command.BrightnessAbsolute
         devices:
           - Neon Willow - Living room

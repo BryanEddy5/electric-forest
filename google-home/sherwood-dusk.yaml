@@ -14,7 +14,7 @@ automations:
           - Firefly - Living room
           - Baddie Lamp - Living room
         color:
-          spectrumRGB: 747043 # 0B6623 forest green
+          spectrumRGB: 0B6623 # forest green
       - type: device.command.BrightnessAbsolute
         devices:
           - Neon Willow - Living room

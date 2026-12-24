@@ -11,7 +11,7 @@ automations:
         devices:
           - Balcony Spots - Balcony
         color:
-          spectrumRGB: 747043 # 0B6623 forest green
+          spectrumRGB: 0B6623 # forest green
       - type: device.command.BrightnessAbsolute
         devices:
           - Balcony Spots - Balcony
@@ -25,7 +25,7 @@ automations:
         devices:
           - Balcony Spots - Balcony
         color:
-          spectrumRGB: 16711840 # FF00A0 magenta
+          spectrumRGB: FF00A0 # magenta
       - type: device.command.BrightnessAbsolute
         devices:
           - Balcony Spots - Balcony
@@ -39,7 +39,7 @@ automations:
         devices:
           - Balcony Spots - Balcony
         color:
-          spectrumRGB: 16718362 # FF1A1A red
+          spectrumRGB: FF1A1A # red
       - type: device.command.BrightnessAbsolute
         devices:
           - Balcony Spots - Balcony
@@ -53,7 +53,7 @@ automations:
         devices:
           - Balcony Spots - Balcony
         color:
-          spectrumRGB: 662095 # 0A1A4F midnight blue
+          spectrumRGB: 0A1A4F # midnight blue
       - type: device.command.BrightnessAbsolute
         devices:
           - Balcony Spots - Balcony

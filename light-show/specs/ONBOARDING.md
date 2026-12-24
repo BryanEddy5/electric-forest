@@ -1,0 +1,69 @@
+# Onboarding a lamp
+
+The standard steps for adding any lamp, in order. A step is done only when its "passes when" line is true. The status of every lamp is in [the table below](#status).
+
+A lamp that is never in the show (the bedroom lamps) skips steps 3, 4, 5 and 8. This repo is public: no addresses, device ids, serials or keys in any step.
+
+## Steps
+
+1. **Unbox and label.** Check the model against the order, plug the lamp in, and put a label with its name on the lamp or its plug. For a laser projector, read the laser label first and aim it away from eye level.
+   - Passes when: it lights up, and the label matches the name in step 2.
+2. **Name and room.** Pick one name and use it in every app. Set the name and the room (`Living room`, `Bedroom` or `Balcony`) in the Govee or Hue app, then check Google Home.
+   - Passes when: Google Home shows exactly that name in that room, and no old name is left.
+3. **LAN control.** For a Govee lamp used in the show, turn on LAN Control in the Govee Home app. Never turn it on for the Bedroom Projector. A lamp of another make: write how it is controlled on its page.
+   - Passes when: a slow colour fade sent over the local network moves the right lamp, and control comes back after the lamp is unplugged and plugged in.
+4. **Id and page.** Give it an id, add its page in [`lamps/`](lamps/README.md) and its row in [`LAMPS.md`](LAMPS.md).
+   - Passes when: the page, its row in the `lamps/` list and its `LAMPS.md` row all use the same id and name.
+5. **Zone map.** Light one zone at a time, dim, forward then backward, on camera, as in [`LAMP-MODEL.md`](LAMP-MODEL.md#how-to-map-a-zone). Record the count, the order and each zone's position.
+   - Passes when: the count, order and position are on the lamp's page and in [`lamps.json`](lamps.json). Anything not seen is marked `unknown`, never guessed.
+6. **Flash safety.** The limit is 3 flashes in any one second for all lights together, not per lamp. Keep a new lamp gentle (slow drift and swells: no dance, strobe or beat hits) until it is tested.
+   - Passes when: a test with every other light in use stays at 3 flashes a second or fewer, and the lamp's own limits are on its page.
+7. **Scene test.** Add the lamp to the themes in [`google-home/`](../../google-home/), using the exact name and room from step 2. Paste each theme into the Script Editor, Validate, Save and activate it. Colours are bare hex, such as `spectrumRGB: FF00A0`; the editor rejects whole numbers.
+   - Passes when: every theme that names the lamp validates, and saying each phrase, All Off included, shows the right result on camera.
+8. **Show test.** Run the lamp alone, then with the lamps already in the show. The show's code is in a separate private lab: use its `add-light` skill to add the lamp and its `test-show` skill to test it.
+   - Passes when: the tests on the lamp's page pass and Bryan says yes after seeing it after dark. Only then is it listed in `show_lights`.
+9. **Guide and walkthrough.** Add or update the item in the placement guide artifact, then its copy in this repo and the 3D walkthrough, as in the [skill](../../skill/electric-forest/SKILL.md), "Change an item (guide first)".
+   - Passes when: both show the lamp's current name and spot, and `node check_guide.mjs` prints PASS.
+10. **Capabilities row.** Add the lamp to [`CAPABILITIES.md`](CAPABILITIES.md): what it can do, what we use and the next step. A lamp outside the show goes under "Outside the show".
+    - Passes when: its entry is there, with untested claims marked "claimed".
+
+## Status
+
+As of 2026-12-24, from this repo and the owner's report of what Google Home and the Hue bridge hold. "Unknown" means no record either way. "n/a" means the step doesn't apply. Update a lamp's row in the same PR as the step.
+
+| Lamp | 1 Label | 2 Name, room | 3 LAN | 4 Page | 5 Zones | 6 Flash | 7 Scenes | 8 Show | 9 Guide | 10 Capabilities |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Neon Willow | unknown | done | done | done | done | unknown | not done | not done (a) | not done (b) | done |
+| Baddie Lamp | unknown | done | done | done | done | unknown | not done | not done (a) | not done (b) | done |
+| Firefly | unknown | done | done | done | not done (c) | unknown | not done | not done (a) | not done (b) | done |
+| Dusk Sprite | unknown | done | done | done | not done (d) | not done (e) | not done | not done | not done | done |
+| Stargazer | unknown | done | unknown | done | not done | not done | not done | not done | not done (b) | done |
+| Bedroom Lamp | unknown | done | n/a | n/a | n/a | unknown | not done (f) | n/a | not done (g) | done |
+| Moonpetal | unknown | not done (h) | n/a | n/a | n/a | unknown | not done (f) | n/a | not done (g) | done |
+| Starpetal | unknown | done | n/a | n/a | n/a | unknown | not done (f) | n/a | not done (g) | done |
+| Dawn Sprite (arrives Dec 27) | not done | not done | not done | not done | not done | not done | not done | not done | not done | done |
+| Third Floor Lamp 3 (no name yet) | unknown | not done | unknown | not done | not done | not done | not done | not done | not done | not done |
+| TV Strip | unknown | not done | unknown | not done (i) | not done | not done | not done | not done | done | done |
+| Mirror Ball | unknown | not done | n/a | not done (i) | n/a | not done | not done | not done | done | done |
+| Spotlights | unknown | not done | unknown | not done (i) | not done | not done | not done | not done | done | done |
+| Vine Lights | unknown | not done | n/a | not done (i) | not done | not done | not done | not done | done | done |
+| Bedroom Projector | unknown | not done | n/a, keep off | n/a | n/a | not done | not done | n/a | done | not done |
+
+Notes:
+
+- **Scenes, all lamps:** the All Off and Bass Canopy themes are being loaded into Google Home on 2026-12-24. No phrase has a recorded camera check yet.
+- **(a)** In the show and listed in `show_lights`, but the after-dark check on its page is still open.
+- **(b)** The guide has the item under an older name, and not the lamp's new spot where it moved.
+- **(c)** Height is mapped. The angle round the lamp and the turning direction are not.
+- **(d)** All 17 zones were seen on camera, with their order. They are not in `lamps.json` yet.
+- **(e)** Making it dance went over 3 flashes a second. Gentle only.
+- **(f)** No theme names it, All Off included.
+- **(g)** The guide still shows this kind of lamp at its planned living room spot, not in the bedroom.
+- **(h)** In Google Home, but still being moved into the room `Bedroom`.
+- **(i)** It has a page, but no `LAMPS.md` row.
+
+The guide also plans a second Signe, five Hue Go lights and a Hue smart plug. They have no onboarding record here; add a row when each one is set up.
+
+## Change log
+
+- 2026-12-24: first version.
