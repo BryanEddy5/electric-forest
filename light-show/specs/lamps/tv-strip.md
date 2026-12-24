@@ -1,21 +1,14 @@
 # Glow Moss (TV Strip)
 
-**Status:** named, on local control, zones partly mapped, not in the show (2026-12-24). **Version:** 4
+**Status:** in the show behind the TV, driven by its own program (2026-12-24). **Version:** 5
 
 Govee RGBIC LED strip, 9.8 ft, H612F. Name in the Govee app: Glow Moss (Bryan, 2026-12-24). The id and file name keep the old words.
 
 ## Place
 
-- Along the back edge of the TV stand's top shelf, under the TV, stuck to the furniture, not the wall (placement guide, item 10)
-- Now, being tested: laid there with the backing still on, its ends hanging down both sides of the stand (camera, 2026-12-24)
-- Tried 2026-12-24: behind the picture on the wall section left of the TV wall, backing on, iPhone camera, music playing, in daylight
-  - The zone test saw no zone above the room's own changing light. The strip is hidden, so only its glow on the wall shows
-  - At full steady white its glow lit about 1.5% of the phone's picture above the room's own change (amber 0.6%, blue 0.4%)
-  - Not a fair comparison with the TV stand: another camera, another light level, music on. The fair test is the same camera at both spots after dark, judged by Bryan
-- Tried 2026-12-24: behind the mirror, home Mac camera, music playing. At full steady white its glow lit about 3% of the picture, along the mirror's edges
-  - Brightness steps on steady amber: from Govee 20 and LedFx 0.3 up to Govee 100 and LedFx 1.0, the glow rose from about half to about 0.8 of the brightest moving light nearby (taken as Baddie Lamp's ceiling wash; the strip's own light reaches that area too, so the share is uncertain). Left at full
-- **On trial now: behind the mirror** (Bryan, 2026-12-24: "test it dancing behind the mirror"). Not the final spot
-- For moves along the strip, the TV stand is the only spot tried where its zones show one by one
+- **Behind the TV: its spot for good** (Bryan, 2026-12-24: "Yes, it's good there"). Backing still on, not stuck down yet
+- Tried first, 2026-12-24: the back edge of the TV stand's top shelf (placement guide, item 10), behind the picture on the wall left of the TV wall, and behind the mirror. At the shelf its zones showed one by one; behind the picture and the mirror only its glow showed
+- Behind the TV the home Mac camera sees none of its light, so its zones are not mapped there and the camera can't judge it: Bryan's eye is the check
 
 ## Size and build
 
@@ -44,6 +37,8 @@ Zone map, home Mac camera facing the TV, 2026-12-24 (seen; the strip still lies 
 ## Job in the show
 
 - Glow behind the TV, joining Neon Willow (Tree Lamp) and Baddie Lamp (Ceiling Light)
+- Moves with the show by itself, from its own program in the private lab, not from the show's lamp list: while music plays it pulses on each bar of the song's beat map, down to 15% between bars, and moves on to the next colour each bar (songs with no beat map follow the Baddie Lamp's beat). Steady amber when the music stops, the relaxing scenes paint it, off for Lights off. Follows the room level by the time of day
+- Bryan watched it behind the TV with this pulse and kept it (2026-12-24)
 
 ## Not used yet
 
@@ -74,7 +69,7 @@ Full history: [`METRICS.md`](../METRICS.md).
 ## Open questions
 
 - Can each zone be set over LAN, and how many are there?
-- Which spot does Bryan keep: behind the mirror (on trial), the TV stand or behind the picture?
+- Map zones 7 to 9 (out of the camera's view at the shelf; not visible behind the TV)
 
 ## Change log
 
@@ -86,3 +81,4 @@ Full history: [`METRICS.md`](../METRICS.md).
 - 2026-12-24, v4: named Glow Moss, LAN Control on, zones 0 to 6 mapped on camera.
 - 2026-12-24: tried behind the picture; TV stand recommended.
 - 2026-12-24: tried behind the mirror; on trial there, dancing without flashes.
+- 2026-12-24, v5: behind the TV for good; moves with the show from its own program.

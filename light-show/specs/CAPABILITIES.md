@@ -12,7 +12,7 @@ There is no flash limit ([`SPEC.md`](../SPEC.md)). Using more of a lamp means mo
 | Dusk Sprite | 17 zones, all seen on camera: 0 at the top, 16 at the floor, evenly spaced. No separate base ring over local control | One colour in themes; dances in the show | Match its brightness to Neon Willow over the full height, then keep iterating on its dance |
 | Dawn Sprite | Same model as Dusk Sprite, arrives Dec 27. 17 zones claimed, not tested on this lamp | Nothing | Map it, then mirror Dusk Sprite upside down |
 | Third Floor Lamp 3 (no name yet) | Same model as Dusk Sprite. 17 zones claimed, not tested on this lamp | Nothing | A name and a spot from Bryan, then map it |
-| Glow Moss (TV Strip) | Colour zones along the strip: 10 claimed by the Govee account; 7 seen one by one on camera, each lighting its own spot, red, green and blue as sent | Nothing | Map zones 7 to 9 with the strip's lower end in view, then pick its spot |
+| Glow Moss (TV Strip) | Colour zones along the strip: 10 claimed by the Govee account; 7 seen one by one on camera, each lighting its own spot, red, green and blue as sent | Behind the TV: a pulse on each bar and a colour change each bar, from its own program | Map zones 7 to 9; the home Mac camera can't see it behind the TV |
 | Stargazer | Aurora, laser stars, motors | Nothing in the show | Find which parts answer on their own; laser label first |
 | Vine Lights | 2 strings of 60 points | Nothing | Needs a small bridge; map points by camera |
 | Spotlights | 4 lights, claimed one colour for the set | Nothing | Test a colour per light |
@@ -32,3 +32,4 @@ There is no flash limit ([`SPEC.md`](../SPEC.md)). Using more of a lamp means mo
 - 2026-12-24: added the third Floor Lamp 3, and what the bedroom lamps are used for.
 - 2026-12-24: TV Strip is an H612F (first recorded as H619Z, from the store listing), and its spot is the one in the placement guide.
 - 2026-12-24: Glow Moss (TV Strip): zones 0 to 6 seen on camera.
+- 2026-12-24: Glow Moss behind the TV, in the show.
