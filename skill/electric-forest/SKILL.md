@@ -44,7 +44,7 @@ python3 ~/repos/claude-os/scripts/secret.py run --env "HUE_KEY=op://Personal AI 
 
 Drop `--dry-run` to write the scenes; add `--scene electric-forest` for one scene and `--activate electric-forest` to turn it on. The bridge is found by mDNS; pass `--bridge <host>` if that fails, and never write the address into the repo.
 
-Name the lights in the Hue app first: `TV Halo Left`, `TV Halo Right`, `Signe`, `Signe 2`, `Lantern 1` to `Lantern 5` (the Hue Go lights), and `Mirror Ball` (the Hue Smart Plug), all in the room "Living room".
+Name the lights in the Hue app first: `TV Halo Left`, `TV Halo Right`, `Signe`, `Signe 2`, `Lantern 1` to `Lantern 5` (the Hue Go lights), and `Mirror Ball` (the Hue Smart Plug), all in the room "Living room". The two Play bars and the first Signe are not among them: they stand in the bedroom as `Moonpetal`, `Starpetal` and `Bedroom Lamp`, so `TV Halo Left`, `TV Halo Right` and `Signe` match no light in the living room until one there gets the name.
 
 ## Load the Google Home themes
 

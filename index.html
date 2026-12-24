@@ -239,7 +239,7 @@ var camera=new THREE.PerspectiveCamera(68,1,0.05,300);camera.rotation.order='YXZ
 var col=[],plan=[],dots=[];
 /* ---------- the placement guide's items (https://claude.ai/artifact/NMSCaHFBy5No3wG6SmxgRH), copied from its item list: number, label, item, room, spot, status.
    check_guide.mjs fails when this list and the guide's differ. ---------- */
-var GUIDE=[[1, "BRIDGE", "Hue Bridge Pro", "Living", "Beside the Wi-Fi box on the wall behind the sofa, wired to it by ethernet.", "got"], [2, "PLAY L + R", "Hue Play light bars, 2", "Living", "Mounted on the back of the TV, one near each side edge, light facing the wall, for a halo around the TV.", "got"], [3, "SIGNE 1", "Hue Signe floor lamp", "Living", "Against the long wall behind the sectional, opposite the TV.", "got"], [4, "SIGNE 2", "Second Hue Signe floor lamp (Amazon, ordered Dec 20)", "Living", "Beside Signe 1, behind the other end of the sectional.", "thu"], [5, "OLIVE 1", "Romswi 6 ft olive tree", "Living", "Window corner right of the balcony door, by the TV wall.", "got"], [6, "OLIVE 2", "Romswi 6 ft olive tree", "Living", "Window corner by the sofa, left of the clock pier. Move the ficus beside it.", "got"], [7, "LYRA", "Govee Lyra floor lamp", "Living", "On the floor behind Olive 1’s pot, aimed up through the leaves.", "got"], [8, "TABLE LAMP", "Govee table lamp", "Living", "On the floor behind Olive 2’s pot, aimed up.", "got"], [9, "UPLIGHTER", "Govee Uplighter floor lamp", "Living", "Beside the ficus, next to Olive 2, its head throwing the nebula onto the ceiling over the sofa.", "got"], [10, "STRIP", "Govee 9.8 ft LED strip", "Living", "Along the back edge of the TV stand’s top shelf, under the TV, stuck to the furniture, not the wall.", "got"], [11, "STAR PROJECTOR", "Govee Star Light Projector (H6093): laser stars and aurora, music sync. Ordered Dec 20", "Living", "On the top shelf of the TV stand, aimed straight up. Beams on the ceiling only, never at eye level.", "ord"], [12, "BEDROOM SKY", "Govee Galaxy Light Projector 2 Pro (blue laser). Ordered Dec 20", "Bedroom", "On a black nightstand, aimed at the bedroom ceiling. Open the sliding panel and the glow reaches the flex room.", "ord"], [13, "MIRROR BALL", "Eliminator M502EL mirror ball kit: ball, motor, 2 pin spots, gels", "Living", "Over the bistro table. Pin spots on the counter, aimed at the ball.", "due"], [14, "GALAXY", "Your old galaxy projector", "Living", "Retired: the two Govee projectors (11 and 12) cover the ceiling.", "retd"], [15, "LANTERNS", "PaperLanternStore 16 in white round paper lanterns, 5-pack (Amazon, ordered Dec 20, arriving Dec 22–24). A Philips Hue Go (23) lights each one", "Living", "From the ceiling over the coffee table, staggered between about 5½ and 6½ ft off the floor. The ceiling there is about 8 ft 5 in, so a big shade can’t clear head height over a walkway.", "ord"], [16, "PUCKS", "Energizer tap puck lights, 4 (tap to switch on and change colour; no remote, no app)", "Living", "Not used: tap-only, with no app, so they can’t join the scenes. The Hue Go (23) lights the lanterns instead.", "ret"], [17, "VINES", "Room Essentials vine lights, 2", "Living", "One along the curtain track, one wound up the sides of the TV stand.", "got"], [18, "CLIPS", "Command clear decoration clips", "Living", "Curtain track and TV stand, holding the vines.", "got"], [19, "TOGGLE HOOKS", "Command mini wire toggle hooks", "Living", "Ceiling over the rug, holding the lanterns.", "got"], [20, "UTILITY HOOKS", "Command medium utility hooks", "Living", "Spares for anything up to 3 lb. Not for the mirror ball.", "got"], [21, "BALCONY TREE", "Vitalismo 6 ft outdoor olive (Target)", "Balcony", "Beside the egg chair and loveseat, where it shows through the glass.", "ord"], [22, "BALCONY SPOTS", "Govee Outdoor Spotlights 2, 4-pack (Govee, ships in 1 business day)", "Balcony", "At the base of the balcony tree, aimed up.", "ord"], [23, "HUE GO", "Philips Hue Go portable lights, 5: battery, colour, join the Hue Bridge and Google Home (1.38 lb each)", "Living", "Inside the paper lanterns, one each, light facing up into the paper.", "buy"], [24, "TWINKLY", "Twinkly Dots 60-LED USB light strings, 2: colour, work with Google Assistant through the Twinkly app", "Living", "Wound through the two vines: one along the curtain track, one up the TV stand. Each runs on its own 10,000 mAh USB power bank (about 6 h).", "buy"], [25, "SMART PLUG", "Philips Hue Smart Plug: switches the mirror ball motor from Google Home and the Hue scenes", "Living", "In the outlet the mirror ball motor plugs into.", "buy"]];
+var GUIDE=[[1, "BRIDGE", "Hue Bridge Pro", "Living", "Beside the Wi-Fi box on the wall behind the sofa, wired to it by ethernet.", "got"], [2, "PLAY L + R", "Hue Play light bars, 2", "Bedroom", "Behind the two black nightstands, one bar each, named Moonpetal and Starpetal in the Hue app. Which one is on which side is not recorded. Never in the music show.", "got"], [3, "SIGNE 1", "Hue Signe floor lamp", "Bedroom", "In the bedroom, named Bedroom Lamp in the Hue app. Its exact spot is not recorded. Never in the music show.", "got"], [4, "SIGNE 2", "Second Hue Signe floor lamp (Amazon, ordered Dec 20)", "Living", "Against the long wall behind the sectional, at the kitchen end.", "thu"], [5, "OLIVE 1", "Romswi 6 ft olive tree", "Living", "Window corner right of the balcony door, by the TV wall.", "got"], [6, "OLIVE 2", "Romswi 6 ft olive tree", "Living", "Window corner by the sofa, left of the clock pier. Move the ficus beside it.", "got"], [7, "LYRA", "Govee Lyra floor lamp", "Living", "On the floor behind Olive 1’s pot, aimed up through the leaves.", "got"], [8, "TABLE LAMP", "Govee table lamp", "Living", "On the floor behind Olive 2’s pot, aimed up.", "got"], [9, "UPLIGHTER", "Govee Uplighter floor lamp", "Living", "Beside the ficus, next to Olive 2, its head throwing the nebula onto the ceiling over the sofa.", "got"], [10, "STRIP", "Govee 9.8 ft LED strip", "Living", "Along the back edge of the TV stand’s top shelf, under the TV, stuck to the furniture, not the wall.", "got"], [11, "STAR PROJECTOR", "Govee Star Light Projector (H6093): laser stars and aurora, music sync. Ordered Dec 20", "Living", "On the top shelf of the TV stand, aimed straight up. Beams on the ceiling only, never at eye level.", "ord"], [12, "BEDROOM SKY", "Govee Galaxy Light Projector 2 Pro (blue laser). Ordered Dec 20", "Bedroom", "On a black nightstand, aimed at the bedroom ceiling. Open the sliding panel and the glow reaches the flex room.", "ord"], [13, "MIRROR BALL", "Eliminator M502EL mirror ball kit: ball, motor, 2 pin spots, gels", "Living", "Over the bistro table. Pin spots on the counter, aimed at the ball.", "due"], [14, "GALAXY", "Your old galaxy projector", "Living", "Retired: the two Govee projectors (11 and 12) cover the ceiling.", "retd"], [15, "LANTERNS", "PaperLanternStore 16 in white round paper lanterns, 5-pack (Amazon, ordered Dec 20, arriving Dec 22–24). A Philips Hue Go (23) lights each one", "Living", "From the ceiling over the coffee table, staggered between about 5½ and 6½ ft off the floor. The ceiling there is about 8 ft 5 in, so a big shade can’t clear head height over a walkway.", "ord"], [16, "PUCKS", "Energizer tap puck lights, 4 (tap to switch on and change colour; no remote, no app)", "Living", "Not used: tap-only, with no app, so they can’t join the scenes. The Hue Go (23) lights the lanterns instead.", "ret"], [17, "VINES", "Room Essentials vine lights, 2", "Living", "One along the curtain track, one wound up the sides of the TV stand.", "got"], [18, "CLIPS", "Command clear decoration clips", "Living", "Curtain track and TV stand, holding the vines.", "got"], [19, "TOGGLE HOOKS", "Command mini wire toggle hooks", "Living", "Ceiling over the rug, holding the lanterns.", "got"], [20, "UTILITY HOOKS", "Command medium utility hooks", "Living", "Spares for anything up to 3 lb. Not for the mirror ball.", "got"], [21, "BALCONY TREE", "Vitalismo 6 ft outdoor olive (Target)", "Balcony", "Beside the egg chair and loveseat, where it shows through the glass.", "ord"], [22, "BALCONY SPOTS", "Govee Outdoor Spotlights 2, 4-pack (Govee, ships in 1 business day)", "Balcony", "At the base of the balcony tree, aimed up.", "ord"], [23, "HUE GO", "Philips Hue Go portable lights, 5: battery, colour, join the Hue Bridge and Google Home (1.38 lb each)", "Living", "Inside the paper lanterns, one each, light facing up into the paper.", "buy"], [24, "TWINKLY", "Twinkly Dots 60-LED USB light strings, 2: colour, work with Google Assistant through the Twinkly app", "Living", "Wound through the two vines: one along the curtain track, one up the TV stand. Each runs on its own 10,000 mAh USB power bank (about 6 h).", "buy"], [25, "SMART PLUG", "Philips Hue Smart Plug: switches the mirror ball motor from Google Home and the Hue scenes", "Living", "In the outlet the mirror ball motor plugs into.", "buy"]];
 var GST={"buy": ["To buy", "c-buy"], "got": ["Bought", "c-got"], "due": ["Arrives Wed Dec 23", "c-due"], "thu": ["Arrives Thu Dec 24", "c-due"], "ord": ["Ordered", "c-due"], "own": ["Owned", "c-own"], "ret": ["Return to Target", "c-ret"], "retd": ["Retired", "c-ret"]};
 var GCOL={buy:'#ff3d9a',got:'#9be15d',due:'#ffb000',thu:'#ffb000',ord:'#ffb000',own:'#7cc8ff',ret:'#b9b4aa',retd:'#b9b4aa'};
 function G(n){return GUIDE[n-1];}
@@ -512,21 +512,24 @@ pierArt.userData.halo.material.map=glowTex;
 function lamp(parent,x,y,z,dist){var l=new THREE.PointLight(0xffffff,0,dist,2);l.position.set(x,y,z);parent.add(l);return l;}
 function basic(){return new THREE.MeshBasicMaterial({color:0x777777});}
 
-/* A: Hue Signe gradient floor lamps against the wall behind the sofa */
-var signes=[[425,84],[640,84]] /* moved apart Dec 6 so their glow clears the acrylic print (x 487-573) and the Wi-Fi box (x 596-626) */.map(function(p,i){
+/* A: Hue Signe gradient floor lamps: [0] SIGNE 2 against the wall behind the sofa; [1] SIGNE 1, the "Bedroom Lamp", in the bedroom.
+   Its exact spot is not recorded: the clear floor by the frosted panels is a stand-in. */
+var signes=[[425,84],[588,635]].map(function(p,i){
   var x=X(p[0]),z=Z(p[1]),o={ph:i*.27};
   cyl(p[0],p[1],.3,.06,mWhite,0,gA);
   o.lo=cyl(p[0],p[1],.05,2.4,basic(),.06,gA);o.hi=cyl(p[0],p[1],.05,2.4,basic(),2.46,gA);
   o.l1=lamp(gA,x,1.5,z+.5,12);o.l2=lamp(gA,x,4.2,z+.5,12);
   o.g1=glow(x,1.4,z+.1,1.5,3,gA);o.g2=glow(x,3.8,z+.1,1.5,3,gA);
-  dots.push({p:p,t:1,id:i?3:4,n:gname(i?3:4),h:3});return o;}); /* guide: SIGNE 2 (4) at the kitchen end, SIGNE 1 (3) at the window end */
-/* A: Hue Play light bars (guide item 2), mounted on the back of the TV, one near each side edge, standing upright, light facing the wall:
-   a halo round the TV. The TV spans x 490-604 and 3.3-5.8 ft; its back is at 439 and the wall at 445. */
-var bars=[[500,441.5],[594,441.5]].map(function(p,i){
-  var o={ph:.5+i*.2};o.m=box([p[0]-1.6,p[1]-1,p[0]+1.6,p[1]+1],.83,basic(),4.14,false,null,gA);
-  o.l=lamp(gA,X(p[0]+(i?8:-8)),4.55,Z(443.6),5);
-  o.g=glow(X(i?610:484),4.55,Z(444.7),2.6,4.6,gA);o.g2=glow(X(i?568:526),4.55,Z(444.7),3.4,3.4,gA);
-  dots.push({p:[i?600:494,441],t:1,id:2,n:gname(2,i?'PLAY L':'PLAY R'),h:4.55});return o;}); /* left and right as seen from the sofa, as in the guide's TV wall */
+  dots.push({p:p,t:1,id:i?3:4,n:i?gname(3,'SIGNE 1 (SPOT NOT RECORDED)'):gname(4),h:3});return o;});
+/* A: Hue Play light bars (guide item 2), one standing behind each bedroom nightstand, light on the wall (the wall is at 695).
+   Which is Moonpetal and which is Starpetal is not recorded, so the labels name only the side. */
+var bars=[[389,693.6],[578,693.6]].map(function(p,i){
+  var o={ph:.5+i*.2};o.m=box([p[0]-1.6,p[1]-1,p[0]+1.6,p[1]+1],.83,basic(),0,false,null,gA);
+  o.l=lamp(gA,X(p[0]),2.3,Z(691),5);
+  /* flat on the wall, facing the room, so the glow never shows through it from above */
+  function wash(w,h){var g=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:glowTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));g.rotation.y=Math.PI;g.position.set(X(p[0]),1.9,Z(694.7));gA.add(g);return g;}
+  o.g=wash(2.6,4.6);o.g2=wash(3.4,3.4);
+  dots.push({p:[p[0],690],t:1,id:2,n:gname(2,i?'PLAY (FLEX SIDE)':'PLAY (CLOSET SIDE)'),h:2.1});return o;});
 /* A: star field, nebula and laser points on the ceiling */
 function field(rect,n,size,colr,drop){
   var x0=X(rect[0])+.2,x1=X(rect[2])-.2,z0=Z(rect[1])+.2,z1=Z(rect[3])-.2,pos=new Float32Array(n*3);
@@ -648,7 +651,6 @@ var stops=[
    [0,'Your black coat rack and shoe rack stand just inside the door, and the black floor mirror leans on the wall by the kitchen.']]},
  {k:'tv',t:'The TV wall, from the sofa',cam:[545,100,3.5],look:[545,445,3.9],li:[
    [0,'Your TV on the wall shared with the bedroom, over your open dark wood étagère: curved legs and four shelves. The flex room doorway is on its left, the bedroom doorway on its right.'],
-   [1,'{2} on the back of the TV, one near each side edge, light facing the wall: a halo round the TV.'],
    [1,'{10} along the back edge of the étagère’s top shelf, under the TV.'],
    [1,'{11} on the top shelf, aimed straight up: beams on the ceiling only.'],
    [2,'{17} wound up the étagère’s sides, held by {18}, with {24} wound through it.'],
@@ -661,7 +663,7 @@ var stops=[
    [2,'{17}: the second one runs along the curtain track over the windows, with the other string of {24} through it.'],
    [2,'Through the glass: {21} with {22} at its base, aimed up.']]},
  {k:'sofa',t:'The sofa wall, from the TV',cam:[445,425,3.4],look:[445,75,3.8],li:[
-   [1,'{4} at the kitchen end and {3} at the window end, against the wall behind your sectional, washing it in colour.'],
+   [1,'{4} at the kitchen end, against the wall behind your sectional, washing it in colour.'],
    [1,'{1} on the wall by your Wi-Fi box, wired to it by ethernet.'],
    [3,'{13} over your bistro table, with its two pin spots on the kitchen counter aimed at the ball. At 3 to 5 lb it needs the pendant hook (with the building’s OK) or a floor pole, not Command hooks.'],
    [3,'{25}: the motor plugs into it, so Google Home and the Hue scenes switch the ball.'],
@@ -677,7 +679,9 @@ var stops=[
  {k:'bed',t:'The bedroom',cam:[483,480,4.6],look:[483,690,4.4],li:[
    [1,'{12} on your black nightstand, aimed at the ceiling. Open the sliding panel and the glow reaches the flex room.'],
    [0,'As in your video: the queen bed on its low black frame, grey duvet, white sheets and two grey pillows, against the ornate white and silver scroll headboard, with a black Huuger nightstand on each side.'],
-   [0,'Nothing else is added, so it stays a place to sleep.']]},
+   [1,'{2}: the bars Moonpetal and Starpetal, one behind each nightstand. Which one is on which side is not recorded.'],
+   [1,'{3}: the lamp named Bedroom Lamp. It is in this room, but its exact spot is not recorded, so where it stands here is a stand-in.'],
+   [0,'None of these three Hue lamps is ever in the music show, so they hold steady while the living room follows the music.']]},
  {k:'bal',t:'The balcony, through the glass',cam:[762,330,5.6],look:[890,185,3.0],li:[
    [2,'{21} beside your egg chair and loveseat, where it shows through the glass. At 6 ft it catches wind: tie it to the railing or set the pot in a heavier planter.'],
    [2,'{22}: four spots round the tree’s base, aimed up. Check the balcony has an outdoor outlet first.']]},
@@ -686,7 +690,7 @@ var stops=[
    [2,'Through the glass you see {21}.'],
    [1,'Slide the grey frosted panels open and the glow of {12} spills in.']]}
 ];
-var ITEMVIEW={23:'ceil',24:'tv',25:'sofa',1:'sofa',2:'tv',3:'sofa',4:'sofa',5:'tv',6:'win',7:'tv',8:'win',9:'win',10:'tv',11:'tv',12:'bed',13:'sofa',14:'sofa',15:'ceil',16:'ceil',17:'tv',18:'tv',19:'ceil',20:'sofa',21:'bal',22:'bal'};
+var ITEMVIEW={23:'ceil',24:'tv',25:'sofa',1:'sofa',2:'bed',3:'bed',4:'sofa',5:'tv',6:'win',7:'tv',8:'win',9:'win',10:'tv',11:'tv',12:'bed',13:'sofa',14:'sofa',15:'ceil',16:'ceil',17:'tv',18:'tv',19:'ceil',20:'sofa',21:'bal',22:'bal'};
 function itemRef(n){var r=G(n);return '<b>'+n+' '+r[1]+'</b> <span class="tag st" style="background:'+GCOL[r[5]]+'">'+GST[r[5]][0]+'</span>';}
 pierArt.visible=true;clockG.visible=false;
 var state={pierArt:true,scene:'forest',tier:3,stop:0,x:0,z:0,y:EYE,ry:0,rx:0,fly:null};
@@ -939,17 +943,21 @@ function show(t,dt){
   var sc=state.scene,night=sc!=='day',m=listen(dt),bassOn=sc==='bass'&&!reduce,bt=t*126/60,beat=bt%1,bn=Math.floor(bt),pulse=bassOn?Math.pow(1-beat,3):0;
   if(m&&night&&sc!=='dusk'){pulse=m.hit*(reduce?.3:1);bn=m.beats;bassOn=!reduce&&sc!=='stars';}
   var base=sc==='stars'?.16*(1+(m&&night?pulse:0)):sc==='dusk'?.55:sc==='forest'?(m&&!reduce?.35+1.0*pulse+.25*m.level:.9):sc==='bass'?(bassOn?.45+.95*pulse:.9):0;
+  var calm=sc==='stars'?.16:sc==='dusk'?.55:sc==='day'?0:.9; /* the bedroom Hue lamps: the scene's colour, never the music */
   stepHard=bassOn;stepv=sc==='dusk'?0:bassOn?bn:(m&&night&&!reduce)?bn*.25:t*(reduce?.006:.04);
   var above=camera.position.y>H;
   amb.intensity=sc==='day'?.62:(sc==='stars'?.035:.05)+(above?.24:0)+pulse*.03;hemi.intensity=sc==='day'?.5:0;sun.intensity=sc==='day'?.35:0;
   scene.background.setHex(sc==='day'?0x9db3c9:0x05070d);renderer.toneMappingExposure=sc==='day'?.68:sc==='stars'?1.5:1.3;
   gB.visible=state.tier>=2;gC.visible=state.tier>=3;ceilG.visible=!above;wallG.scale.y=above?.4:1;
   function paintMesh(mm,c,l){if(night)mm.material.color.copy(c).multiplyScalar(Math.min(1.5,.45+l*1.7));else mm.material.color.setRGB(.82,.82,.8);}
-  signes.forEach(function(o){pc('hue',o.ph,cT);pc('hue',o.ph+.14,cU);var l=.22+.38*Math.min(1,base);
-    paintMesh(o.lo,cT,l);paintMesh(o.hi,cU,l);o.l1.color.copy(cT);o.l2.color.copy(cU);o.l1.intensity=o.l2.intensity=base*1.15;
-    o.g1.material.color.copy(cT);o.g2.material.color.copy(cU);o.g1.material.opacity=o.g2.material.opacity=Math.min(.9,base*.8);});
-  bars.forEach(function(o){pc('play',o.ph,cT);paintMesh(o.m,cT,.3+.3*Math.min(1,base));o.l.color.copy(cT);o.l.intensity=base*1.4;
-    o.g.material.color.copy(cT);o.g2.material.color.copy(cT);o.g.material.opacity=Math.min(.95,base*.95);o.g2.material.opacity=Math.min(.75,base*.6);});
+  var beatHard=stepHard,beatV=stepv;
+  signes.forEach(function(o,i){var base0=i?calm:base;stepHard=i?false:beatHard;stepv=i?0:beatV;pc('hue',o.ph,cT);pc('hue',o.ph+.14,cU);var l=.22+.38*Math.min(1,base0);
+    paintMesh(o.lo,cT,l);paintMesh(o.hi,cU,l);o.l1.color.copy(cT);o.l2.color.copy(cU);o.l1.intensity=o.l2.intensity=base0*1.15;
+    o.g1.material.color.copy(cT);o.g2.material.color.copy(cU);o.g1.material.opacity=o.g2.material.opacity=Math.min(.9,base0*.8);});
+  stepHard=false;stepv=0;
+  bars.forEach(function(o){pc('play',o.ph,cT);paintMesh(o.m,cT,.3+.3*Math.min(1,calm));o.l.color.copy(cT);o.l.intensity=calm*1.4;
+    o.g.material.color.copy(cT);o.g2.material.color.copy(cT);o.g.material.opacity=Math.min(.95,calm*.95);o.g2.material.opacity=Math.min(.75,calm*.6);});
+  stepHard=beatHard;stepv=beatV;
   pc('gov',.5,cT);paintMesh(strip.m,cT,.5);strip.l.color.copy(cT);strip.l.intensity=base*.8;strip.g.material.color.copy(cT);strip.g.material.opacity=Math.min(.85,base*.65);
   trees.forEach(function(o){pc('gov',o.ph+.33,cT);o.l.color.copy(cT);o.l.intensity=sc==='stars'?.3:base*1.5;o.g.material.color.copy(cT);o.g.material.opacity=Math.min(.8,(sc==='stars'?.2:base)*.6);});
   lanterns.forEach(function(o){pc('lan',o.ph*2+.6,cT);
