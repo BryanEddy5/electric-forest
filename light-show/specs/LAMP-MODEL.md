@@ -63,6 +63,38 @@ The projector is special: its lens spreads each colour across the ceiling, and t
 4. Speed: raise the update rate until it stutters; note the last smooth one.
 5. Lamp position: tape measure or the phone's Measure app: base to TV wall, base to TV centre, height of the lit part.
 
+## Zone spec for a new lamp
+
+Each zone has one entry in [`lamps.json`](lamps.json), in the shape above. Onboarding needs these per lamp:
+
+| Field | Meaning | Allowed when not tested |
+|---|---|---|
+| zone count | how many zones answer, not what the box says | no |
+| order | where zone 0 is and which way the numbers run | no |
+| place | height, side or angle of each zone | `unknown` |
+| seen as | direct, wall, ceiling or floor | `unknown` |
+| control | path and fastest smooth rate | `unknown` |
+| colour | rgb or white, and whether red, green and blue come out as sent | no |
+
+## Discovery and smoke test
+
+Run it when a lamp is onboarded, and again after a firmware update, a move or a change to how it is controlled.
+
+Rules for every step: only the tested lamp leaves the show, the level is dim, each frame holds for at least 1 second, so no step can go over 3 flashes a second, the camera is used only on Bryan's word, and the lamp goes back to what it was doing even if a step fails.
+
+| Step | Do | Passes when |
+|---|---|---|
+| 1. Reach | read the lamp's state without changing it | it answers with its model |
+| 2. Count | all zones on, then all off; then try one zone past the expected count | the count is found and written down |
+| 3. Chase | one zone at a time, forward then backward | each zone lights, and both passes agree |
+| 4. Isolation | read the chase frames | only the addressed zone lights; bleed is noted |
+| 5. Colour | red, then green, then blue on all zones | each colour shows as sent |
+| 6. Restore | hand the lamp back | it returns to its earlier state |
+
+Each step is `pass`, `fail` or `unknown`; `unknown` is never counted as a pass. Record the run as the [skill](../../skill/electric-forest/SKILL.md#record-every-run-baselines) sets out.
+
+The lab's `choreo/lightmap.py` does the dim chase, forward only, and records each zone's height. The count probe, the backward pass, the colour check and the pass or fail report are not built yet.
+
 ## What this makes possible
 
 - One picture drawn in the room, not per lamp: a wave that passes left to right through every lamp in the right order.
@@ -74,3 +106,4 @@ The projector is special: its lens spreads each colour across the ceiling, and t
 - 2026-12-21: first draft.
 - 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
 - 2026-12-24: added Dusk Sprite to "What we know per lamp".
+- 2026-12-24: added the zone spec for a new lamp and the discovery and smoke test.
