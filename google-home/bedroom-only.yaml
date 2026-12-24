@@ -1,0 +1,63 @@
+metadata:
+  name: Electric Forest - Bedroom only
+  description: Each theme in the bedroom alone. Say "Bedroom" and then the theme.
+automations:
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Bedroom All Off
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - Bedroom Lamp - Bedroom
+          - Moonpetal - Bedroom
+          - Starpetal - Bedroom
+        on: false
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Bedroom Bass Canopy
+    actions:
+      - type: device.command.ActivateScene
+        devices: Bass Canopy - Bedroom
+        activate: true
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Bedroom Electric Forest
+    actions:
+      - type: device.command.ActivateScene
+        devices: Electric Forest - Bedroom
+        activate: true
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Bedroom Movie time
+    actions:
+      - type: device.command.ActivateScene
+        devices: Movie - Bedroom
+        activate: true
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Bedroom Sherwood Dusk
+    actions:
+      - type: device.command.ActivateScene
+        devices: Sherwood Dusk - Bedroom
+        activate: true
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Bedroom Starfall
+    actions:
+      - type: device.command.ActivateScene
+        devices: Starfall - Bedroom
+        activate: true
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: Bedroom Wind Down
+    actions:
+      - type: device.command.ActivateScene
+        devices: Wind Down - Bedroom
+        activate: true
