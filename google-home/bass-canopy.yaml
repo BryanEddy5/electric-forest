@@ -1,6 +1,6 @@
 metadata:
   name: Electric Forest - Bass Canopy
-  description: Red and UV purple at full level, stars on, no strobe.
+  description: Red and UV purple at full level, stars on, no strobe. Sets the bedroom too.
 automations:
   - starters:
       - type: assistant.event.OkGoogle
@@ -12,9 +12,6 @@ automations:
           - Neon Willow - Living room
           - Dusk Sprite - Living room
           - Firefly - Living room
-          - Bedroom Lamp - Bedroom
-          - Moonpetal - Bedroom
-          - Starpetal - Bedroom
         color:
           spectrumRGB: FF1A1A # red
       - type: device.command.ColorAbsolute
@@ -28,11 +25,11 @@ automations:
           - Dusk Sprite - Living room
           - Firefly - Living room
           - Baddie Lamp - Living room
-          - Bedroom Lamp - Bedroom
-          - Moonpetal - Bedroom
-          - Starpetal - Bedroom
         brightness: 100
       - type: device.command.OnOff
         devices:
           - Stargazer - Living room
         on: true
+      - type: device.command.ActivateScene
+        devices: Bass Canopy - Bedroom
+        activate: true

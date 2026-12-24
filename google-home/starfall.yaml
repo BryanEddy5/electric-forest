@@ -1,6 +1,6 @@
 metadata:
   name: Electric Forest - Starfall
-  description: Midnight blue at 10 percent, stars on.
+  description: Midnight blue at 10 percent, stars on. Sets the bedroom too.
 automations:
   - starters:
       - type: assistant.event.OkGoogle
@@ -13,9 +13,6 @@ automations:
           - Dusk Sprite - Living room
           - Firefly - Living room
           - Baddie Lamp - Living room
-          - Bedroom Lamp - Bedroom
-          - Moonpetal - Bedroom
-          - Starpetal - Bedroom
         color:
           spectrumRGB: 0A1A4F # midnight blue
       - type: device.command.BrightnessAbsolute
@@ -24,11 +21,11 @@ automations:
           - Dusk Sprite - Living room
           - Firefly - Living room
           - Baddie Lamp - Living room
-          - Bedroom Lamp - Bedroom
-          - Moonpetal - Bedroom
-          - Starpetal - Bedroom
         brightness: 10
       - type: device.command.OnOff
         devices:
           - Stargazer - Living room
         on: true
+      - type: device.command.ActivateScene
+        devices: Starfall - Bedroom
+        activate: true
