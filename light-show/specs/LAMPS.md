@@ -12,6 +12,7 @@ The ids keep the old words on purpose: they tie together [`lamps.json`](lamps.js
 | `star-projector` | **Stargazer** (not in the show yet) | Star Projector | Govee H6093 Star Light Projector | [page](lamps/star-projector.md) |
 | `dusk-sprite` | **Dusk Sprite** (gentle only) | Floor Lamp 3 | Govee Floor Lamp 3 H16B0 | [page](lamps/dusk-sprite.md) |
 | `dawn-sprite` | **Dawn Sprite** (not here yet) | none | Govee Floor Lamp 3 H16B0 | [page](lamps/dawn-sprite.md) |
+| `tv-strip` | **Glow Moss** (not in the show yet) | TV Strip, "Moss" | Govee H612F RGBIC strip, 9.8 ft | [page](lamps/tv-strip.md) |
 
 The third Floor Lamp 3 has no name yet, so it has no id, row or page. The bedroom lamps (Bedroom Lamp, Moonpetal and Starpetal) are never in the show and are not listed here.
 
@@ -22,3 +23,4 @@ Lights still to join: [`ARRIVING-LIGHTS.md`](ARRIVING-LIGHTS.md).
 - 2026-12-23: first version.
 - 2026-12-24: added Dusk Sprite.
 - 2026-12-24: added Dawn Sprite, which has not arrived yet.
+- 2026-12-24: added Glow Moss (TV Strip).

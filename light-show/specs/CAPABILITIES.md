@@ -12,7 +12,7 @@ The limit for every row: 3 flashes in any second at most, all lights together, p
 | Dusk Sprite | 17 zones, all seen on camera: 0 at the top, 16 at the floor, evenly spaced. No separate base ring over local control | One colour in themes; gentle drift in the show | Fix the helper build that uses the zones, which failed its flash safety review: don't load it as it is. Let's Go, Love Darts, Over the Moon and Heavy are already at 3 red flashes a second, so add no red or accents to them |
 | Dawn Sprite | Same model as Dusk Sprite, arrives Dec 27. 17 zones claimed, not tested on this lamp | Nothing | Map it, then mirror Dusk Sprite upside down |
 | Third Floor Lamp 3 (no name yet) | Same model as Dusk Sprite. 17 zones claimed, not tested on this lamp | Nothing | A name and a spot from Bryan, then map it |
-| TV Strip | Colour zones along the strip: 10 claimed by the Govee account, 5 by a public LAN library, none tested | Nothing | Turn on LAN Control (H612F), then map |
+| Glow Moss (TV Strip) | Colour zones along the strip: 10 claimed by the Govee account; 7 seen one by one on camera, each lighting its own spot, red, green and blue as sent | Nothing | Map zones 7 to 9 with the strip's lower end in view, then pick its spot |
 | Stargazer | Aurora, laser stars, motors | Nothing in the show | Find which parts answer on their own; laser label first |
 | Vine Lights | 2 strings of 60 points | Nothing | Needs a small bridge; map points by camera |
 | Spotlights | 4 lights, claimed one colour for the set | Nothing | Test a colour per light |
@@ -31,3 +31,4 @@ The limit for every row: 3 flashes in any second at most, all lights together, p
 - 2026-12-24: added the Play bars Moonpetal and Starpetal.
 - 2026-12-24: added the third Floor Lamp 3, and what the bedroom lamps are used for.
 - 2026-12-24: TV Strip is an H612F (first recorded as H619Z, from the store listing), and its spot is the one in the placement guide.
+- 2026-12-24: Glow Moss (TV Strip): zones 0 to 6 seen on camera.
