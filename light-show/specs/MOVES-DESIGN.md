@@ -190,7 +190,7 @@ All on commands sent, not light seen. The simulator must first learn `ending`, `
 | Verse | mean at most 0.67 x the next chorus or drop; gentle 0.85 x |
 | Build | no bar more than 2 points below the one before; 2 flips a second or fewer |
 | Dip | 0.5 x or lower; back to full within 100 ms; gentle songs have none |
-| Drop | lift at or above the song's `lift`; no drop dimmer than an earlier one; last one brightest; whole room 3 flashes a second or fewer |
+| Drop | lift at or above the song's `lift`; no drop dimmer than an earlier one; last one brightest |
 | Chorus | no chorus dimmer than the one before; no step over 10 points in 100 ms |
 | Hook | same colour list every time; level within 10% of the part before |
 | Breakdown | dimmer than the part before; no pulses |

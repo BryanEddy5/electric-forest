@@ -81,7 +81,7 @@ Each zone has one entry in [`lamps.json`](lamps.json), in the shape above. Onboa
 
 Run it when a lamp is onboarded, and again after a firmware update, a move or a change to how it is controlled.
 
-Rules for every step: only the tested lamp leaves the show, the level is dim, each frame holds for at least 1 second, so no step can go over 3 flashes a second, the camera is used only on Bryan's word, and the lamp goes back to what it was doing even if a step fails.
+Rules for every step: only the tested lamp leaves the show, the level is dim, each frame holds for at least 1 second so the camera can read it, the camera is used only on Bryan's word, and the lamp goes back to what it was doing even if a step fails.
 
 | Step | Do | Passes when |
 |---|---|---|

@@ -56,7 +56,7 @@ Full history: [`METRICS.md`](../METRICS.md).
 - [ ] Zones: one at a time, dim, forward and backward; count, order, position
 - [ ] Speed: raise the update rate until it stutters
 - [ ] Alone on the loop: 5 loops against the limits above
-- [ ] With the approved lamps: balance, sync, and 3 flashes a second at most for all together
+- [ ] With the approved lamps: balance and sync
 - [ ] Stays out unless listed in `show_lights`, checked after a restart
 - [ ] Bryan, from the couch, after dark
 

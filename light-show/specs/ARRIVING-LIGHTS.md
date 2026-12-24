@@ -43,7 +43,6 @@ These names are a proposal. The helper doesn't read them yet.
 ## Things to watch
 
 - **Three floor lamps at 2,100 lm each** can drown the others. Add them one at a time and re-check the balance each time.
-- **All lamps together** still share one limit: 3 flashes in any second. Projectors are exempt.
 - **Stargazer laser:** one manual excerpt says Class 2, "do not stare into the beam". Check the unit's label. It must not reach eye level for someone lying on the couch or floor, or standing.
 - **Mirror Ball:** it turns once every 10 s whatever the song does. By our arithmetic about 10 specks a second could pass one point, close to the speed people find most flickery. Test it dim and short first. The motor holds about 5 lb.
 - **Spotlights:** the lamps are for outdoors, but the power adapter is marked indoor use only.

@@ -17,7 +17,7 @@ Bryan's feedback is the outcome. The metrics exist to explain it and predict it.
 | Level | mean of the sent luminance | too bright, too dim | per lamp, *to learn* |
 | Floor | 10th percentile | goes dark | above 0.05, *guess* |
 | Swing | 90th minus 10th percentile | too strong, too flat | by song type, *to learn* |
-| Flips | changes of 10% or more a second | flicker | 2; Table Lamp 0.5; never 3 |
+| Flips | changes of 10% or more a second | flicker | taste, not a limit: 2; Table Lamp 0.5 |
 | Lift | second after a big moment / second before the dip | weak or harsh moments | the song's target |
 | Colour step | largest single jump, summed RGB | hard transitions | 15 until the check uses Lab: lightness 1, colour 5 per update |
 | Colour moving | share of time the colour is changing | stop and go | 80% or more, *guess* |
@@ -139,7 +139,7 @@ Butterflies and Bass, first recorded play (2026-12-21), both fixes on (commands 
 
 | Topic | Finding | For us | Source |
 |---|---|---|---|
-| Flicker | No more than 3 flashes in any second; one flash is a pair of opposite changes of 10% or more | Hard limit for all lamps together. Our "flips" count single changes, so 2 flips is 1 flash: our limit is stricter | [WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html), read |
+| Flicker | No more than 3 flashes in any second; one flash is a pair of opposite changes of 10% or more | Not a limit for us since 2026-12-24 ([`SPEC.md`](../SPEC.md)). Our "flips" count single changes, so 2 flips is 1 flash | [WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html), read |
 | Colour fades | At 5-10 updates a second, lightness steps look smooth below about 0.6-1 unit, colour steps below about 5-14 (Lab) | Small brightness steps show sooner than colour steps. Fade brightness and hue separately. Replace our RGB limit of 15 with: lightness 1, colour 5 per update | [Sekulovski 2007](https://www.imaging.org/common/uploaded%20files/pdfs/Reporter/Articles/2008_23/Rep23_2_CIC15_SEKULOVSKI.pdf), read, values read off a chart |
 | Light against sound | Noticed when light is more than about 45 ms late, or 125 ms early; accepted up to about 90 late, 185 early | Being early is safer than being late. Target: 125 ms early to 45 ms late | [ITU BT.1359](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf), read, a TV rule |
 | Lamp against lamp | Under 20 ms can't be told apart; other estimates go to 60 ms | Our median limit of 50 ms fits. The camera can't measure 20 | [study](https://pmc.ncbi.nlm.nih.gov/articles/PMC2933362), snippet |

@@ -18,7 +18,6 @@ Govee Floor Lamp 3 (H16B0), the same model as [Dusk Sprite](dusk-sprite.md). Id 
 
 ## Settings and limits
 
-- Dusk Sprite's limits apply from the start: never dance, strobe or kick it. Making Dusk Sprite dance went over 3 flashes a second.
 - A static colour from a Google Home theme is the only planned use before the tests.
 
 ## When it arrives
@@ -27,7 +26,7 @@ The steps and their "passes when" lines are in [`ONBOARDING.md`](../ONBOARDING.m
 
 - [ ] Steps 1 to 3: check the model is H16B0, label it, name it `Dawn Sprite` in Govee Home, set its room, turn on LAN Control, check Google Home. Record its spot above.
 - [ ] Step 5: map the zones one at a time, forward then backward, on camera. Then add the [zone lines](#zone-lines-for-lampsjson).
-- [ ] Step 6: test flash safety with every other light in use.
+- [ ] Step 6: the movement test with every other light in use.
 - [ ] Step 7: add the [theme lines](#theme-lines), then Validate, Save and try each phrase on camera.
 - [ ] Steps 8 and 9: the show test, then the guide and walkthrough.
 - [ ] Update this page, its rows in [`LAMPS.md`](../LAMPS.md) and the [lamp list](README.md), and its status row in `ONBOARDING.md`.

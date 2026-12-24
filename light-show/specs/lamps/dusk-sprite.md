@@ -15,13 +15,14 @@ Govee Floor Lamp 3 (H16B0), LedFx id `govee-dusk-sprite`. A tall stick of light.
 
 ## Job in the show
 
-- Gentle: slow colour drift and a swell over 4 bars. No beat hits.
+- Dances with Neon Willow and takes turns with it on beat hits. Bryan has asked to keep iterating on it.
 
 ## Settings and limits
 
-- Never dance, strobe or kick it: making it dance went over 3 flashes a second.
+- It may dance: there is no flash limit ([`SPEC.md`](../../SPEC.md)).
 - A static colour from a Google Home theme is fine.
 
 ## Change log
 
 - 2026-12-24, v1: first version.
+- 2026-12-24: the flash limit is gone, so the "never dance" rule is too.
