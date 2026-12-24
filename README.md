@@ -35,7 +35,7 @@ Drop `--dry-run` to write them. `--scene <name>` picks one scene; `--activate <n
 
 ## Load the Google Home themes
 
-Paste each file in `google-home/` into the Script Editor at home.google.com (Automations, Add new), Validate and Save. The Script Editor needs Google Home Public Preview. Device names must match the themes note exactly. The scripts name `Dusk Sprite` (Govee floor lamp H16B0, across the TV from Neon Willow): rename it from "Floor Lamp 3" before you paste them.
+Paste each file in `google-home/` into the Script Editor at home.google.com (Automations, Add new), Validate and Save. The Script Editor needs Google Home Public Preview. Device names must match the themes note exactly. `Dusk Sprite` is the Govee floor lamp H16B0 across the TV from Neon Willow; Google Home already has it under that name.
 
 The scripts name the lamps in Google Home on 2026-12-24: `Neon Willow`, `Baddie Lamp`, `Firefly`, `Stargazer` and `Dusk Sprite` in the living room, and `Bedroom Lamp`, `Moonpetal` and `Starpetal` in the bedroom. Every theme also sets the bedroom: it runs the Hue scene of the same name in the room "Bedroom" (All Off switches the three lamps off). `living-room-only.yaml` holds the same themes without the bedroom, said as "Living <theme>". The themes note keeps the full design; add a lamp's lines back from it (or from git history) when the lamp is added to Google Home. `balcony-add-on.yaml` is not trimmed: don't load it until the balcony lights and a "Balcony" room exist. Whether a theme phrase clashes with the Hue bedroom scene of the same name is not tested.
 
@@ -45,7 +45,7 @@ The iPhone or either MacBook plays music to the Bluetooth speaker "1 Home Jams".
 
 ## Pending
 
-- **Add each new lamp to the Google Home scripts** once Google Home has it, starting with Dawn Sprite, mirrored with Dusk Sprite.
+- **Add each new lamp to the Google Home scripts** once Google Home has it, starting with Dawn Sprite, mirrored with Dusk Sprite: [the lines to add](light-show/specs/lamps/dawn-sprite.md#when-it-arrives).
 - **Signe gradient direction:** check on the real lamp that the first colour in each scene's gradient is the top of the lamp.
 
 ## Keep out of this repo

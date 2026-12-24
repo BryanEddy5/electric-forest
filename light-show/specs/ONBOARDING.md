@@ -41,8 +41,8 @@ As of 2026-12-24, from this repo and the owner's report of what Google Home and 
 | Bedroom Lamp | unknown | done | n/a | n/a | n/a | unknown | not done (f) | n/a | partly (g) | done |
 | Moonpetal | unknown | done | n/a | n/a | n/a | unknown | not done (f) | n/a | partly (g) | done |
 | Starpetal | unknown | done | n/a | n/a | n/a | unknown | not done (f) | n/a | partly (g) | done |
-| Dawn Sprite (arrives Dec 27) | not done | not done | not done | not done | not done | not done | not done | not done | not done | done |
-| Third Floor Lamp 3 (no name yet) | unknown | not done | unknown | not done | not done | not done | not done | not done | not done | not done |
+| Dawn Sprite (arrives Dec 27) (h) | not done | not done | not done | done | not done | not done | not done | not done | not done | done |
+| Third Floor Lamp 3 (no name yet) | unknown | not done | unknown | not done (j) | not done | not done | not done | not done | not done | done |
 | TV Strip | unknown | not done | unknown | not done (i) | not done | not done | not done | not done | done | done |
 | Mirror Ball | unknown | not done | n/a | not done (i) | n/a | not done | not done | not done | done | done |
 | Spotlights | unknown | not done | unknown | not done (i) | not done | not done | not done | not done | done | done |
@@ -58,7 +58,9 @@ Notes:
 - **(e)** Making it dance went over 3 flashes a second. Gentle only.
 - **(f)** Every theme sets it through the Hue scene of the same name. No camera check yet.
 - **(g)** The repo's guide and walkthrough show it in the bedroom: Bedroom Lamp is item 3 (Signe 1), Moonpetal and Starpetal are item 2 (Play L + R), one behind each nightstand. Not recorded: Bedroom Lamp's exact spot, and which bar is on which side. The live placement guide artifact still has the old living room spots.
+- **(h)** Its page has a [checklist for when it arrives](lamps/dawn-sprite.md#when-it-arrives), with the theme and zone lines to add.
 - **(i)** It has a page, but no `LAMPS.md` row.
+- **(j)** Its id, page and row need a name first.
 
 The guide also plans a second Signe, five Hue Go lights and a Hue smart plug. They have no onboarding record here; add a row when each one is set up.
 
@@ -66,3 +68,4 @@ The guide also plans a second Signe, five Hue Go lights and a Hue smart plug. Th
 
 - 2026-12-24: first version.
 - 2026-12-24: moved Bedroom Lamp, Moonpetal and Starpetal to the bedroom in the repo's guide and walkthrough (step 9).
+- 2026-12-24: added Dawn Sprite's page (step 4) and the third Floor Lamp 3's capabilities row (step 10).

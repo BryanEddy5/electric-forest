@@ -10,7 +10,8 @@ The limit for every row: 3 flashes in any second at most, all lights together. U
 | Firefly | 20 or more zones, height mapped | A four-colour swirl, already in the helper | Spiral and climb |
 | Neon Willow | 24 zones, measured; zone 0 at the floor | A rising fill in songs with no plan | Climb and run-up in planned songs |
 | Dusk Sprite | 17 zones, all seen on camera: 0 at the top, 16 at the floor, evenly spaced. No separate base ring over local control | One colour in themes; gentle drift in the show | Fix the helper build that uses the zones, which failed its flash safety review: don't load it as it is. Let's Go, Love Darts, Over the Moon and Heavy are already at 3 red flashes a second, so add no red or accents to them |
-| Dawn Sprite | Same model, arrives Dec 27 | Nothing | Map it, then mirror Dusk Sprite upside down |
+| Dawn Sprite | Same model as Dusk Sprite, arrives Dec 27. 17 zones claimed, not tested on this lamp | Nothing | Map it, then mirror Dusk Sprite upside down |
+| Third Floor Lamp 3 (no name yet) | Same model as Dusk Sprite. 17 zones claimed, not tested on this lamp | Nothing | A name and a spot from Bryan, then map it |
 | TV Strip | Colour zones along the strip, count unknown | Nothing | Read the model, then map |
 | Stargazer | Aurora, laser stars, motors | Nothing in the show | Find which parts answer on their own; laser label first |
 | Vine Lights | 2 strings of 60 points | Nothing | Needs a small bridge; map points by camera |
@@ -21,8 +22,11 @@ The limit for every row: 3 flashes in any second at most, all lights together. U
 
 - **Google Home themes** can set only one colour and brightness for a whole lamp. Zones might be reachable by voice: a DIY scene per lamp saved in Govee Home, put in one Tap-to-Run, synced to Google Home and called with "Activate <name>". This comes from Govee and community pages and is not tested on these lamps; a routine may need it as a typed custom action, and snapshots may lose zone settings.
 - **Hue:** the bridge has three colour lights, all in the bedroom and never in the show: the Bedroom Lamp and two Play bars, Moonpetal and Starpetal.
+  - Used today: every theme runs the Hue scene of the same name in the bedroom, and All Off switches the three off.
+  - Next step: check each theme on camera, and check which end of the Bedroom Lamp shows the first gradient colour.
 
 ## Change log
 
 - 2026-12-24: first version.
 - 2026-12-24: added the Play bars Moonpetal and Starpetal.
+- 2026-12-24: added the third Floor Lamp 3, and what the bedroom lamps are used for.

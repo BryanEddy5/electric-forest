@@ -53,7 +53,7 @@ Name the lights in the Hue app first: `TV Halo Left`, `TV Halo Right`, `Signe`, 
 3. Fix any flagged device from the auto-complete list. Names must match the themes note letter for letter. `Dusk Sprite` (Govee H16B0 floor lamp) takes static colour only, never a dancing or music effect from a script: making it dance went over 3 flashes a second.
 4. Test each phrase ("Hey Google, Sherwood Dusk", and the rest).
 
-The scripts name only the living room lamps Google Home has (`Neon Willow`, `Baddie Lamp`, `Firefly`, `Stargazer` and `Dusk Sprite`); a script naming a missing device fails Validate. The themes note keeps the full design. Never tap a Google Home group tile to open it: it toggles the lights.
+The scripts name only the lamps Google Home has: `Neon Willow`, `Baddie Lamp`, `Firefly`, `Stargazer` and `Dusk Sprite` in the living room, and `Bedroom Lamp`, `Moonpetal` and `Starpetal` in the bedroom (`balcony-add-on.yaml` is the exception: don't load it yet); a script naming a missing device fails Validate. The themes note keeps the full design. Never tap a Google Home group tile to open it: it toggles the lights.
 
 ## Play music on the speaker
 

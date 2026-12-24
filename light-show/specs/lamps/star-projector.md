@@ -2,12 +2,13 @@
 
 **Former name:** Star Projector. The file name and ids keep the old words.
 
-**Status:** arriving. **Version:** 1
+**Status:** in Google Home as `Stargazer`, room `Living room`; not in the show. **Version:** 1
 
 Govee Star Light Projector (H6093). Aurora and laser stars on the ceiling.
 
 ## Place
 
+- Where it stands now is not recorded
 - Suggested: low, away from the couch, aimed straight up
 
 ## Size and build
@@ -33,7 +34,7 @@ Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is me
 
 ## Not used yet
 
-- Everything: it has not arrived
+- Everything, in the show. The Google Home themes only switch it on or off
 
 ## Settings and limits
 
@@ -72,3 +73,4 @@ Full history: [`METRICS.md`](../METRICS.md).
 - 2026-12-21, v1: first version.
 - 2026-12-21: size and build added from published sources.
 - 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
+- 2026-12-24: it is in Google Home, so no longer "arriving". Its spot, laser label and LAN control are not recorded.

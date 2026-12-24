@@ -49,6 +49,7 @@ A zone needs four things before we can design with it:
 | Baddie Lamp (Ceiling Light) | Ripple (ceiling projector) | 1 | - | ceiling | lan, or slot 8 of the stream | mapped |
 | Baddie Lamp | Side ring (halo) | 8 | 0 on the right from the couch, then clockwise from above | direct, and the wall behind | lan or stream | mapped |
 | Baddie Lamp | Lower light | 1, white only | - | plant, wall and door | lan | mapped |
+| Dusk Sprite | Body | 17 | 0 at the top, 16 at the floor, evenly spaced | unknown | local control; speed unknown | order and height mapped |
 
 Bryan says the Baddie Lamp has 3 layers, each with its own zones. The mapping found them; only the ring has zones we can set.
 
@@ -72,3 +73,4 @@ The projector is special: its lens spreads each colour across the ceiling, and t
 
 - 2026-12-21: first draft.
 - 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
+- 2026-12-24: added Dusk Sprite to "What we know per lamp".
