@@ -59,6 +59,27 @@ Write `unknown` for anything not recorded; never guess or backfill from memory. 
 
 Before tuning or onboarding a lamp, read the rows for that model, or the closest one, and start from the best-rated settings.
 
+## Measure every change
+
+Bryan, 2026-12-24: "We should be data driven in this development". His eyes are for taste, not for finding broken lamps.
+
+1. **Before:** name the one number the change should move, its value now and its target. No number, no change.
+2. **Change one thing**, with a backup and an undo line.
+3. **After:** in the lab, run `calib/check_lights.sh <name>` from kitty while music plays. It films 20 s and compares, lamp by lamp, the light seen with the light sent (light log).
+4. **Decide by the number:** better, keep it; the same or worse, undo it. Report before and after, the song, and what the film can't show.
+5. **Never explain a reading away.** A lamp that is sent a big swing but shows none is broken until proven otherwise. Glow Moss read "0% of beats" in three films while sessions said the camera couldn't see it; it was ignoring every command.
+6. **Check that the measurement fits the song.** Numbers for two trees were once taken against another song's beats. A film is compared only with the log of the same minutes.
+7. **Then ask Bryan** one taste question at most: too strong, too dim, wrong mood.
+
+First targets, from the film of 1:28 PM on 2026-12-24 (first values, to re-check on more songs and after dark):
+
+| Number | Target | Film |
+|---|---|---|
+| Light seen follows light sent (1.0 is perfect) | 0.7 or more for each lamp | 0.80 to 0.91 |
+| Peak of any lamp against the brighter tree's peak | 0.6 to 1.2 times | 0.61 to 1.10 |
+| Delay from sent to seen, spread between lamps | 80 ms or less | 0 ms |
+| Lamps frozen while music plays | never | 2 times that day |
+
 ## Coordinating lamp sessions
 
 Several sessions may work on the lamps at once. Bryan answers in one place (Bryan, 2026-12-24: answering in each terminal "shouldn't be that way").
