@@ -1120,6 +1120,431 @@
     "from": "unknown"
    },
    "colour": "rgb"
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 0,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 1.0,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 1,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.94,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 2,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.88,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 3,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.81,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 4,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.75,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 5,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.69,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 6,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.62,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 7,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.56,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 8,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.5,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 9,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.44,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 10,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.38,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 11,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.31,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 12,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.25,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 13,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.19,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 14,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.12,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 15,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.06,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
+  },
+  {
+   "lamp": "dusk-sprite",
+   "layer": "body",
+   "zone": 16,
+   "place": {
+    "x": null,
+    "y": null,
+    "z": null,
+    "around": null,
+    "height_in_lamp": 0.0,
+    "from": "seen"
+   },
+   "aim": null,
+   "side_seen": null,
+   "lit": true,
+   "seen_as": null,
+   "control": {
+    "path": null,
+    "max_hz": null,
+    "from": "unknown"
+   },
+   "colour": "rgb",
+   "passes_agree": null,
+   "facing": null
   }
  ],
  "notes": {
