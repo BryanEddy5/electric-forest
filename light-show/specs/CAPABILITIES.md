@@ -2,7 +2,7 @@
 
 The gap list for using all of the hardware. Facts come from the lamp pages in [`lamps/`](lamps/README.md); this page only compares them. "Claimed" means a maker or another owner says so and we have not tested it. 2026-12-24.
 
-The limit for every row: 3 flashes in any second at most, all lights together. Using more of a lamp means more zones, layers and colours, not more speed.
+The limit for every row: 3 flashes in any second at most, all lights together, projectors excepted ([no limit](../SPEC.md)). Using more of a lamp means more zones, layers and colours, not more speed.
 
 | Light | Hardware can | Used today | Next step |
 |---|---|---|---|
