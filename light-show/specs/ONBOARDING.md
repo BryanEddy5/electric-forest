@@ -57,7 +57,7 @@ Notes:
 - **(c)** Height is mapped. The angle round the lamp and the turning direction are not.
 - **(d)** All 17 zones were seen on camera, with their order. They are not in `lamps.json` yet.
 - **(e)** Making it dance went over 3 flashes a second. Gentle only.
-- **(f)** Named in every theme but Movie time. No camera check yet.
+- **(f)** Every theme sets it through the Hue scene of the same name. No camera check yet.
 - **(g)** The guide still shows this kind of lamp at its planned living room spot, not in the bedroom.
 - **(i)** It has a page, but no `LAMPS.md` row.
 

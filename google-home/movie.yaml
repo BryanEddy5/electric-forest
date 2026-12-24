@@ -1,6 +1,6 @@
 metadata:
   name: Electric Forest - Movie
-  description: Dim white either side of the TV, everything else off.
+  description: Dim white either side of the TV, everything else off. Sets the bedroom too.
 automations:
   - starters:
       - type: assistant.event.OkGoogle
@@ -24,3 +24,6 @@ automations:
           - Baddie Lamp - Living room
           - Stargazer - Living room
         on: false
+      - type: device.command.ActivateScene
+        devices: Movie - Bedroom
+        activate: true
