@@ -13,6 +13,9 @@ automations:
           - Dusk Sprite - Living room
           - Firefly - Living room
           - Baddie Lamp - Living room
+          - Bedroom Lamp - Bedroom
+          - Moonpetal - Bedroom
+          - Starpetal - Bedroom
         color:
           spectrumRGB: 0A1A4F # midnight blue
       - type: device.command.BrightnessAbsolute
@@ -21,6 +24,9 @@ automations:
           - Dusk Sprite - Living room
           - Firefly - Living room
           - Baddie Lamp - Living room
+          - Bedroom Lamp - Bedroom
+          - Moonpetal - Bedroom
+          - Starpetal - Bedroom
         brightness: 10
       - type: device.command.OnOff
         devices:

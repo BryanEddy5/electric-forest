@@ -14,4 +14,7 @@ automations:
           - Firefly - Living room
           - Baddie Lamp - Living room
           - Stargazer - Living room
+          - Bedroom Lamp - Bedroom
+          - Moonpetal - Bedroom
+          - Starpetal - Bedroom
         on: false
