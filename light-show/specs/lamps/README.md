@@ -16,7 +16,7 @@ One file per light: where it is, its layers and zones, its job, limits, feedback
 | [Vine Lights](vine-lights.md) | arriving | 1 | - |
 | [Spotlights](spotlights.md) | arriving | 1 | - |
 | [Mirror Ball](mirror-ball.md) | arriving | 2 parts | - |
-| [TV Strip](tv-strip.md) | owned | 1 | - |
+| [TV Strip](tv-strip.md) | owned, not set up | 2 | - |
 
 **Three Floor Lamp 3s in all, not four** (2026-12-24): one is [Dusk Sprite](dusk-sprite.md), already placed. Two are left, [Dawn Sprite](dawn-sprite.md) included, and their spots are not decided. The Couch, Left Window and Right Window entries are only suggestions, and which of them Dusk Sprite takes the place of is not assigned.
 

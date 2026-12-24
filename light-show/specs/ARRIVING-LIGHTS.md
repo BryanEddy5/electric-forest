@@ -19,7 +19,7 @@ Draft, 2026-12-21. Nothing here is live. Spots are suggestions until Bryan confi
 | Spotlights | Govee Outdoor Spotlights 2, 4-pack (H7094) | 4 narrow uplights, up to 700 lm each | Balcony, at the outdoor tree | One colour for the set; per light unproven | Glow |
 | Vine Lights | 2 Twinkly Dots | String of small colour points | Curtain track and TV console | Live, through a small bridge we'd write | Glow, sparkle at big moments |
 | Mirror Ball | Eliminator M502EL, motor and 2 pin spots | Moving specks across the room | Dining side: floor pole, or the hook only with the building's OK | On and off by smart plug | Accent |
-| TV Strip | Govee RGBIC strip, 9.8 ft, already owned | Glow behind furniture | Behind the TV console | Not looked up yet | Glow |
+| TV Strip | Govee RGBIC Pro strip (H619Z), 9.8 ft, already owned | Glow behind furniture | Back edge of the TV stand's top shelf, under the TV | Colour and brightness over Wi-Fi; zones unproven | Glow |
 | Bedroom Projector | Govee Galaxy Light Projector 2 Pro (H609D) | Ceiling projector | Bedroom | Keep LAN Control off | Never in the show |
 
 ## Draft settings
@@ -58,7 +58,7 @@ These names are a proposal. The helper doesn't read them yet.
 | Spotlights | 4 sections: red, green, blue, white | Four colours: each can be set alone |
 | Vine Lights | Read the number of lights, then one moving point at rising speed | The fastest smooth speed |
 | Mirror Ball | Motor and pin spots switched separately, ten turns timed | Whether they need two plugs, and the plug's delay |
-| TV Strip | Same as Floor Lamp 3, after reading its model | Same |
+| TV Strip | Same as Floor Lamp 3 | Same |
 | Bedroom Projector | LAN off, then a network scan | It must not answer |
 
 Then the six-step test plan in `SPEC.md`, one light at a time.
@@ -78,3 +78,4 @@ Then the six-step test plan in `SPEC.md`, one light at a time.
 - 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
 - 2026-12-24: added what Dusk Sprite showed about this model, and that Stargazer is in Google Home.
 - 2026-12-24: Stargazer's spot recorded: on the corner of the chaise couch.
+- 2026-12-24: TV Strip is an H619Z, and its spot is the one in the placement guide.

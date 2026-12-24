@@ -1,18 +1,19 @@
 # TV Strip
 
-**Status:** owned, not set up for the show. **Version:** 1
+**Status:** owned, not set up: not on the Govee account or the network (checked 2026-12-24). **Version:** 2
 
-Govee RGBIC strip, 9.8 ft.
+Govee RGBIC Pro LED strip, 9.8 ft, H619Z.
 
 ## Place
 
-- Suggested: behind the TV console
+- Along the back edge of the TV stand's top shelf, under the TV, stuck to the furniture, not the wall (placement guide, item 10). Not checked whether it is up yet
 
 ## Size and build
 
 Looked up, not measured.
 
-- Probably model H619Z, about 3 m and about 72 LEDs. Check the label
+- Model H619Z, sold as H619ZAD1: from the order and the [store listing](https://www.target.com/p/-/A-86783742). The label on the strip is not read yet
+- About 3 m and about 72 LEDs
 
 ## Layers and zones
 
@@ -20,7 +21,7 @@ Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is me
 
 | Layer | Zones | Where it lights | Control | Speed | Map |
 |---|---|---|---|---|---|
-| Strip | unknown | wall | not looked up | unknown | not mapped |
+| Strip | unknown | unknown | colour and brightness over LAN, claimed by a [public library](https://github.com/Galorhallen/govee-local-api/blob/develop/SUPPORTED_DEVICES.md), which gives no zone count; not tested | unknown | not mapped |
 
 ## Job in the show
 
@@ -32,7 +33,8 @@ Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is me
 
 ## Settings and limits
 
-- Read the model first
+- At most 3 flashes a second for all lights together. The strip is not a projector, so the limit applies
+- Gentle only (slow drift and swells) until it is tested
 
 ## Feedback and history
 
@@ -53,10 +55,13 @@ Full history: [`METRICS.md`](../METRICS.md).
 
 ## Open questions
 
-- Which model is it, and is it installed?
+- Is it stuck up and plugged in?
+- Can each zone be set over LAN, and how many are there?
+- What name does it get?
 
 ## Change log
 
 - 2026-12-21, v1: first version.
 - 2026-12-21: size and build added from published sources.
 - 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
+- 2026-12-24, v2: model, spot from the placement guide, LAN support as claimed, and the check that it is not set up yet.
