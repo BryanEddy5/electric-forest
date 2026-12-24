@@ -22,3 +22,5 @@ This repo is public. Local addresses, delivery dates, keys, lyrics and private n
 Light names here are the show's names. The [placement guide](../guide/index.html) is the plan for what goes where; [`specs/LAMPS.md`](specs/LAMPS.md) says what the lamps are called, and `SPEC.md` where the show's lamps stand today: Neon Willow (Tree Lamp) is guide item 7 (Lyra), Firefly (Table Lamp) is 8, Baddie Lamp (Ceiling Light) is 9 (Uplighter), TV Strip is 10, Stargazer (Star Projector) is 11, Mirror Ball is 13, Spotlights are 22 and Vine Lights are 24. The Bedroom Projector (12) is never in the show. The guide doesn't have the three Floor Lamp 3 units or the lamps' new spots yet.
 
 The Hue floor lamp is out of this show. `skill/electric-forest/SKILL.md` describes a separate setup that uses it; don't run both.
+
+What the hardware can do that the show does not use yet: [`specs/CAPABILITIES.md`](specs/CAPABILITIES.md).
