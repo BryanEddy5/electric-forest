@@ -44,13 +44,13 @@ A zone needs four things before we can design with it:
 
 | Lamp | Layer | Zones | Order | Seen as | Control | Status |
 |---|---|---|---|---|---|---|
-| Table Lamp | Body | at least 20 | roughly bottom to top, not steady; sides alternate in pairs | direct | stream | height mapped; angle round the lamp unknown |
-| Tree Lamp | Strip | at least 12 | 0 at the floor, 11 just under the TV | wall | stream | order and height mapped |
-| Ceiling Light | Ripple (ceiling projector) | 1 | - | ceiling | lan, or slot 8 of the stream | mapped |
-| Ceiling Light | Side ring (halo) | 8 | 0 on the right from the couch, then clockwise from above | direct, and the wall behind | lan or stream | mapped |
-| Ceiling Light | Lower light | 1, white only | - | plant, wall and door | lan | mapped |
+| Firefly (Table Lamp) | Body | at least 20 | roughly bottom to top, not steady; sides alternate in pairs | direct | stream | height mapped; angle round the lamp unknown |
+| Neon Willow (Tree Lamp) | Strip | at least 12 | 0 at the floor, 11 just under the TV | wall | stream | order and height mapped |
+| Baddie Lamp (Ceiling Light) | Ripple (ceiling projector) | 1 | - | ceiling | lan, or slot 8 of the stream | mapped |
+| Baddie Lamp | Side ring (halo) | 8 | 0 on the right from the couch, then clockwise from above | direct, and the wall behind | lan or stream | mapped |
+| Baddie Lamp | Lower light | 1, white only | - | plant, wall and door | lan | mapped |
 
-Bryan says the Ceiling Light has 3 layers, each with its own zones. The mapping found them; only the ring has zones we can set.
+Bryan says the Baddie Lamp has 3 layers, each with its own zones. The mapping found them; only the ring has zones we can set.
 
 The projector is special: its lens spreads each colour across the ceiling, and the pattern moves by itself. Map what area each zone lights, not a point.
 
@@ -71,3 +71,4 @@ The projector is special: its lens spreads each colour across the ceiling, and t
 ## Change log
 
 - 2026-12-21: first draft.
+- 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.

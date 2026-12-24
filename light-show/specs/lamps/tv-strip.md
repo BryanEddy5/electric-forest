@@ -24,7 +24,7 @@ Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is me
 
 ## Job in the show
 
-- Glow behind the TV, joining the Tree Lamp and Ceiling Light
+- Glow behind the TV, joining Neon Willow (Tree Lamp) and Baddie Lamp (Ceiling Light)
 
 ## Not used yet
 
@@ -59,3 +59,4 @@ Full history: [`METRICS.md`](../METRICS.md).
 
 - 2026-12-21, v1: first version.
 - 2026-12-21: size and build added from published sources.
+- 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.

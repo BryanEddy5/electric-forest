@@ -1,4 +1,6 @@
-# Star Projector
+# Stargazer
+
+**Former name:** Star Projector. The file name and ids keep the old words.
 
 **Status:** arriving. **Version:** 1
 
@@ -63,9 +65,10 @@ Full history: [`METRICS.md`](../METRICS.md).
 
 ## Open questions
 
-- Does its aurora fight with the Ceiling Light's ripple? Try one at a time
+- Does its aurora fight with the Baddie Lamp's (Ceiling Light) ripple? Try one at a time
 
 ## Change log
 
 - 2026-12-21, v1: first version.
 - 2026-12-21: size and build added from published sources.
+- 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.

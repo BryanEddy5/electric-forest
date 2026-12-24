@@ -18,7 +18,7 @@ What the show must do, and how we decide it passes. `CLAUDE.md` holds the rules,
 
 ### Sync between lamps (light seen)
 
-Gap between the Tree Lamp and the Ceiling Light at a big moment, either way:
+Gap between Neon Willow (Tree Lamp) and the Baddie Lamp (Ceiling Light) at a big moment, either way:
 
 - median 50 ms or less
 - at least 4 of 5 loops at 100 ms or less
@@ -38,19 +38,19 @@ A flip is a brightness change of 10% or more.
 
 - **Whole room, all lamps together: 3 flashes in any one second at most.** A flash is one up and one down, so 2 flips
 - Hard limit, any one lamp: 3 flips a second
-- Tree Lamp and Ceiling Light: 2 a second or less
-- Table Lamp: 0.5 a second or less; it is always the calmest lamp
+- Neon Willow and Baddie Lamp: 2 a second or less
+- Firefly (Table Lamp): 0.5 a second or less; it is always the calmest lamp
 - Beat pulses outside big moments: under 10% in every song, until Bryan decides whether bouncy and heavy songs may pulse more
 
 ### Big moments (commands sent)
 
-Tree Lamp and Ceiling Light, at each lift:
+Neon Willow and Baddie Lamp, at each lift:
 
 - Dip just before: half the level before it, or lower
 - The second after the downbeat: at least 2x the second before the dip
 - Full level within 100 ms of the downbeat
 
-The Table Lamp has no dip and no hit. It eases in over about 1 s.
+Firefly has no dip and no hit. It eases in over about 1 s.
 
 ### Brightness across the song
 
@@ -69,7 +69,7 @@ Bryan, 2026-12-21: "I would think one thing ok the softer songs when they come t
 - **Moves with the beat.** Each fall lands on a downbeat, or every second one in slow songs, and eases down over most of the bar, like a breath out. It should feel like it is settling with the beat, not stepping.
 - If the drums stop before the end, the lights stop following the beat and glide down with the last notes.
 - No beat flashes. Colour settles slowly on the song's deepest shade.
-- **The song's close decides the timing.** Lamps close in turn, each on a downbeat. Default order when the music allows it: Ceiling Light, Tree Lamp, Table Lamp. The Table Lamp is always last, or level with the last lamp, never before the others.
+- **The song's close decides the timing.** Lamps close in turn, each on a downbeat. Default order when the music allows it: Baddie Lamp, Neon Willow, Firefly. Firefly is always last, or level with the last lamp, never before the others.
 - The last light goes with the last sound. This is one of the two exceptions to "no lamp goes fully dark".
 - The next song, or a repeat, starts from dark and rises over about 4 s.
 - Other songs end their own way: a held glow or a clean stop on the last hit.
@@ -82,7 +82,7 @@ Check: brightness never rises during the ending; every fall starts within 50 ms 
 - Close colours most of the time, strong contrast only at big moments.
 - Ceiling, Moon Over Tacoma: blue and cyan, with rainbow in Lift 1, Peak and Final lift (Bryan's pick, 2026-12-21). Pale colours and violet split into a rainbow in the lamp's lens, so leave them out of the blue parts.
 
-### Colour smoothness (commands sent; Ceiling Light)
+### Colour smoothness (commands sent; Baddie Lamp)
 
 - Colour is always drifting in a scored song: each fade lasts the whole gap to the next change (about 3.7 s in lifts, 7.5 s in rises, 8 bars in calm parts), eased at both ends. Target: moving at least 80% of the time.
 - No single colour command more than 15 summed RGB from the one before; commands about 6-7 a second while fading.
@@ -97,27 +97,27 @@ Check: brightness never rises during the ending; every fall starts within 50 ms 
 
 ## Lights
 
-This table says what the show's lamps are called and where they stand today. The placement guide stays the source for the planned layout and shopping; where the two differ, fix the guide.
+This table says where the show's lamps stand today, their role and their LedFx id. Names, former names and models are owned by [`specs/LAMPS.md`](specs/LAMPS.md) and repeated here for reading; where they differ, that file wins. The placement guide stays the source for the planned layout and shopping; where the two differ, fix the guide.
 
-Use these names everywhere: notes, messages to Bryan, LedFx display names. Left and right are as seen facing the TV. Positions as of 2026-12-21.
+Use these names in notes and messages. Ids, file names, code and LedFx's display names keep the old words for now. Left and right are as seen facing the TV. Positions as of 2026-12-21.
 
 | Name | Model | Where it stands | Role | LedFx id |
 |---|---|---|---|---|
-| **Tree Lamp** | Govee floor lamp H8072 | Left of the TV, behind the plant | Glows on the wall, dips and lifts with the song | `govee-floor-lamp` |
-| **Ceiling Light** ("Baddie Lamp" to Bryan) | Govee Uplighter H60B0 | Right of the TV, by the plant | Throws the moving pattern on the ceiling | `govee-floor-lamp-2` (driven by the helper over LAN) |
-| **Table Lamp** | Govee H8022 (read from the lamp, 2026-12-21) | Left side by the window, next to the gold lamp | Slow, calm swells; no beat hits | `govee-new` |
+| **Neon Willow** (was Tree Lamp) | Govee floor lamp H8072 | Left of the TV, behind the plant | Glows on the wall, dips and lifts with the song | `govee-floor-lamp` |
+| **Baddie Lamp** (was Ceiling Light) | Govee Uplighter H60B0 | Right of the TV, by the plant | Throws the moving pattern on the ceiling | `govee-floor-lamp-2` (driven by the helper over LAN) |
+| **Firefly** (was Table Lamp) | Govee H8022 (read from the lamp, 2026-12-21) | Left side by the window, next to the gold lamp | Slow, calm swells; no beat hits | `govee-new` |
 | **Bedroom Lamp** | Philips Hue Signe floor lamp | Bedroom | Not in the show: steady deep green, 5% | `hue-electric-forest` |
 
-Old names, don't use: "Left Tree" (now Tree Lamp), "Uplighter" (now Ceiling Light), "Right Tree" (was the Hue, and for a while the Table Lamp).
+Old names, don't use: "Tree Lamp" and "Left Tree" (now Neon Willow), "Ceiling Light" and "Uplighter" (now Baddie Lamp), "Table Lamp" (now Firefly), "Star Projector" (now Stargazer), "Right Tree" (was the Hue, and for a while Firefly).
 
-- In the show: Tree Lamp, Ceiling Light and Table Lamp, listed in `show_lights`.
+- In the show: Neon Willow, Baddie Lamp and Firefly, listed in `show_lights`.
 - Never the Bedroom Lamp. Check before and after every helper restart that its LedFx virtual is inactive and its Entertainment stream is off.
-- The Ceiling Light moved from beside the couch to the right of the TV on 2026-12-21, because the ceiling's different levels cast a shadow (Bryan).
+- The Baddie Lamp moved from beside the couch to the right of the TV on 2026-12-21, because the ceiling's different levels cast a shadow (Bryan).
 - When a light moves, update this table in the same step and redo the camera regions.
 
 ## LED maps (light seen by the couch camera)
 
-### Table Lamp, mapped 2026-12-21
+### Firefly, mapped 2026-12-21
 
 - Model H8022. 20 segments addressed (0-19), all light up, none dark, none an exact repeat. More than 20 was not tried, so 20 is a working count, not a proven one.
 - Order: roughly bottom to top, but not steady: in the measured heights zone 3 sits far too high for its number, and 19 sits below 18 (`specs/lamps.json`). Settle this before building a climb from zone numbers.
@@ -130,10 +130,10 @@ Old names, don't use: "Left Tree" (now Tree Lamp), "Uplighter" (now Ceiling Ligh
 
 Each light has its own spec in [`specs/lamps/`](specs/lamps/README.md).
 
-### Tree Lamp and Ceiling Light, mapped 2026-12-21
+### Neon Willow and Baddie Lamp, mapped 2026-12-21
 
-- **Tree Lamp:** 12 segments tried, all light up, each a separate step up the wall. 0 is at the floor, 11 just under the TV. Not mirrored. More than 12 not tried. LedFx still sends 10.
-- **Ceiling Light, three layers,** each switched and set over the local network:
+- **Neon Willow:** 12 segments tried, all light up, each a separate step up the wall. 0 is at the floor, 11 just under the TV. Not mirrored. More than 12 not tried. LedFx still sends 10.
+- **Baddie Lamp, three layers,** each switched and set over the local network:
   - Ripple: the moving pattern on the ceiling. Follows its own colour and the plain one.
   - Ring: 8 zones, each on its own. 0 is on the right (seen from the couch side), then towards the room, left, and round the back.
   - Lower light: warm white, lights the plant, wall and door. Already strong at 5%.
@@ -154,7 +154,7 @@ Not in the show until each passes its own test and Bryan says yes. Names and spo
 | **Couch Lamp** | Govee Floor Lamp 3 (H16B0) | beat |
 | **Left Window Lamp** | Govee Floor Lamp 3 (H16B0) | glow |
 | **Right Window Lamp** | Govee Floor Lamp 3 (H16B0) | glow |
-| **Star Projector** | Govee Star Light Projector (H6093) | accent; no beam at eye level |
+| **Stargazer (Star Projector)** | Govee Star Light Projector (H6093) | accent; no beam at eye level |
 | **Vine Lights** | 2 Twinkly Dots | glow |
 | **Mirror Ball** | Eliminator M502EL kit on a smart plug | accent; on, off and speed only |
 | **Spotlights** | 4 Govee Outdoor Spotlights 2 | to settle |
@@ -181,3 +181,5 @@ Each song has its own spec in [`specs/songs/`](specs/songs/README.md). A song's 
 - 2026-12-21: arriving lights now have their own spec.
 - 2026-12-21: one spec per light added.
 - 2026-12-21: Endings: the song's own close now outranks the lamp order; the Table Lamp stays last or level with the last. Reason: Soft Blankets swells just before its end, and Bryan asked for the dim to "match the closing out".
+- 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
+- 2026-12-23: LedFx's display names no longer follow the show's names. They keep the old words for now.

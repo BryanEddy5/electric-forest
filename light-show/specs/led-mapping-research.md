@@ -1,6 +1,6 @@
 # LED mapping research (2026-12-21, offline, nothing sent to lamps)
 
-Sources and details from a research pass; counts unconfirmed until the camera mapping.
+Sources and details from a research pass; counts unconfirmed until the camera mapping. This page keeps the lamps' old names; the new ones are in [`LAMPS.md`](LAMPS.md).
 
 - LedFx's Govee device (`ledfx/devices/govee.py` in LedFx 2.2.1): UDP 4003, `{"msg":{"cmd":"razer","data":{"pt":<base64>}}}`; packet `BB 00 FA B0 00`, colour count, one RGB triple per segment, check byte. Stream on: `uwABsQEK`; off: `uwABsQAL`. 30 fps. `pixel_count` = "Number of segments (seen in app)". The flag after B0: gradient vs separate segments (LedFx sends 0 = separate); the lamp falls back to its scene after 1 min without data ([OpenRGB MR 2172](https://gitlab.com/CalcProgrammer1/OpenRGB/-/merge_requests/2172)).
 - Tree Lamp H8072: MAPPED 2026-12-21, at least 12 segments, floor to top (SPEC.md "LED maps"). Before that: probably 8 segments (Lyra H6072 review says eight; [Trusted Reviews](https://www.trustedreviews.com/reviews/govee-lyra-floor-lamp), [Best Buy](https://www.bestbuy.com/product/govee-rgbic-floor-lamp-multi/J3R84LT44L)); LedFx has 10. Per-segment LAN streaming works today. Not mirrored.

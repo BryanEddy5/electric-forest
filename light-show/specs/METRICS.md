@@ -154,3 +154,4 @@ No good source found for: the right balance between lamps, how fast or strongly 
 
 - 2026-12-21: first version.
 - 2026-12-21: added the research table; light against sound is now 125 ms early to 45 ms late, and the colour-step limit moves from RGB to Lab units.
+- 2026-12-23: new lamp names. The history above keeps the old ones: Tree Lamp is now Neon Willow, Table Lamp is Firefly, Star Projector is Stargazer, and Ceiling Light is the Baddie Lamp.

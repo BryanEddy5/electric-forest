@@ -1,4 +1,6 @@
-# Table Lamp
+# Firefly
+
+**Former name:** Table Lamp. The file name and ids keep the old words.
 
 **Status:** in the show; brightness improved, not final. **Version:** 1
 
@@ -38,7 +40,7 @@ Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is me
 
 - Flips: 0.5 a second or fewer
 - Level: 0.6 of what the part asks for, in every song
-- Level against the Tree Lamp in quiet parts: about 0.6 to 2.5 times, to confirm
+- Level against Neon Willow (Tree Lamp) in quiet parts: about 0.6 to 2.5 times, to confirm
 - More zones must not make it brighter
 
 ## Feedback and history
@@ -71,3 +73,4 @@ Full history: [`METRICS.md`](../METRICS.md).
 - 2026-12-21, v1: first version.
 - 2026-12-21: 20 zones live in LedFx; zone data in `lamps.json`. Test patterns shown in blue and cyan, not in any song.
 - 2026-12-21: size and build added from published sources.
+- 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
