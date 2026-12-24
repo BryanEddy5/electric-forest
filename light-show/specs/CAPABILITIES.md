@@ -9,7 +9,7 @@ The limit for every row: 3 flashes in any second at most, all lights together. U
 | Baddie Lamp | 3 layers (2 lit at once): ceiling ripple with its own speed, 8-zone ring, white lower light | Ceiling colour and movement | Ring in a second colour, turning slowly; test ripple speed; lower light in white only |
 | Firefly | 20 or more zones, height mapped | A four-colour swirl, already in the helper | Spiral and climb |
 | Neon Willow | 24 zones, measured; zone 0 at the floor | A rising fill in songs with no plan | Climb and run-up in planned songs |
-| Dusk Sprite | Zone 0 at the top; zones 0-14 seen on camera; 15-16 and the base rings (claimed) not seen | One colour in themes; gentle drift in the show | Find zones 15-16 and the base rings; slow colour climb |
+| Dusk Sprite | 17 zones, all seen on camera: 0 at the top, 16 at the floor, evenly spaced. No separate base ring over local control | One colour in themes; gentle drift in the show | Load the helper build that uses the zones (built, under review) |
 | Dawn Sprite | Same model, arrives Dec 27 | Nothing | Map it, then mirror Dusk Sprite upside down |
 | TV Strip | Colour zones along the strip, count unknown | Nothing | Read the model, then map |
 | Stargazer | Aurora, laser stars, motors | Nothing in the show | Find which parts answer on their own; laser label first |
@@ -19,7 +19,7 @@ The limit for every row: 3 flashes in any second at most, all lights together. U
 
 ## Outside the show
 
-- **Google Home themes** can set only one colour and brightness for a whole lamp. Zones and layers need a scene saved in the Govee app, or the show's live stream.
+- **Google Home themes** can set only one colour and brightness for a whole lamp. Zones might be reachable by voice: a DIY scene per lamp saved in Govee Home, put in one Tap-to-Run, synced to Google Home and called with "Activate <name>". This comes from Govee and community pages and is not tested on these lamps; a routine may need it as a typed custom action, and snapshots may lose zone settings.
 - **Hue:** the bridge's only colour light is the Bedroom Lamp, which stays out of the show.
 
 ## Change log
