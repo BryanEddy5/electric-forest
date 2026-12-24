@@ -8,14 +8,14 @@ Draft, 2026-12-21. Nothing here is live. Spots are suggestions until Bryan confi
 
 **Three Floor Lamp 3s in all, not four** (2026-12-24): one is [Dusk Sprite](lamps/dusk-sprite.md), already placed. Two are left, [Dawn Sprite](lamps/dawn-sprite.md) included, and their spots are not decided. The Couch, Left Window and Right Window entries are only suggestions, and which of them Dusk Sprite takes the place of is not assigned. On Dusk Sprite all 17 sections were seen on camera over local control; the other two are not tested.
 
-**Stargazer** is already in Google Home (2026-12-24). It stays on this list because its spot is not recorded and its parts are not tested.
+**Stargazer** is already in Google Home (2026-12-24). It stays on this list because its parts are not tested, its laser label is unread and its beam is not checked against eye level.
 
 | Name | Model | Type | Suggested spot | Control, likely | Job |
 |---|---|---|---|---|---|
 | Couch Lamp | Govee Floor Lamp 3 (H16B0) | Tall wall wash and glow, 17 sections, 2,100 lm | Behind the couch, aimed at the wall | One colour over Wi-Fi; sections unproven | Beat, gentle |
 | Left Window Lamp | Govee Floor Lamp 3 (H16B0) | Same | Left window corner, behind the tree, aimed up through the leaves | Same | Glow |
 | Right Window Lamp | Govee Floor Lamp 3 (H16B0) | Same | Right window corner, behind the tree | Same | Glow |
-| Stargazer (Star Projector) | Govee Star Light Projector (H6093) | Ceiling projector: aurora and laser stars | Low and away from the couch, aimed straight up | On, off and brightness; parts unproven | Accent |
+| Stargazer (Star Projector) | Govee Star Light Projector (H6093) | Ceiling projector: aurora and laser stars | There now: on the corner of the chaise couch, pointing inwards at an angle | On, off and brightness; parts unproven | Accent |
 | Spotlights | Govee Outdoor Spotlights 2, 4-pack (H7094) | 4 narrow uplights, up to 700 lm each | Balcony, at the outdoor tree | One colour for the set; per light unproven | Glow |
 | Vine Lights | 2 Twinkly Dots | String of small colour points | Curtain track and TV console | Live, through a small bridge we'd write | Glow, sparkle at big moments |
 | Mirror Ball | Eliminator M502EL, motor and 2 pin spots | Moving specks across the room | Dining side: floor pole, or the hook only with the building's OK | On and off by smart plug | Accent |
@@ -77,3 +77,4 @@ Then the six-step test plan in `SPEC.md`, one light at a time.
 - 2026-12-21: first draft.
 - 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
 - 2026-12-24: added what Dusk Sprite showed about this model, and that Stargazer is in Google Home.
+- 2026-12-24: Stargazer's spot recorded: on the corner of the chaise couch.
