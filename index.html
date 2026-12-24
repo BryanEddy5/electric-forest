@@ -526,7 +526,9 @@ var signes=[[425,84],[588,635]].map(function(p,i){
 var bars=[[389,693.6],[578,693.6]].map(function(p,i){
   var o={ph:.5+i*.2};o.m=box([p[0]-1.6,p[1]-1,p[0]+1.6,p[1]+1],.83,basic(),0,false,null,gA);
   o.l=lamp(gA,X(p[0]),2.3,Z(691),5);
-  o.g=glow(X(p[0]),1.9,Z(694.7),2.6,4.6,gA);o.g2=glow(X(p[0]),1.9,Z(694.7),3.4,3.4,gA);
+  /* flat on the wall, facing the room, so the glow never shows through it from above */
+  function wash(w,h){var g=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:glowTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));g.rotation.y=Math.PI;g.position.set(X(p[0]),1.9,Z(694.7));gA.add(g);return g;}
+  o.g=wash(2.6,4.6);o.g2=wash(3.4,3.4);
   dots.push({p:[p[0],690],t:1,id:2,n:gname(2,i?'PLAY (FLEX SIDE)':'PLAY (CLOSET SIDE)'),h:2.1});return o;});
 /* A: star field, nebula and laser points on the ceiling */
 function field(rect,n,size,colr,drop){
