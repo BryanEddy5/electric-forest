@@ -30,6 +30,10 @@ Everything lives in the public repo `bryaneddy5/electric-forest` (default branch
 5. Render each wall (`index.html#tv`, `#win`, `#sofa`, `#ceil`, `#bed`, `#bal`) in a headless browser and compare it with the guide's wall drawing.
 6. Land it by PR into `gh-pages`.
 
+## Add a lamp
+
+Follow [`light-show/specs/ONBOARDING.md`](../../light-show/specs/ONBOARDING.md): the steps from unboxing to the show, each with a "passes when", and the status of every lamp.
+
 ## Apply the Hue scenes
 
 The app key is in 1Password, in the vault Personal AI Access, referenced by its item ID. Read it by reference only:
@@ -49,7 +53,7 @@ Name the lights in the Hue app first: `TV Halo Left`, `TV Halo Right`, `Signe`, 
 3. Fix any flagged device from the auto-complete list. Names must match the themes note letter for letter. `Dusk Sprite` (Govee H16B0 floor lamp) takes static colour only, never a dancing or music effect from a script: making it dance went over 3 flashes a second.
 4. Test each phrase ("Hey Google, Sherwood Dusk", and the rest).
 
-The scripts name only the lamps Google Home has (`Neon Willow`, `Baddie Lamp`, `Firefly`, `Stargazer` and `Dusk Sprite`); a script naming a missing device fails Validate. The themes note keeps the full design. Never tap a Google Home group tile to open it: it toggles the lights.
+The scripts name only the living room lamps Google Home has (`Neon Willow`, `Baddie Lamp`, `Firefly`, `Stargazer` and `Dusk Sprite`); a script naming a missing device fails Validate. The themes note keeps the full design. Never tap a Google Home group tile to open it: it toggles the lights.
 
 ## Play music on the speaker
 
@@ -63,7 +67,7 @@ The apartment speaker is the Bluetooth speaker "1 Home Jams". Any phone or compu
 
 Both halves react to the music whichever device plays it:
 
-- **Hue:** Spotify sync, started from the Hue iPhone app. It follows Spotify's track analysis through Spotify's cloud, so it works with any Spotify device. The bridge has a music Entertainment area named "Electric Forest" (created 2026-12-20). Today it holds only the Signe gradient floor lamp, "Bedroom Lamp" in the room "Bedroom", so starting Spotify sync on it drives the bedroom lamp, which is never in the show. The bridge's only other light ("Lamp", room "Living room") is a white-only bulb, unreachable on 2026-12-24, which can't join. The bridge has no living-room Signe and no "Signe 2" yet. Add each Play bar and other colour light to the area in the Hue app (Settings, Entertainment areas) once it's paired.
+- **Hue:** Spotify sync, started from the Hue iPhone app. It follows Spotify's track analysis through Spotify's cloud, so it works with any Spotify device. The bridge has a music Entertainment area named "Electric Forest" (created 2026-12-20). When last checked it held only the Signe gradient floor lamp, "Bedroom Lamp" in the room "Bedroom", so starting Spotify sync on it drives the bedroom lamp, which is never in the show. The bridge also has two Hue Play bars, "Moonpetal" and "Starpetal", in the bedroom and never in the show either. It has no living-room colour light yet: no living-room Signe and no "Signe 2". Add each living-room colour light to the area in the Hue app (Settings, Entertainment areas) once it's paired.
   - Start it: Hue app, Sync, link Spotify the first time (free Spotify works), choose the "Electric Forest" area, Start sync.
   - Bluetooth delays the speaker by about 0.2 seconds; move the sync's latency slider until the lights hit with the beat.
 - **Govee:** each Govee light listens through its own microphone, so it follows whatever the speaker plays. In the Govee Home iPhone app, put the group in Music mode and turn the sensitivity up. Keep the lamps within a few metres of the speaker.

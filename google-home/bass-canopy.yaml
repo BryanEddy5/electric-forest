@@ -13,12 +13,12 @@ automations:
           - Dusk Sprite - Living room
           - Firefly - Living room
         color:
-          spectrumRGB: 16718362 # FF1A1A red
+          spectrumRGB: FF1A1A # red
       - type: device.command.ColorAbsolute
         devices:
           - Baddie Lamp - Living room
         color:
-          spectrumRGB: 5964031 # 5B00FF UV purple
+          spectrumRGB: 5B00FF # UV purple
       - type: device.command.BrightnessAbsolute
         devices:
           - Neon Willow - Living room

@@ -12,7 +12,7 @@ automations:
           - Neon Willow - Living room
           - Dusk Sprite - Living room
         color:
-          spectrumRGB: 16777215 # FFFFFF white
+          spectrumRGB: FFFFFF # white
       - type: device.command.BrightnessAbsolute
         devices:
           - Neon Willow - Living room
