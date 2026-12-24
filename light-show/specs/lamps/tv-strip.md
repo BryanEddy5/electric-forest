@@ -12,7 +12,10 @@ Govee RGBIC LED strip, 9.8 ft, H612F. Name in the Govee app: Glow Moss (Bryan, 2
   - The zone test saw no zone above the room's own changing light. The strip is hidden, so only its glow on the wall shows
   - At full steady white its glow lit about 1.5% of the phone's picture above the room's own change (amber 0.6%, blue 0.4%)
   - Not a fair comparison with the TV stand: another camera, another light level, music on. The fair test is the same camera at both spots after dark, judged by Bryan
-- Recommended: the TV stand, where the zones show one by one in a known order and the couch sees the strip directly. Bryan has not chosen
+- Tried 2026-12-24: behind the mirror, home Mac camera, music playing. At full steady white its glow lit about 3% of the picture, along the mirror's edges
+  - Brightness steps on steady amber: from Govee 20 and LedFx 0.3 up to Govee 100 and LedFx 1.0, the glow rose from about half to about 0.8 of the brightest moving light nearby (taken as Baddie Lamp's ceiling wash; the strip's own light reaches that area too, so the share is uncertain). Left at full
+- **On trial now: behind the mirror** (Bryan, 2026-12-24: "test it dancing behind the mirror"). Not the final spot
+- For moves along the strip, the TV stand is the only spot tried where its zones show one by one
 
 ## Size and build
 
@@ -51,6 +54,7 @@ Zone map, home Mac camera facing the TV, 2026-12-24 (seen; the strip still lies 
 - At most 3 flashes a second for all lights together. The strip is not a projector, so the limit applies
 - Gentle only (slow drift and swells) until it is tested
 - Its own pattern changed up to about 4.5 times a second on camera (2026-12-24, auto exposure, other lamps on), over the limit. Set a steady colour instead
+- Dancing trial: its colours move along the strip, one zone a bar, at one steady total light and with no saturated red, so it adds no flash. Replayed over the album with the lab's counters: 0.0 flashes and 0.0 red flashes in the worst second. That light is dimmer than full steady amber
 
 ## Feedback and history
 
@@ -72,7 +76,7 @@ Full history: [`METRICS.md`](../METRICS.md).
 ## Open questions
 
 - Can each zone be set over LAN, and how many are there?
-- Which spot does Bryan pick: the TV stand (recommended) or behind the picture?
+- Which spot does Bryan keep: behind the mirror (on trial), the TV stand or behind the picture?
 
 ## Change log
 
@@ -83,3 +87,4 @@ Full history: [`METRICS.md`](../METRICS.md).
 - 2026-12-24, v3: model corrected to H612F from the Govee account, zone counts as claimed, the spot it is tested in, and its own pattern over the flash limit.
 - 2026-12-24, v4: named Glow Moss, LAN Control on, zones 0 to 6 mapped on camera.
 - 2026-12-24: tried behind the picture; TV stand recommended.
+- 2026-12-24: tried behind the mirror; on trial there, dancing without flashes.
