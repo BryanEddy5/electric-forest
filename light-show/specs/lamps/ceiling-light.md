@@ -1,8 +1,10 @@
-# Ceiling Light
+# Baddie Lamp
+
+**Former names:** Ceiling Light, "Uplighter". The file name and ids keep the old words.
 
 **Status:** in the show; movement and ceiling colours approved for 1:24-1:50 of Moon Over Tacoma. **Version:** 2
 
-Govee Uplighter H60B0, Bryan's "Baddie Lamp". Bryan: "There are 3 layers and each layer has its own zones".
+Govee Uplighter H60B0. Bryan: "There are 3 layers and each layer has its own zones".
 
 ## Place
 
@@ -49,7 +51,7 @@ These come from other owners of the same model ([govee-lan-bridge](https://githu
 
 - Pale colours and violet split into a rainbow in the lens. Use full blue and cyan for the blue look
 - Colour drifts all the time, in small steps
-- Big moments are sent 0.07 s early so it lands with the Tree Lamp
+- Big moments are sent 0.07 s early so it lands with Neon Willow (Tree Lamp)
 - It follows the live stream when ripple and ring are on: 8 slots, the last one colours the ripple. The ring keeps up with 3 colour changes a second, about 0.14 s behind on camera; the show still uses plain commands
 - The lower light is strong even at 5%
 
@@ -82,3 +84,4 @@ Full history: [`METRICS.md`](../METRICS.md).
 - 2026-12-21, v2: the three layers and their local commands, from other owners of this model.
 - 2026-12-21: size and build added from published sources.
 - 2026-12-21: mapped on camera. Ring zone 0 is on the right seen from the couch side, then clockwise from above; zone data in `lamps.json`.
+- 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.

@@ -7,7 +7,7 @@ Bryan, 2026-12-21: "We we should think through some transitions, opening closing
 1. **Contrast makes the moment.** Take light away first, then give it back.
 2. **Each moment beats the last one.** The final chorus or drop is the biggest.
 3. **The same part looks related each time**, never identical: same colours and movement, one thing added.
-4. **Save something.** Rainbow, sparkle, Mirror Ball and Star Projector are for a few moments, not every chorus.
+4. **Save something.** Rainbow, sparkle, Mirror Ball and Stargazer (Star Projector) are for a few moments, not every chorus.
 5. **Everything starts on a downbeat** and is measured in bars.
 
 ## Words used
@@ -21,7 +21,7 @@ Bryan, 2026-12-21: "We we should think through some transitions, opening closing
 
 ### Open
 - **When:** first sound to the first steady beat.
-- **Do:** start dark. One lamp wakes first, usually the Table Lamp, then one more every 2 to 4 bars. `L` rises with `ease` over the intro to about 25% of peak. One colour, the song's deepest.
+- **Do:** start dark. One lamp wakes first, usually Firefly (Table Lamp), then one more every 2 to 4 bars. `L` rises with `ease` over the intro to about 25% of peak. One colour, the song's deepest.
 - **Loud songs:** same, but over 2 to 4 bars.
 - **Check:** never brighter than the first verse.
 
@@ -31,7 +31,7 @@ Bryan, 2026-12-21: "We we should think through some transitions, opening closing
 
 ### Build (pre-chorus, riser)
 - **When:** energy rises for 4 to 16 bars into a big moment.
-- **Do:** `L` climbs by `ease` to 60% of the coming level. Colour changes speed up: every 4 bars, then 2, then 1. Light climbs the Tree Lamp. Colours narrow to one shade.
+- **Do:** `L` climbs by `ease` to 60% of the coming level. Colour changes speed up: every 4 bars, then 2, then 1. Light climbs Neon Willow (Tree Lamp). Colours narrow to one shade.
 - **Don't** speed up the flashing, however fast the drum roll goes. Speed up colour and climb instead.
 - **Check:** rises all the way, flips stay under the limit.
 
@@ -42,7 +42,7 @@ Bryan, 2026-12-21: "We we should think through some transitions, opening closing
 
 ### Beat drop
 - **When:** the downbeat where the bass returns.
-- **Do:** the Tree Lamp and Ceiling Light hit together at the song's lift; the Table Lamp eases in over about 1 s. New colours arrive with the hit in heavy songs, or ease in over 2 s in flowing ones. Colour runs up from the base of the Tree Lamp. Then settle by 15% over 2 bars so the groove has room.
+- **Do:** Neon Willow and Baddie Lamp (Ceiling Light) hit together at the song's lift; Firefly eases in over about 1 s. New colours arrive with the hit in heavy songs, or ease in over 2 s in flowing ones. Colour runs up from the base of Neon Willow. Then settle by 15% over 2 bars so the groove has room.
 - **After:** pulse on every downbeat in bouncy songs, every second one in heavy songs. Pulses stay under 10% (`SPEC.md`) until Bryan decides otherwise. Heavy songs go low between hits, never dark.
 - **Second drop:** same colours plus one accent. **Last drop:** full peak and every accent the song is allowed.
 - **Check:** lift target met; the last drop is the brightest; 3 flashes or fewer in any second for all lamps together.
@@ -54,7 +54,7 @@ Bryan, 2026-12-21: "We we should think through some transitions, opening closing
 
 ### Hook
 - **When:** the short phrase people remember, sung or played.
-- **Do:** one small signature move, the same every time the hook comes back. Examples: two lamps swap colours, one turn of the Table Lamp spiral, one colour dart from lamp to lamp. Colour or place changes, not brightness.
+- **Do:** one small signature move, the same every time the hook comes back. Examples: two lamps swap colours, one turn of Firefly spiral, one colour dart from lamp to lamp. Colour or place changes, not brightness.
 - **Check:** used only for the hook; recognisable with the sound off.
 
 ### Breakdown and bridge
@@ -92,7 +92,7 @@ Moon Over Tacoma is a flowing song that closes like a gentle one.
 From each song's Suno style and tags; details in its spec.
 
 - **Moon Over Tacoma:** each lift blooms: brightness on the beat, rainbow easing in after. *Ending:* settles with the beat.
-- **Soft Blankets:** choruses warm up like a candle catching; crackle as tiny Table Lamp shimmer. *Ending:* settles with the beat.
+- **Soft Blankets:** choruses warm up like a candle catching; crackle as tiny Firefly shimmer. *Ending:* settles with the beat.
 - **So Much:** the looped hook gets a two-lamp colour swap each time. *Ending:* filtered fade: colours dull and dim together.
 - **Over the Moon:** one more step of sunrise at each drop: blue, then rose, then amber. *Ending:* filtered fade, holding the last amber.
 - **Longer Days:** builds add one lamp per percussion layer; drops widen instead of hitting. *Ending:* percussion leaves, lamps leave one by one.
@@ -133,3 +133,4 @@ Three songs were written with silence before every drop: Magic, Butterflies and 
 
 - 2026-12-21: first draft.
 - 2026-12-21: added one idea and one ending per song from the Suno prompts.
+- 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.

@@ -26,7 +26,7 @@ For an agent. Taken from tuning Moon Over Tacoma on 2026-12-21. One song at a ti
 3. **Map the song.** Cut it into parts from measured energy, starting on downbeats. Don't trust the lyric tags or the part finder's names.
 4. **Set each part.** Mode, brightness cap, movement, bars per colour change, colours, fade, big moment or not. The part owns brightness, never the live mood detector.
 5. **Simulate the whole song offline.** Check flips a second, dip, lift, jumps outside big moments, and that the big moments are the brightest parts.
-6. **Tune one lamp at a time on one 25-30 s loop** that holds a quiet part and a big moment. Order: Tree Lamp, Ceiling Light, Table Lamp, then all together. Hold the other lamps still, and prove they are still.
+6. **Tune one lamp at a time on one 25-30 s loop** that holds a quiet part and a big moment. Order: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), then all together. Hold the other lamps still, and prove they are still.
    - Measure 5 loops. Change one setting, measure again.
    - The reviewer checks the numbers and looks at the pictures.
    - Ask Bryan one plain question about one light. Say where it stands and what he should see.

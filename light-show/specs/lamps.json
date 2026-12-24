@@ -3,6 +3,7 @@
  "zones": [
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 0,
    "place": {
@@ -32,6 +33,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 1,
    "place": {
@@ -61,6 +63,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 2,
    "place": {
@@ -90,6 +93,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 3,
    "place": {
@@ -119,6 +123,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 4,
    "place": {
@@ -148,6 +153,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 5,
    "place": {
@@ -177,6 +183,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 6,
    "place": {
@@ -206,6 +213,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 7,
    "place": {
@@ -235,6 +243,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 8,
    "place": {
@@ -264,6 +273,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 9,
    "place": {
@@ -293,6 +303,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 10,
    "place": {
@@ -322,6 +333,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 11,
    "place": {
@@ -351,6 +363,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 12,
    "place": {
@@ -380,6 +393,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 13,
    "place": {
@@ -409,6 +423,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 14,
    "place": {
@@ -438,6 +453,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 15,
    "place": {
@@ -467,6 +483,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 16,
    "place": {
@@ -496,6 +513,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 17,
    "place": {
@@ -525,6 +543,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 18,
    "place": {
@@ -554,6 +573,7 @@
   },
   {
    "lamp": "table-lamp",
+   "name": "Firefly",
    "layer": "body",
    "zone": 19,
    "place": {
@@ -583,6 +603,7 @@
   },
   {
    "lamp": "tree-lamp",
+   "name": "Neon Willow",
    "layer": "strip",
    "zone": 0,
    "place": {
@@ -610,6 +631,7 @@
   },
   {
    "lamp": "tree-lamp",
+   "name": "Neon Willow",
    "layer": "strip",
    "zone": 1,
    "place": {
@@ -637,6 +659,7 @@
   },
   {
    "lamp": "tree-lamp",
+   "name": "Neon Willow",
    "layer": "strip",
    "zone": 2,
    "place": {
@@ -664,6 +687,7 @@
   },
   {
    "lamp": "tree-lamp",
+   "name": "Neon Willow",
    "layer": "strip",
    "zone": 3,
    "place": {
@@ -691,6 +715,7 @@
   },
   {
    "lamp": "tree-lamp",
+   "name": "Neon Willow",
    "layer": "strip",
    "zone": 4,
    "place": {
@@ -718,6 +743,7 @@
   },
   {
    "lamp": "tree-lamp",
+   "name": "Neon Willow",
    "layer": "strip",
    "zone": 5,
    "place": {
@@ -745,6 +771,7 @@
   },
   {
    "lamp": "tree-lamp",
+   "name": "Neon Willow",
    "layer": "strip",
    "zone": 6,
    "place": {
@@ -772,6 +799,7 @@
   },
   {
    "lamp": "tree-lamp",
+   "name": "Neon Willow",
    "layer": "strip",
    "zone": 7,
    "place": {
@@ -799,6 +827,7 @@
   },
   {
    "lamp": "tree-lamp",
+   "name": "Neon Willow",
    "layer": "strip",
    "zone": 8,
    "place": {
@@ -826,6 +855,7 @@
   },
   {
    "lamp": "tree-lamp",
+   "name": "Neon Willow",
    "layer": "strip",
    "zone": 9,
    "place": {
@@ -853,6 +883,7 @@
   },
   {
    "lamp": "tree-lamp",
+   "name": "Neon Willow",
    "layer": "strip",
    "zone": 10,
    "place": {
@@ -880,6 +911,7 @@
   },
   {
    "lamp": "tree-lamp",
+   "name": "Neon Willow",
    "layer": "strip",
    "zone": 11,
    "place": {
@@ -907,6 +939,7 @@
   },
   {
    "lamp": "ceiling-light",
+   "name": "Baddie Lamp",
    "layer": "ring",
    "zone": 0,
    "place": {
@@ -934,6 +967,7 @@
   },
   {
    "lamp": "ceiling-light",
+   "name": "Baddie Lamp",
    "layer": "ring",
    "zone": 1,
    "place": {
@@ -961,6 +995,7 @@
   },
   {
    "lamp": "ceiling-light",
+   "name": "Baddie Lamp",
    "layer": "ring",
    "zone": 2,
    "place": {
@@ -988,6 +1023,7 @@
   },
   {
    "lamp": "ceiling-light",
+   "name": "Baddie Lamp",
    "layer": "ring",
    "zone": 3,
    "place": {
@@ -1015,6 +1051,7 @@
   },
   {
    "lamp": "ceiling-light",
+   "name": "Baddie Lamp",
    "layer": "ring",
    "zone": 4,
    "place": {
@@ -1042,6 +1079,7 @@
   },
   {
    "lamp": "ceiling-light",
+   "name": "Baddie Lamp",
    "layer": "ring",
    "zone": 5,
    "place": {
@@ -1069,6 +1107,7 @@
   },
   {
    "lamp": "ceiling-light",
+   "name": "Baddie Lamp",
    "layer": "ring",
    "zone": 6,
    "place": {
@@ -1096,6 +1135,7 @@
   },
   {
    "lamp": "ceiling-light",
+   "name": "Baddie Lamp",
    "layer": "ring",
    "zone": 7,
    "place": {

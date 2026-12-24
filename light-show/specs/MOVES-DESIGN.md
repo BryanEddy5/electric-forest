@@ -53,10 +53,10 @@ Steps 4 to 6 are worked out by `choreo/moves.py`, from a draft to a full score. 
 
 - Drops and choruses in between are spaced evenly.
 - Flowing lands on Moon Over Tacoma's live numbers to within 0.01: Rise 0.41, Lift 1 0.65, Final lift 0.90. Its Peak (0.85) stays its own value; even spacing would give 0.77.
-- Tree Lamp glow (`led_floor`): 0.25 x cap in quiet parts, 0.15 x in a build, 0.45 x in a drop or chorus.
-- Table Lamp swell: 0.42 to 0.60 x cap in quiet parts, 0.37 to 0.55 x in loud ones. The 0.6 cut is already in these.
+- Neon Willow (Tree Lamp) glow (`led_floor`): 0.25 x cap in quiet parts, 0.15 x in a build, 0.45 x in a drop or chorus.
+- Firefly (Table Lamp) swell: 0.42 to 0.60 x cap in quiet parts, 0.37 to 0.55 x in loud ones. The 0.6 cut is already in these.
 - Part before a big moment, from the approved Rise: `up_scale` 0.6, `up_amp` 0.4, `dip_level` 0.15.
-- The script warns when that part's Ceiling Light level (`cap` x `up_scale`) or Tree Lamp glow is above the coming one divided by `lift`.
+- The script warns when that part's Baddie Lamp (Ceiling Light) level (`cap` x `up_scale`) or Neon Willow glow is above the coming one divided by `lift`.
 - The script refuses `fade_s` above 5: LedFx rejects the whole command, the level change included.
 
 ## 2. Each move
@@ -72,35 +72,35 @@ Steps 4 to 6 are worked out by `choreo/moves.py`, from a draft to a full score. 
 - **Build**
   - Now: `cap`, `pace_bars`, colours narrowed to one family.
   - New: `cap_to` for the climb. Faster colour changes (4, 2, 1 bars) come from splitting the build into parts.
-  - Can't: climb the Tree Lamp. Its zones are mapped now, but its music effect fills by loudness, not by place; a climb needs the helper to set the zones itself.
+  - Can't: climb Neon Willow. Its zones are mapped now, but its music effect fills by loudness, not by place; a climb needs the helper to set the zones itself.
 - **Dip**
-  - Now: `dip_s`, `dip_level` (Ceiling Light). `dip_s` 0 turns it off.
-  - New, only for songs with real silence: a dip to dark. The Tree Lamp's dip is fixed at 0.4 x; keep that.
+  - Now: `dip_s`, `dip_level` (Baddie Lamp). `dip_s` 0 turns it off.
+  - New, only for songs with real silence: a dip to dark. Neon Willow's dip is fixed at 0.4 x; keep that.
 - **Drop**
-  - Now: `moment`, `moment_amp` 0.16, rainbow colours, Table Lamp easing in.
+  - Now: `moment`, `moment_amp` 0.16, rainbow colours, Firefly easing in.
   - New: `cap_to` = 0.85 x `cap` over 2 bars, the "settle".
-  - Can't: colour running up from the base; hard colour changes with the hit (Ceiling Light colour steps are limited).
+  - Can't: colour running up from the base; hard colour changes with the hit (Baddie Lamp colour steps are limited).
 - **Chorus**
   - Now: `moment` false and `fade_s` of one bar, so it swells in. Level by repeat.
   - The rise happens in the chorus's first bar, not the bar before. Accept that.
   - Can't: "wider". Three lamps are the full width.
 - **Hook**
-  - Now: one fixed colour list for the Ceiling Light, the same at each return, with no level change.
-  - New, later: Tree Lamp and Table Lamp swap colours.
-  - Can't: a dart from lamp to lamp with only three lamps, or the Table Lamp spiral (tried, "Too subtle"). Its climb was liked, but needs zone colours: a later build.
+  - Now: one fixed colour list for the Baddie Lamp, the same at each return, with no level change.
+  - New, later: Neon Willow and Firefly swap colours.
+  - Can't: a dart from lamp to lamp with only three lamps, or Firefly spiral (tried, "Too subtle"). Its climb was liked, but needs zone colours: a later build.
 - **Breakdown**
   - Now: everything. Mode `calm` has no pulses.
   - Can't: "one or two lamps only", since no lamp may go dark mid-song. Use the glow floor on the third.
 - **Fill**
-  - New: `fill` starts the Ceiling Light's fade to the next part's first colour one bar early.
+  - New: `fill` starts the Baddie Lamp's fade to the next part's first colour one bar early.
   - Can't: the other two lamps. Their colour change is a whole-effect blend; leave them out.
 - **Close**
   - Now: only a dim glow that holds.
   - New: `ending` (section 3).
-  - Can't: Ceiling Light fully out by brightness alone; its lowest is 1. It needs the lamp's off command, untested.
+  - Can't: Baddie Lamp fully out by brightness alone; its lowest is 1. It needs the lamp's off command, untested.
 - **Between**
   - Now: the last glow holds until the next song.
-  - New: start the first part's Ceiling Light colour when the song changes. Today no colour is sent until the first colour step.
+  - New: start the first part's Baddie Lamp colour when the song changes. Today no colour is sent until the first colour step.
 
 ## 3. Close and Open
 ### Fields
@@ -126,11 +126,11 @@ One format replaces the two in the Soft Blankets and Sweet Dreams drafts. Both f
 
 ### How it runs
 - **Level:** one pure function, `share(lamp, position)`, eased at both ends, sent every 100 ms to all three lamps' senders. A fall lasts 0.8 of a bar, then rests.
-- **While an ending runs it owns all three lamps.** These stop: downbeat kicks, the Table Lamp swell, loudness following, part repaints, and the lowest-level limits (8 and `direct_min_visible`).
+- **While an ending runs it owns all three lamps.** These stop: downbeat kicks, Firefly swell, loudness following, part repaints, and the lowest-level limits (8 and `direct_min_visible`).
 - **Never up:** the level sent is the lower of the last one and the curve. A jump in position resets this.
 - **Limit:** 5 points per 100 ms both ways, so any jump becomes a glide of 2 s or less.
-- **Tree Lamp:** switch once, at the first fall, to a still effect (`fade`, as the Table Lamp uses). Its music effect can't be silenced: LedFx's lowest sensitivity is 0.3, so the swell at 3:59 could brighten it. `tree_still` is that effect's brightness, set to match the light before it.
-- **Colour:** Tree Lamp and Table Lamp slide once to `settle`. The Ceiling Light changes colour only between falls: sharing commands during a fall makes its brightness steps up to 8 points, against 5 without (worked out from the sender's rules).
+- **Neon Willow:** switch once, at the first fall, to a still effect (`fade`, as Firefly uses). Its music effect can't be silenced: LedFx's lowest sensitivity is 0.3, so the swell at 3:59 could brighten it. `tree_still` is that effect's brightness, set to match the light before it.
+- **Colour:** Neon Willow and Firefly slide once to `settle`. The Baddie Lamp changes colour only between falls: sharing commands during a fall makes its brightness steps up to 8 points, against 5 without (worked out from the sender's rules).
 - **Opening** multiplies the part's normal level by 0 to 1. At 1 the song plays exactly as today. If the lamps aren't dark at the start, a lamp still waiting holds the lower of its own level and the opening level.
 
 ### Falls and holds, worked out offline
@@ -163,7 +163,7 @@ The music winds down **one bar before the live Outro part**: at 236.00 s loudnes
 
 One bar is 1.84 s. Loudness is the beat map's energy, mean per bar; the bar before 236.00 s is 0.96.
 
-| Downbeat | Loudness | Rule | Share | Ceiling Light | Tree Lamp cap | Table Lamp |
+| Downbeat | Loudness | Rule | Share | Baddie Lamp | Neon Willow cap | Firefly |
 |---|---|---|---|---|---|---|
 | 236.00 | 0.48 | fall | 0.55 | 78 to 43 | 90 to 50 | 48 to 26 |
 | 237.84 | 0.53 | small fall (9.7% up, just under a hold) | 0.47 | 37 | 42 | 23 |
@@ -172,17 +172,17 @@ One bar is 1.84 s. Loudness is the beat map's energy, mean per bar; the bar befo
 | 243.36 | 0.14 | fall | 0.15 | out | closes, out 244.83 | 7 |
 | 245.20 | 0.03 | last fall | 0 | out | out | closes, out 246.15 |
 
-- Fastest change per 100 ms (arithmetic, not a lamp): Ceiling Light 3.7 points, Tree Lamp 4.1, Table Lamp 2.2.
-- `from`: the Ceiling Light's 0.78 is its mean in the last recorded Final lift. The Tree Lamp's is the live `cap`, the Table Lamp's the live `gentle_hi`; its swell is at the top at 236.0 s.
-- `tree_still` 0.67: the Tree Lamp averaged 0.43 in that recording; cyan at cap 0.90 gives 0.64; 0.43 / 0.64 = 0.67.
+- Fastest change per 100 ms (arithmetic, not a lamp): Baddie Lamp 3.7 points, Neon Willow 4.1, Firefly 2.2.
+- `from`: the Baddie Lamp's 0.78 is its mean in the last recorded Final lift. Neon Willow's is the live `cap`, Firefly's the live `gentle_hi`; its swell is at the top at 236.0 s.
+- `tree_still` 0.67: Neon Willow averaged 0.43 in that recording; cyan at cap 0.90 gives 0.64; 0.43 / 0.64 = 0.67.
 - The last clear note is at about 244.0 to 244.5 s. A faint tail runs to the end of the file at 246.5 s.
-- **If the Table Lamp seems late,** use `"table": [243.36, 2.2]` and drop the 243.36 fall: it goes out at 245.56 s, sharing the Tree Lamp's downbeat.
-- **Colour:** today the Outro turns the Tree Lamp and Table Lamp amber, because the part's other colour (`#0A1A4F`) is too dark to glow. `#1E40FF` is the deepest blue already used that still shows.
+- **If Firefly seems late,** use `"table": [243.36, 2.2]` and drop the 243.36 fall: it goes out at 245.56 s, sharing Neon Willow's downbeat.
+- **Colour:** today the Outro turns Neon Willow and Firefly amber, because the part's other colour (`#0A1A4F`) is too dark to glow. `#1E40FF` is the deepest blue already used that still shows.
 
-**Opening:** the Table Lamp wakes on the first downbeat (0.22 s), the Tree Lamp two bars later (4.02 s), the Ceiling Light two bars after that (7.82 s). Each rises over 4 s, so all are up at 11.8 s, at today's intro levels: 8 to 12, 20 and 20.
+**Opening:** Firefly wakes on the first downbeat (0.22 s), Neon Willow two bars later (4.02 s), the Baddie Lamp two bars after that (7.82 s). Each rises over 4 s, so all are up at 11.8 s, at today's intro levels: 8 to 12, 20 and 20.
 
 ## 4. One simulator check per move
-All on commands sent, not light seen. The simulator must first learn `ending`, `opening`, `cap_to`, the 5-point limit and the Table Lamp's song-wide swell.
+All on commands sent, not light seen. The simulator must first learn `ending`, `opening`, `cap_to`, the 5-point limit and Firefly's song-wide swell.
 
 | Move | Pass |
 |---|---|
@@ -195,14 +195,14 @@ All on commands sent, not light seen. The simulator must first learn `ending`, `
 | Hook | same colour list every time; level within 10% of the part before |
 | Breakdown | dimmer than the part before; no pulses |
 | Fill | level moves 10 points or less in that bar; colour starts within 50 ms of its downbeat |
-| Close | no rise at all; each fall starts within 50 ms of a downbeat while the drums play and lasts half a bar or more; no step over 5 points; Table Lamp last or level with the last; all at 0 within 1 s of the last sound |
+| Close | no rise at all; each fall starts within 50 ms of a downbeat while the drums play and lasts half a bar or more; no step over 5 points; Firefly last or level with the last; all at 0 within 1 s of the last sound |
 | Between | dark stays 0, or the glow stays within 2 points; colour steps 15 RGB or less |
 
 Run Close and Open again with a seek to 240.0 s, a loop from 246.5 to 0, a pause at 238 s and a skip at 242 s. Pass: no step over 5 points per 100 ms.
 
 Two faults in today's simulator to fix with this:
 - It fails any score whose first part starts at 0.0. Exempt the first part.
-- It judges the Tree Lamp's lift on `cap` alone, so Lift 1 reads 1.65x and fails, though the recorded feed gave 2.47 to 2.62x. Judge `led_floor` as well.
+- It judges Neon Willow's lift on `cap` alone, so Lift 1 reads 1.65x and fails, though the recorded feed gave 2.47 to 2.62x. Judge `led_floor` as well.
 
 ## 5. Conflicts and recommendations
 | Conflict | Found by | Recommendation |
@@ -213,7 +213,7 @@ Two faults in today's simulator to fix with this:
 | Breakdown 25-30% of peak and dimmer than any verse | all four | Keep only "dimmer than the part before" (SPEC) |
 | Open from dark, one lamp at a time; no lamp dark mid-show (SPEC) | Butterflies, Sweet Dreams | Allow dark only after a dark close; otherwise wait at the last glow |
 | Whole opening 4 s (SPEC); one lamp every 2 to 4 bars (MOVES) | this design | 4 s per lamp, 2 bars apart |
-| Ending order against the song's own close | Soft Blankets | Settled in SPEC: the song decides, Table Lamp last |
+| Ending order against the song's own close | Soft Blankets | Settled in SPEC: the song decides, Firefly last |
 | Falls on downbeats; Sweet Dreams has one on a plain beat | Sweet Dreams | Allow it as the glide after the drums stop |
 | Heavy close: full hit, then a 2 s fade; the song ends 0.9 s after its last hit | Butterflies, Heavy | Hold the glow unless 2.5 s remain |
 | Dark silence before drops; the audio has none | Butterflies, Heavy | Measure first. Remove both songs from the SPEC exception; check Magic |
@@ -221,7 +221,7 @@ Two faults in today's simulator to fix with this:
 | New colours with the hit; colour steps are limited (SPEC) | Butterflies, Heavy | Brightness hits, colour eases over 2 s |
 | Chorus colours every 2 bars; song specs say 8 or 16 | Soft Blankets, Sweet Dreams | The song spec wins |
 | Pulses: none for gentle, stronger for heavy; under 10% (SPEC) | all but Sweet Dreams | Stay under 10%; the song spec may allow them in a gentle chorus |
-| Crackle on the Table Lamp, the calmest lamp (SPEC) | Soft Blankets | Leave it out |
+| Crackle on Firefly, the calmest lamp (SPEC) | Soft Blankets | Leave it out |
 | Ceiling colour always drifting (SPEC); still during falls here | this design | Exempt endings |
 | Soft Blankets' Closing has `fade_s` 8; LedFx's limit is 5 | this design | Set 5 in the draft, and cap it in the helper |
 
@@ -231,9 +231,9 @@ First, the two fixes waiting in `sck/next` must be live and judged: `fix_ceiling
 | Step | What | Switch | Rollback | Prediction |
 |---|---|---|---|---|
 | 1 | `share()` in the helper's tested logic block, the same in the simulator, and the Close and Open checks | none; no lamp | delete it | Moon Over Tacoma passes Close with no step over 5 points |
-| 2 | Close on Moon Over Tacoma; Ceiling Light stops at 1 | `moves_on: ["close"]` | empty the list; 15 s, no restart | the last 10 s read as one settling fade; a faint ceiling glow is left |
-| 3 | Ceiling Light fully off and back on, tested alone first | `ceiling_off` | set false | dark within 0.5 s, and no flash when it returns |
-| 4 | Open on Moon Over Tacoma | add `"open"` | remove it | repeat-one rises from dark, Table Lamp first, all up by 12 s |
+| 2 | Close on Moon Over Tacoma; Baddie Lamp stops at 1 | `moves_on: ["close"]` | empty the list; 15 s, no restart | the last 10 s read as one settling fade; a faint ceiling glow is left |
+| 3 | Baddie Lamp fully off and back on, tested alone first | `ceiling_off` | set false | dark within 0.5 s, and no flash when it returns |
+| 4 | Open on Moon Over Tacoma | add `"open"` | remove it | repeat-one rises from dark, Firefly first, all up by 12 s |
 | 5 | Song change after a dark close | `dark_rejoin_skip` | set false | no flash between two songs |
 | 6 | `choreo/moves.py` with the defaults | none; offline | keep the old score | the live Moon Over Tacoma score comes out identical |
 | 7 | Breakdown, then `cap_to` and Drop on a heavy song | `cap_to` in that song's score | restore the score | the second bar after a drop is about 15% lower and the lift still passes |
@@ -243,7 +243,7 @@ If Step 2 fails its check on the lamps, stop there. Steps 3 to 5 depend on it.
 
 ## 7. Open choices, recommendation first
 - **Closing colour, Moon Over Tacoma:** blue `#1E40FF`, or the amber it ends on today. Taste.
-- **Last light:** Table Lamp out at 246.15 s with the faint tail, or 245.56 s with the last clear note. Needs a listen.
+- **Last light:** Firefly out at 246.15 s with the faint tail, or 245.56 s with the last clear note. Needs a listen.
 - **Opening:** lamps wake two bars apart, or all together over 4 s. Taste.
 - **After the last song:** stay dark, or return to a low glow after 10 s so nobody lies in a black room. Taste.
 - **Gentle songs:** no dip, eased lift, or keep the dip. Taste, on Soft Blankets.

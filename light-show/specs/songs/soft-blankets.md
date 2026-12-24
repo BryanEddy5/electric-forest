@@ -16,7 +16,7 @@ From the Suno style and section tags. It is what was asked for; the audio decide
 
 - Sound: dusty drums, muted bass, guitar plucks, vinyl crackle; no big drops
 - Shape: chorus three times, one bridge
-- Light idea: choruses warm up like a candle catching; crackle as tiny Table Lamp shimmer
+- Light idea: choruses warm up like a candle catching; crackle as tiny Firefly (Table Lamp) shimmer
 - Ending idea: settles with the beat
 
 ## Targets
@@ -70,3 +70,4 @@ None recorded here yet. Add: date, part, numbers, commands sent or light seen, p
 - 2026-12-21, v1: first version.
 - 2026-12-21: ending added, slow dim to a close. Reason: Bryan's request for soft songs.
 - 2026-12-21: added the song's intended sound, shape, light idea and ending, from its Suno prompt.
+- 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
