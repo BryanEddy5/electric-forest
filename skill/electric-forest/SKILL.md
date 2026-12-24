@@ -54,10 +54,13 @@ Before tuning or onboarding a lamp, read the rows for that model, or the closest
 
 ## Coordinating lamp sessions
 
-Several sessions may work on the lamps at once.
+Several sessions may work on the lamps at once. Bryan answers in one place (Bryan, 2026-12-24: answering in each terminal "shouldn't be that way").
 
+- One session coordinates: the one Bryan asked to manage them.
+- While there is a coordinator, the other lamp sessions don't open question dialogs. They send the coordinator the question, its options and their recommendation, and carry on with whatever doesn't depend on it.
+- The coordinator asks Bryan once and passes back his exact words.
+- A permission prompt, or a step Bryan does with his hands at a lamp, still happens in the session that needs it. So does anything that session won't accept second-hand; the coordinator says which session and why.
 - Before reporting on a session, read what it is waiting on; never say it needs something without saying what.
-- A question already open in another session is answered there. Don't ask it again here: an answer passed on doesn't close that session's dialog, so Bryan has to answer twice. Say which session to open and what it asks.
 
 ## Apply the Hue scenes
 
