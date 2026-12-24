@@ -60,6 +60,7 @@ Several sessions may work on the lamps at once. Bryan answers in one place (Brya
 - While there is a coordinator, the other lamp sessions don't open question dialogs. They send the coordinator the question, its options and their recommendation, and carry on with whatever doesn't depend on it.
 - The coordinator asks Bryan once and passes back his exact words.
 - A permission prompt, or a step Bryan does with his hands at a lamp, still happens in the session that needs it. So does anything that session won't accept second-hand; the coordinator says which session and why.
+- No questionnaires (Bryan, 2026-12-24: stop "running commands that have me answer a bunch of questions"). Don't hand him a script that prompts him step by step. Measure what you can (lamp status, camera with his OK), use safe defaults, and ask at most one short question when only his eyes can settle it.
 - Before reporting on a session, read what it is waiting on; never say it needs something without saying what.
 
 ## Apply the Hue scenes
