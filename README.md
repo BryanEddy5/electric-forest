@@ -11,6 +11,7 @@ Electric Forest: the [3D walkthrough](https://bryaneddy5.github.io/electric-fore
 - `guide/`: a copy of the placement guide (`guide/index.html` and its photos), with order numbers removed. Refresh it whenever the artifact changes.
 - `scenes/`: the six Hue scenes as JSON: Sherwood Dusk, Electric Forest, Bass Canopy, Starfall, Movie and Wind Down.
 - `scripts/hue_apply.py`: writes those scenes to the Hue Bridge through its local API (CLIP v2). `scripts/test_hue_apply.py` tests it.
+- `scripts/lamps.py`: reads every lamp's state and records its use; it never changes a lamp. `scripts/test_lamps.py` tests it.
 - `google-home/`: one Google Home Script Editor automation (YAML) per theme, plus the balcony add-on.
 - `light-show/`: the specs for the music light show, one per song, with the shared targets, moves, metrics and recipe. Start with `light-show/README.md`.
 - `skill/electric-forest/`: a short skill for agents working on this project.
@@ -32,6 +33,16 @@ python3 ~/repos/claude-os/scripts/secret.py run --env "HUE_KEY=op://Personal AI 
 ```
 
 Drop `--dry-run` to write them. `--scene <name>` picks one scene; `--activate <name>` turns it on. The lights must be named in the Hue app first: `TV Halo Left`, `TV Halo Right`, `Signe`, `Signe 2`, `Lantern 1` to `Lantern 5`, and `Mirror Ball` (the smart plug), in the room "Living room". The two Play bars and the first Signe are not among them: they stand in the bedroom as `Moonpetal`, `Starpetal` and `Bedroom Lamp`, so `TV Halo Left`, `TV Halo Right` and `Signe` match no light in the living room until one there gets the name. Each scene is saved as "<theme> Hue", so a Google Home theme and its Hue scene never share a name.
+
+## Check the lamps
+
+```
+python3 scripts/lamps.py scan
+```
+
+It lists each lamp per room: online, power, brightness, colour and whether LedFx is streaming to it. `--room living` or `--room bedroom` reads one room. `watch --seconds 3600` records every change and each lamp's on-time for an hour in `~/.local/state/electric-forest/lamps.db`, then prints a summary. The Hue lamps are read only when `HUE_KEY` is set, the same way as above.
+
+While LedFx streams to a Govee lamp, the lamp reports its last static colour, not what it displays. The LedFx pixel output shows what was sent. Only a camera proves that the lamp responded.
 
 ## Load the Google Home themes
 
@@ -68,5 +79,5 @@ It is public: no order numbers, address or unit, LAN IP or MAC addresses, device
 ## Tests
 
 ```
-python3 scripts/test_hue_apply.py && node check_guide.mjs
+python3 scripts/test_hue_apply.py && python3 scripts/test_lamps.py && node check_guide.mjs
 ```
