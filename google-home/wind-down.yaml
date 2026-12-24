@@ -1,6 +1,6 @@
 metadata:
   name: Electric Forest - Wind Down
-  description: Warm and low in the living room, bedroom sky off after 30 minutes.
+  description: Warm and low in the living room.
 automations:
   - starters:
       - type: assistant.event.OkGoogle
@@ -9,21 +9,11 @@ automations:
     actions:
       - type: device.command.ColorAbsolute
         devices:
-          - Signe - Living room
-          - Lanterns - Living room
           - Neon Willow - Living room
           - Dusk Sprite - Living room
           - Firefly - Living room
         color:
           spectrumRGB: 16749353 # FF9329 warm candle
-      - type: device.command.BrightnessAbsolute
-        devices:
-          - Signe - Living room
-        brightness: 15
-      - type: device.command.BrightnessAbsolute
-        devices:
-          - Lanterns - Living room
-        brightness: 20
       - type: device.command.BrightnessAbsolute
         devices:
           - Neon Willow - Living room
@@ -32,22 +22,6 @@ automations:
         brightness: 10
       - type: device.command.OnOff
         devices:
-          - TV Halo Left - Living room
-          - TV Halo Right - Living room
           - Baddie Lamp - Living room
-          - TV Strip - Living room
           - Stargazer - Living room
-          - Vines - Living room
-          - Mirror Ball - Living room
-          - Pin Spots - Living room
-        on: false
-      - type: device.command.OnOff
-        devices:
-          - Bedroom Sky - Bedroom
-        on: true
-      - type: time.delay
-        for: 30min
-      - type: device.command.OnOff
-        devices:
-          - Bedroom Sky - Bedroom
         on: false

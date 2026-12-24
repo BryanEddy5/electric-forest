@@ -7,9 +7,9 @@ The limit for every row: 3 flashes in any second at most, all lights together. U
 | Light | Hardware can | Used today | Next step |
 |---|---|---|---|
 | Baddie Lamp | 3 layers (2 lit at once): ceiling ripple with its own speed, 8-zone ring, white lower light | Ceiling colour and movement | Ring in a second colour, turning slowly; test ripple speed; lower light in white only |
-| Firefly | 20 or more zones, height mapped | All zones one colour in songs; a four-colour swirl approved as a test | Put the approved swirl into songs |
-| Neon Willow | 12 or more zones, floor to top | Close shades across 10 | Set the count to match; climb and run-up in builds |
-| Dusk Sprite | Claimed: 17 zones, column and two base rings | One colour in themes; gentle drift in the show | Map zones and layers on camera; slow colour climb |
+| Firefly | 20 or more zones, height mapped | A four-colour swirl, already in the helper | Spiral and climb |
+| Neon Willow | 24 zones, measured; zone 0 at the floor | A rising fill in songs with no plan | Climb and run-up in planned songs |
+| Dusk Sprite | Zone 0 at the top; zones 0-14 seen on camera; 15-16 and the base rings (claimed) not seen | One colour in themes; gentle drift in the show | Find zones 15-16 and the base rings; slow colour climb |
 | Dawn Sprite | Same model, arrives Dec 27 | Nothing | Map it, then mirror Dusk Sprite upside down |
 | TV Strip | Colour zones along the strip, count unknown | Nothing | Read the model, then map |
 | Stargazer | Aurora, laser stars, motors | Nothing in the show | Find which parts answer on their own; laser label first |

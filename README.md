@@ -37,7 +37,7 @@ Drop `--dry-run` to write them. `--scene <name>` picks one scene; `--activate <n
 
 Paste each file in `google-home/` into the Script Editor at home.google.com (Automations, Add new), Validate and Save. The Script Editor needs Google Home Public Preview. Device names must match the themes note exactly. The scripts name `Dusk Sprite` (Govee floor lamp H16B0, across the TV from Neon Willow): rename it from "Floor Lamp 3" before you paste them.
 
-The scripts are copied as-is from the themes note, which names one `Signe` and one `Lanterns` device. With the second Signe and five Hue Go lanterns, either group them so one device of each name syncs to Google Home, or add `Signe 2` and each lantern name under `devices:` in every script (the note's own workaround). Until then, the Google Home themes, All Off included, don't reach Signe 2 or the lanterns; the Hue scenes do.
+The scripts name only the lamps in Google Home on 2026-12-24, all in "Living room": `Neon Willow`, `Baddie Lamp`, `Firefly`, `Stargazer` and `Dusk Sprite`. The themes note keeps the full design; add a lamp's lines back from it (or from git history) when the lamp is added to Google Home. `balcony-add-on.yaml` is not trimmed: don't load it until the balcony lights and a "Balcony" room exist. The Hue scenes are not activated from Google Home until Hue lamps are in the living room.
 
 ## Speaker and music sync
 
@@ -45,7 +45,7 @@ The iPhone or either MacBook plays music to the Bluetooth speaker "1 Home Jams".
 
 ## Pending
 
-- **Google Home scripts must cover Signe 2 and all five Hue Go lanterns.** The scripts in `google-home/` name one `Signe` and one `Lanterns`. Update the themes note so every theme, All Off included, sets Signe 2 and each lantern (or a group that syncs under one name), then copy the scripts here again.
+- **Add each new lamp to the Google Home scripts** once Google Home has it, starting with Dawn Sprite, mirrored with Dusk Sprite.
 - **Signe gradient direction:** check on the real lamp that the first colour in each scene's gradient is the top of the lamp.
 
 ## Keep out of this repo

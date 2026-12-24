@@ -1,6 +1,6 @@
 metadata:
   name: Electric Forest - Movie
-  description: Dim white halo behind the TV, everything else off.
+  description: Dim white either side of the TV, everything else off.
 automations:
   - starters:
       - type: assistant.event.OkGoogle
@@ -9,28 +9,18 @@ automations:
     actions:
       - type: device.command.ColorAbsolute
         devices:
-          - TV Halo Left - Living room
-          - TV Halo Right - Living room
-          - TV Strip - Living room
+          - Neon Willow - Living room
+          - Dusk Sprite - Living room
         color:
           spectrumRGB: 16777215 # FFFFFF white
       - type: device.command.BrightnessAbsolute
         devices:
-          - TV Halo Left - Living room
-          - TV Halo Right - Living room
-          - TV Strip - Living room
+          - Neon Willow - Living room
+          - Dusk Sprite - Living room
         brightness: 10
       - type: device.command.OnOff
         devices:
-          - Signe - Living room
-          - Neon Willow - Living room
-          - Dusk Sprite - Living room
           - Firefly - Living room
           - Baddie Lamp - Living room
           - Stargazer - Living room
-          - Lanterns - Living room
-          - Vines - Living room
-          - Mirror Ball - Living room
-          - Pin Spots - Living room
-          - Bedroom Sky - Bedroom
         on: false
