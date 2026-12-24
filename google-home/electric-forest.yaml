@@ -1,15 +1,12 @@
 metadata:
   name: Electric Forest - Electric Forest
-  description: Magenta and electric blue trees, lime accents, violet halo, mirror ball on.
+  description: Magenta lamps either side of the TV, electric blue Firefly, stars on.
 automations:
   - starters:
       - type: assistant.event.OkGoogle
         eventData: query
         is: Electric Forest
     actions:
-      - type: device.command.ActivateScene
-        devices: Electric Forest Hue - Living room
-        activate: true
       - type: device.command.ColorAbsolute
         devices:
           - Neon Willow - Living room
@@ -20,15 +17,8 @@ automations:
       - type: device.command.ColorAbsolute
         devices:
           - Firefly - Living room
-          - Lanterns - Living room
         color:
           spectrumRGB: 1982719 # 1E40FF electric blue
-      - type: device.command.ColorAbsolute
-        devices:
-          - TV Strip - Living room
-          - Vines - Living room
-        color:
-          spectrumRGB: 8191744 # 7CFF00 lime
       - type: device.command.BrightnessAbsolute
         devices:
           - Neon Willow - Living room
@@ -36,22 +26,7 @@ automations:
           - Firefly - Living room
           - Baddie Lamp - Living room
         brightness: 80
-      - type: device.command.BrightnessAbsolute
-        devices:
-          - Lanterns - Living room
-        brightness: 70
-      - type: device.command.BrightnessAbsolute
-        devices:
-          - TV Strip - Living room
-          - Vines - Living room
-        brightness: 60
       - type: device.command.OnOff
         devices:
           - Stargazer - Living room
-          - Mirror Ball - Living room
-          - Pin Spots - Living room
         on: true
-      - type: device.command.OnOff
-        devices:
-          - Bedroom Sky - Bedroom
-        on: false
