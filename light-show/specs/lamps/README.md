@@ -7,7 +7,7 @@ One file per light: where it is, its layers and zones, its job, limits, feedback
 | [Neon Willow (Tree Lamp)](tree-lamp.md) | in the show | 1 | order and height mapped |
 | [Baddie Lamp (Ceiling Light)](ceiling-light.md) | in the show | 3 | mapped |
 | [Firefly (Table Lamp)](table-lamp.md) | in the show | 1 | height mapped |
-| [Dusk Sprite](dusk-sprite.md) | gentle only | 1 | order and height mapped, 17 zones |
+| [Dusk Sprite](dusk-sprite.md) | in the show | 1 | order and height mapped, 17 zones |
 | [Dawn Sprite](dawn-sprite.md) | arriving | - | - |
 | [Couch Lamp](couch-lamp.md) | arriving | 1 | - |
 | [Left Window Lamp](left-window-lamp.md) | arriving | 1 | - |

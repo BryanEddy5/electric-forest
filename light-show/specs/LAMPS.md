@@ -10,7 +10,7 @@ The ids keep the old words on purpose: they tie together [`lamps.json`](lamps.js
 | `ceiling-light` | **Baddie Lamp** | Ceiling Light, "Uplighter" | Govee H60B0 Uplighter | [page](lamps/ceiling-light.md) |
 | `table-lamp` | **Firefly** | Table Lamp | Govee H8022 | [page](lamps/table-lamp.md) |
 | `star-projector` | **Stargazer** (not in the show yet) | Star Projector | Govee H6093 Star Light Projector | [page](lamps/star-projector.md) |
-| `dusk-sprite` | **Dusk Sprite** (gentle only) | Floor Lamp 3 | Govee Floor Lamp 3 H16B0 | [page](lamps/dusk-sprite.md) |
+| `dusk-sprite` | **Dusk Sprite** | Floor Lamp 3 | Govee Floor Lamp 3 H16B0 | [page](lamps/dusk-sprite.md) |
 | `dawn-sprite` | **Dawn Sprite** (not here yet) | none | Govee Floor Lamp 3 H16B0 | [page](lamps/dawn-sprite.md) |
 | `tv-strip` | **Glow Moss** (not in the show yet) | TV Strip, "Moss" | Govee H612F RGBIC strip, 9.8 ft | [page](lamps/tv-strip.md) |
 
