@@ -64,7 +64,7 @@ Notes:
 - **(i)** It has a page, but no `LAMPS.md` row.
 - **(j)** Its id, page and row need a name first.
 - **(k)** The repo's guide and walkthrough show it on the corner of the chaise couch, pointing inwards at an angle, under its older name (item 11, Star Projector). The live placement guide artifact still shows the old spot, the top shelf of the TV stand. Not recorded: which corner of the chaise, and the tilt. Not checked: whether the beam clears eye level. The laser label is still unread.
-- **(l)** Model H612F, as the Govee account reports it; the label is not read. Named Glow Moss in the Govee app on 2026-12-24; its room and Google Home are not checked (step 2). LAN Control is on and a slow change moved it, but it has not been unplugged and checked again (step 3). The zone test saw zones 0 to 6; 7 to 9 were out of the camera's view (step 5).
+- **(l)** Model H612F, as the Govee account reports it; the label is not read. Named Glow Moss in the Govee app on 2026-12-24; its room and Google Home are not checked (step 2). LAN Control is on and a slow change moved it, but it has not been unplugged and checked again (step 3). The zone test saw zones 0 to 6; 7 to 9 were out of the camera's view (step 5). Spot on trial: behind the mirror (step 9 waits for the final spot).
 
 The guide also plans a second Signe, five Hue Go lights and a Hue smart plug. They have no onboarding record here; add a row when each one is set up.
 
