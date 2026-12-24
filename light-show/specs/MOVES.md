@@ -54,7 +54,7 @@ Bryan, 2026-12-21: "We we should think through some transitions, opening closing
 
 ### Hook
 - **When:** the short phrase people remember, sung or played.
-- **Do:** one small signature move, the same every time the hook comes back. Examples: two lamps swap colours, one turn of Firefly spiral, one colour dart from lamp to lamp. Colour or place changes, not brightness.
+- **Do:** one small signature move, the same every time the hook comes back. Examples: two lamps swap colours, one turn of the Firefly spiral, one colour dart from lamp to lamp. Colour or place changes, not brightness.
 - **Check:** used only for the hook; recognisable with the sound off.
 
 ### Breakdown and bridge

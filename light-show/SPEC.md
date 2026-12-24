@@ -97,9 +97,9 @@ Check: brightness never rises during the ending; every fall starts within 50 ms 
 
 ## Lights
 
-This table says what the show's lamps are called and where they stand today. The placement guide stays the source for the planned layout and shopping; where the two differ, fix the guide.
+This table says where the show's lamps stand today, their role and their LedFx id. Names, former names and models are owned by [`specs/LAMPS.md`](specs/LAMPS.md) and repeated here for reading; where they differ, that file wins. The placement guide stays the source for the planned layout and shopping; where the two differ, fix the guide.
 
-Use these names in notes and messages. Ids, file names, code and LedFx's display names keep the old words for now. The inventory is in [`specs/LAMPS.md`](specs/LAMPS.md). Left and right are as seen facing the TV. Positions as of 2026-12-21.
+Use these names in notes and messages. Ids, file names, code and LedFx's display names keep the old words for now. Left and right are as seen facing the TV. Positions as of 2026-12-21.
 
 | Name | Model | Where it stands | Role | LedFx id |
 |---|---|---|---|---|
@@ -182,3 +182,4 @@ Each song has its own spec in [`specs/songs/`](specs/songs/README.md). A song's 
 - 2026-12-21: one spec per light added.
 - 2026-12-21: Endings: the song's own close now outranks the lamp order; the Table Lamp stays last or level with the last. Reason: Soft Blankets swells just before its end, and Bryan asked for the dim to "match the closing out".
 - 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
+- 2026-12-23: LedFx's display names no longer follow the show's names. They keep the old words for now.

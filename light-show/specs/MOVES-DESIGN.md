@@ -87,7 +87,7 @@ Steps 4 to 6 are worked out by `choreo/moves.py`, from a draft to a full score. 
 - **Hook**
   - Now: one fixed colour list for the Baddie Lamp, the same at each return, with no level change.
   - New, later: Neon Willow and Firefly swap colours.
-  - Can't: a dart from lamp to lamp with only three lamps, or Firefly spiral (tried, "Too subtle"). Its climb was liked, but needs zone colours: a later build.
+  - Can't: a dart from lamp to lamp with only three lamps, or the Firefly spiral (tried, "Too subtle"). Its climb was liked, but needs zone colours: a later build.
 - **Breakdown**
   - Now: everything. Mode `calm` has no pulses.
   - Can't: "one or two lamps only", since no lamp may go dark mid-song. Use the glow floor on the third.
@@ -126,7 +126,7 @@ One format replaces the two in the Soft Blankets and Sweet Dreams drafts. Both f
 
 ### How it runs
 - **Level:** one pure function, `share(lamp, position)`, eased at both ends, sent every 100 ms to all three lamps' senders. A fall lasts 0.8 of a bar, then rests.
-- **While an ending runs it owns all three lamps.** These stop: downbeat kicks, Firefly swell, loudness following, part repaints, and the lowest-level limits (8 and `direct_min_visible`).
+- **While an ending runs it owns all three lamps.** These stop: downbeat kicks, the Firefly swell, loudness following, part repaints, and the lowest-level limits (8 and `direct_min_visible`).
 - **Never up:** the level sent is the lower of the last one and the curve. A jump in position resets this.
 - **Limit:** 5 points per 100 ms both ways, so any jump becomes a glide of 2 s or less.
 - **Neon Willow:** switch once, at the first fall, to a still effect (`fade`, as Firefly uses). Its music effect can't be silenced: LedFx's lowest sensitivity is 0.3, so the swell at 3:59 could brighten it. `tree_still` is that effect's brightness, set to match the light before it.
