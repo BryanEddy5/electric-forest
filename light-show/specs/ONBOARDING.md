@@ -6,6 +6,8 @@ A lamp that is never in the show (the bedroom lamps) skips steps 3, 4, 5 and 8. 
 
 ## Steps
 
+Before steps 5 to 8, read the recorded runs for the same or the closest model and start from their best-rated settings. Record every test run, as the [skill](../../skill/electric-forest/SKILL.md#record-every-run-baselines) sets out.
+
 1. **Unbox and label.** Check the model against the order, plug the lamp in, and put a label with its name on the lamp or its plug. For a laser projector, read the laser label first and aim it away from eye level.
    - Passes when: it lights up, and the label matches the name in step 2.
 2. **Name and room.** Pick one name and use it in every app. Set the name and the room (`Living room`, `Bedroom` or `Balcony`) in the Govee or Hue app, then check Google Home.
@@ -68,6 +70,7 @@ The guide also plans a second Signe, five Hue Go lights and a Hue smart plug. Th
 ## Change log
 
 - 2026-12-24: first version.
+- 2026-12-24: every test run is recorded, and onboarding starts from the recorded baselines.
 - 2026-12-24: moved Bedroom Lamp, Moonpetal and Starpetal to the bedroom in the repo's guide and walkthrough (step 9).
 - 2026-12-24: recorded the sides: Moonpetal right, Starpetal left.
 - 2026-12-24: added Dawn Sprite's page (step 4) and the third Floor Lamp 3's capabilities row (step 10).
