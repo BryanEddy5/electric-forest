@@ -8,46 +8,46 @@ automations:
         is: Electric Forest
     actions:
       - type: device.command.ActivateScene
-        devices: Electric Forest Hue - Living Room
+        devices: Electric Forest Hue - Living room
         activate: true
       - type: device.command.ColorAbsolute
         devices:
-          - Olive One - Living Room
-          - Ficus Uplight - Living Room
+          - Neon Willow - Living room
+          - Baddie Lamp - Living room
         color:
           spectrumRGB: 16711840 # FF00A0 magenta
       - type: device.command.ColorAbsolute
         devices:
-          - Olive Two - Living Room
-          - Lanterns - Living Room
+          - Firefly - Living room
+          - Lanterns - Living room
         color:
           spectrumRGB: 1982719 # 1E40FF electric blue
       - type: device.command.ColorAbsolute
         devices:
-          - TV Strip - Living Room
-          - Vines - Living Room
+          - TV Strip - Living room
+          - Vines - Living room
         color:
           spectrumRGB: 8191744 # 7CFF00 lime
       - type: device.command.BrightnessAbsolute
         devices:
-          - Olive One - Living Room
-          - Olive Two - Living Room
-          - Ficus Uplight - Living Room
+          - Neon Willow - Living room
+          - Firefly - Living room
+          - Baddie Lamp - Living room
         brightness: 80
       - type: device.command.BrightnessAbsolute
         devices:
-          - Lanterns - Living Room
+          - Lanterns - Living room
         brightness: 70
       - type: device.command.BrightnessAbsolute
         devices:
-          - TV Strip - Living Room
-          - Vines - Living Room
+          - TV Strip - Living room
+          - Vines - Living room
         brightness: 60
       - type: device.command.OnOff
         devices:
-          - Star Projector - Living Room
-          - Mirror Ball - Living Room
-          - Pin Spots - Living Room
+          - Stargazer - Living room
+          - Mirror Ball - Living room
+          - Pin Spots - Living room
         on: true
       - type: device.command.OnOff
         devices:

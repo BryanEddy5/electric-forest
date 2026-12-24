@@ -9,17 +9,17 @@ automations:
     actions:
       - type: device.command.OnOff
         devices:
-          - TV Halo Left - Living Room
-          - TV Halo Right - Living Room
-          - Signe - Living Room
-          - Olive One - Living Room
-          - Olive Two - Living Room
-          - Ficus Uplight - Living Room
-          - TV Strip - Living Room
-          - Star Projector - Living Room
-          - Lanterns - Living Room
-          - Vines - Living Room
-          - Mirror Ball - Living Room
-          - Pin Spots - Living Room
+          - TV Halo Left - Living room
+          - TV Halo Right - Living room
+          - Signe - Living room
+          - Neon Willow - Living room
+          - Firefly - Living room
+          - Baddie Lamp - Living room
+          - TV Strip - Living room
+          - Stargazer - Living room
+          - Lanterns - Living room
+          - Vines - Living room
+          - Mirror Ball - Living room
+          - Pin Spots - Living room
           - Bedroom Sky - Bedroom
         on: false
