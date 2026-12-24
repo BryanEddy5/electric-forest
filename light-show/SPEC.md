@@ -109,7 +109,7 @@ Use these names in notes and messages. Ids, file names, code and LedFx's display
 | **Dusk Sprite** | Govee Floor Lamp 3 H16B0 | Right of the TV as seen from the couch, behind the olive tree, by the open door | Slow colour drift and a 4-bar swell; no beat hits | `govee-dusk-sprite` |
 | **Bedroom Lamp** | Philips Hue Signe floor lamp | Bedroom | Not in the show: steady deep green, 5% | `hue-electric-forest` |
 
-Old names, don't use: "Tree Lamp" and "Left Tree" (now Neon Willow), "Ceiling Light" and "Uplighter" (now Baddie Lamp), "Table Lamp" (now Firefly), "Star Projector" (now Stargazer), "Right Tree" (was the Hue, and for a while Firefly).
+Old names, don't use: "Tree Lamp" and "Left Tree" (now Neon Willow), "Ceiling Light" and "Uplighter" (now Baddie Lamp), "Table Lamp" (now Firefly), "Star Projector" (now Stargazer), "Right Tree" (the Hue, now the Bedroom Lamp; for a while also Firefly).
 
 - In the show: Neon Willow, Baddie Lamp and Firefly, listed in `show_lights`.
 - Never the Bedroom Lamp. Check before and after every helper restart that its LedFx virtual is inactive and its Entertainment stream is off.
