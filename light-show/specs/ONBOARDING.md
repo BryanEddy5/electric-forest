@@ -36,7 +36,7 @@ As of 2026-12-24, from this repo and the owner's report of what Google Home and 
 | Neon Willow | unknown | done | done | done | done | unknown | not done | not done (a) | not done (b) | done |
 | Baddie Lamp | unknown | done | done | done | done | unknown | not done | not done (a) | not done (b) | done |
 | Firefly | unknown | done | done | done | not done (c) | unknown | not done | not done (a) | not done (b) | done |
-| Dusk Sprite | unknown | done | done | done | not done (d) | not done (e) | not done | not done | not done | done |
+| Dusk Sprite | unknown | done | done | done | done | not done (e) | not done | not done | not done | done |
 | Stargazer | unknown | done | unknown | done | not done | not done | not done | not done | not done (b) | done |
 | Bedroom Lamp | unknown | done | n/a | n/a | n/a | unknown | not done (f) | n/a | not done (g) | done |
 | Moonpetal | unknown | done | n/a | n/a | n/a | unknown | not done (f) | n/a | not done (g) | done |
@@ -55,7 +55,6 @@ Notes:
 - **(a)** In the show and listed in `show_lights`, but the after-dark check on its page is still open.
 - **(b)** The guide has the item under an older name, and not the lamp's new spot where it moved.
 - **(c)** Height is mapped. The angle round the lamp and the turning direction are not.
-- **(d)** All 17 zones were seen on camera, with their order. They are not in `lamps.json` yet.
 - **(e)** Making it dance went over 3 flashes a second. Gentle only.
 - **(f)** Every theme sets it through the Hue scene of the same name. No camera check yet.
 - **(g)** The guide still shows this kind of lamp at its planned living room spot, not in the bedroom.

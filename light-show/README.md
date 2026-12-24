@@ -12,7 +12,7 @@ How the living room lamps follow each song on the album "Love Darts" by J Razz. 
 - [`specs/ONBOARDING.md`](specs/ONBOARDING.md): how to add any lamp, step by step, and where each lamp stands
 - [`specs/lamps/`](specs/lamps/README.md): one spec per light
 - [`specs/LAMP-MODEL.md`](specs/LAMP-MODEL.md): lamp, layer, zone and position
-- [`specs/lamps.json`](specs/lamps.json): the mapped zones of the three lamps in the show
+- [`specs/lamps.json`](specs/lamps.json): the mapped zones of the three lamps in the show and of Dusk Sprite
 - [`specs/ARRIVING-LIGHTS.md`](specs/ARRIVING-LIGHTS.md): the lights still to join
 - [`specs/led-mapping-research.md`](specs/led-mapping-research.md): what each lamp's LEDs can do
 
