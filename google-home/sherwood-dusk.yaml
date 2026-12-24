@@ -23,6 +23,7 @@ automations:
       - type: device.command.ColorAbsolute
         devices:
           - Neon Willow - Living room
+          - Dusk Sprite - Living room
           - Firefly - Living room
           - Baddie Lamp - Living room
           - Vines - Living room
@@ -34,6 +35,7 @@ automations:
           - TV Halo Right - Living room
           - Signe - Living room
           - Neon Willow - Living room
+          - Dusk Sprite - Living room
           - Firefly - Living room
           - Baddie Lamp - Living room
           - TV Strip - Living room

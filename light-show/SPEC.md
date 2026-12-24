@@ -106,6 +106,7 @@ Use these names in notes and messages. Ids, file names, code and LedFx's display
 | **Neon Willow** (was Tree Lamp) | Govee floor lamp H8072 | Left of the TV, behind the plant | Glows on the wall, dips and lifts with the song | `govee-floor-lamp` |
 | **Baddie Lamp** (was Ceiling Light) | Govee Uplighter H60B0 | Right of the TV, by the plant | Throws the moving pattern on the ceiling | `govee-floor-lamp-2` (driven by the helper over LAN) |
 | **Firefly** (was Table Lamp) | Govee H8022 (read from the lamp, 2026-12-21) | Left side by the window, next to the gold lamp | Slow, calm swells; no beat hits | `govee-new` |
+| **Dusk Sprite** | Govee Floor Lamp 3 H16B0 | Across the TV from Neon Willow | Slow colour drift and a 4-bar swell; no beat hits | `govee-dusk-sprite` |
 | **Bedroom Lamp** | Philips Hue Signe floor lamp | Bedroom | Not in the show: steady deep green, 5% | `hue-electric-forest` |
 
 Old names, don't use: "Tree Lamp" and "Left Tree" (now Neon Willow), "Ceiling Light" and "Uplighter" (now Baddie Lamp), "Table Lamp" (now Firefly), "Star Projector" (now Stargazer), "Right Tree" (was the Hue, and for a while Firefly).
@@ -183,3 +184,4 @@ Each song has its own spec in [`specs/songs/`](specs/songs/README.md). A song's 
 - 2026-12-21: Endings: the song's own close now outranks the lamp order; the Table Lamp stays last or level with the last. Reason: Soft Blankets swells just before its end, and Bryan asked for the dim to "match the closing out".
 - 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
 - 2026-12-23: LedFx's display names no longer follow the show's names. They keep the old words for now.
+- 2026-12-24: added Dusk Sprite to the Lights table.
