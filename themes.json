@@ -1,0 +1,138 @@
+{
+  "colours": {
+    "red": "FF1A1A",
+    "UV purple": "5B00FF",
+    "magenta": "FF00A0",
+    "electric blue": "1E40FF",
+    "white": "FFFFFF",
+    "forest green": "0B6623",
+    "midnight blue": "0A1A4F",
+    "warm candle": "FF9329"
+  },
+  "rooms": {
+    "living-room": {
+      "name": "Living room",
+      "say": "Living",
+      "description": "Each theme without the bedroom. Say \"Living\" and then the theme.",
+      "lamps": {
+        "Neon Willow": {"govee": "H8072"},
+        "Dusk Sprite": {"govee": "H16B0", "pin": true},
+        "Firefly": {"govee": "H8022"},
+        "Baddie Lamp": {"govee": "H60B0"},
+        "Stargazer": {"govee": "H6093"}
+      }
+    },
+    "bedroom": {
+      "name": "Bedroom",
+      "say": "Bedroom",
+      "description": "Each theme in the bedroom alone. Say \"Bedroom\" and then the theme.",
+      "lamps": {
+        "Bedroom Lamp": {"hue": true},
+        "Moonpetal": {"hue": true},
+        "Starpetal": {"hue": true}
+      }
+    }
+  },
+  "themes": [
+    {
+      "slug": "all-off",
+      "name": "All Off",
+      "say": "All Off",
+      "description": "Turns off every Electric Forest light. Sets the bedroom too.",
+      "rooms": {
+        "living-room": {"off": ["Neon Willow", "Dusk Sprite", "Firefly", "Baddie Lamp", "Stargazer"]},
+        "bedroom": {"off": ["Bedroom Lamp", "Moonpetal", "Starpetal"]}
+      }
+    },
+    {
+      "slug": "bass-canopy",
+      "name": "Bass Canopy",
+      "say": "Bass Canopy",
+      "description": "Red and UV purple at full level, stars on, no strobe. Sets the bedroom too.",
+      "rooms": {
+        "living-room": {
+          "colours": [
+            {"colour": "red", "lamps": ["Neon Willow", "Dusk Sprite", "Firefly"]},
+            {"colour": "UV purple", "lamps": ["Baddie Lamp"]}
+          ],
+          "brightness": 100,
+          "on": ["Stargazer"]
+        },
+        "bedroom": {"hue_scene": "Bass Canopy"}
+      }
+    },
+    {
+      "slug": "electric-forest",
+      "name": "Electric Forest",
+      "say": "Electric Forest",
+      "description": "Magenta lamps either side of the TV, electric blue Firefly, stars on. Sets the bedroom too.",
+      "rooms": {
+        "living-room": {
+          "colours": [
+            {"colour": "magenta", "lamps": ["Neon Willow", "Dusk Sprite", "Baddie Lamp"]},
+            {"colour": "electric blue", "lamps": ["Firefly"]}
+          ],
+          "brightness": 80,
+          "on": ["Stargazer"]
+        },
+        "bedroom": {"hue_scene": "Electric Forest"}
+      }
+    },
+    {
+      "slug": "movie",
+      "name": "Movie",
+      "say": "Movie time",
+      "description": "Dim white either side of the TV, everything else off. Sets the bedroom too.",
+      "rooms": {
+        "living-room": {
+          "colours": [{"colour": "white", "lamps": ["Neon Willow", "Dusk Sprite"]}],
+          "brightness": 10,
+          "off": ["Firefly", "Baddie Lamp", "Stargazer"]
+        },
+        "bedroom": {"hue_scene": "Movie"}
+      }
+    },
+    {
+      "slug": "sherwood-dusk",
+      "name": "Sherwood Dusk",
+      "say": "Sherwood Dusk",
+      "description": "Static forest greens at 40 percent, stars on. Sets the bedroom too.",
+      "rooms": {
+        "living-room": {
+          "colours": [{"colour": "forest green", "lamps": ["Neon Willow", "Dusk Sprite", "Firefly", "Baddie Lamp"]}],
+          "brightness": 40,
+          "on": ["Stargazer"]
+        },
+        "bedroom": {"hue_scene": "Sherwood Dusk"}
+      }
+    },
+    {
+      "slug": "starfall",
+      "name": "Starfall",
+      "say": "Starfall",
+      "description": "Midnight blue at 10 percent, stars on. Sets the bedroom too.",
+      "rooms": {
+        "living-room": {
+          "colours": [{"colour": "midnight blue", "lamps": ["Neon Willow", "Dusk Sprite", "Firefly", "Baddie Lamp"]}],
+          "brightness": 10,
+          "on": ["Stargazer"]
+        },
+        "bedroom": {"hue_scene": "Starfall"}
+      }
+    },
+    {
+      "slug": "wind-down",
+      "name": "Wind Down",
+      "say": "Wind Down",
+      "description": "Warm and low. Sets the bedroom too.",
+      "rooms": {
+        "living-room": {
+          "colours": [{"colour": "warm candle", "lamps": ["Neon Willow", "Dusk Sprite", "Firefly"]}],
+          "brightness": 10,
+          "off": ["Baddie Lamp", "Stargazer"]
+        },
+        "bedroom": {"hue_scene": "Wind Down"}
+      }
+    }
+  ]
+}
