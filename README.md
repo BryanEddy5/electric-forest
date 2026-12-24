@@ -12,6 +12,7 @@ Electric Forest: the [3D walkthrough](https://bryaneddy5.github.io/electric-fore
 - `scenes/`: the six Hue scenes as JSON: Sherwood Dusk, Electric Forest, Bass Canopy, Starfall, Movie and Wind Down.
 - `scripts/hue_apply.py`: writes those scenes to the Hue Bridge through its local API (CLIP v2). `scripts/test_hue_apply.py` tests it.
 - `scripts/lamps.py`: reads every lamp's state and records its use; it never changes a lamp. `scripts/test_lamps.py` tests it.
+- `scripts/iphone/phone.sh`: drives the iPhone through iPhone Mirroring on the home Mac, so a session can change a lamp's settings in the Govee Home app.
 - `google-home/`: one Google Home Script Editor automation (YAML) per theme, plus the balcony add-on.
 - `light-show/`: the specs for the music light show, one per song, with the shared targets, moves, metrics and recipe. Start with `light-show/README.md`.
 - `skill/electric-forest/`: a short skill for agents working on this project.
