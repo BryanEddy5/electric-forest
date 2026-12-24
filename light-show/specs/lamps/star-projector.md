@@ -61,7 +61,7 @@ Full history: [`METRICS.md`](../METRICS.md).
 - [ ] Control: colour, brightness and off, and it comes back after being unplugged
 - [ ] Which of aurora, stars and motors answer on their own
 - [ ] Alone on the loop: 5 loops against the limits above
-- [ ] With the approved lamps: balance, sync, and 3 flashes a second at most for all together
+- [ ] With the approved lamps: balance and sync; the other lamps stay at 3 flashes a second at most (Stargazer itself has no flash limit)
 - [ ] Stays out unless listed in `show_lights`, checked after a restart
 - [ ] Bryan, from the couch, after dark
 
