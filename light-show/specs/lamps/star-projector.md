@@ -76,3 +76,4 @@ Full history: [`METRICS.md`](../METRICS.md).
 - 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
 - 2026-12-24: it is in Google Home, so no longer "arriving". Its spot, laser label and LAN control are not recorded.
 - 2026-12-24: spot recorded, on the corner of the chaise couch, in place of the suggested one. Eye level is not checked and the laser label is still unread.
+- 2026-12-24: the owner reports the laser label and where the beam lands are fine, so the voice themes may switch it on. The label's laser class was not passed on.
