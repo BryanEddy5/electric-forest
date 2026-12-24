@@ -34,6 +34,24 @@ Everything lives in the public repo `bryaneddy5/electric-forest` (default branch
 
 Follow [`light-show/specs/ONBOARDING.md`](../../light-show/specs/ONBOARDING.md): the steps from unboxing to the show, each with a "passes when", and the status of every lamp.
 
+## Record every run (baselines)
+
+Every test, tuning or onboarding run is recorded, so a lamp can start from what has already worked (Bryan, 2026-12-24). The record lives with the show's code in the private lab (`specs/BASELINES.md` and `specs/baselines.csv`), never in this public repo.
+
+One row per run and lamp:
+
+- **Run:** id, date, time.
+- **Lamp:** name, model, room, spot.
+- **Configuration:** a saved copy of the exact settings and the code version that used them.
+- **Music:** song, part, level, punch, bass.
+- **Sent:** what the program sent.
+- **Seen:** camera result and flash count.
+- **Verdict:** Bryan's own words.
+
+Write `unknown` for anything not recorded; never guess or backfill from memory. Add rows; don't rewrite old ones, except to fill in a result that arrives after the run.
+
+Before tuning or onboarding a lamp, read the rows for that model, or the closest one, and start from the best-rated settings. A baseline never skips the flash safety test.
+
 ## Apply the Hue scenes
 
 The app key is in 1Password, in the vault Personal AI Access, referenced by its item ID. Read it by reference only:
