@@ -1,19 +1,21 @@
 # TV Strip
 
-**Status:** owned, not set up: not on the Govee account or the network (checked 2026-12-24). **Version:** 2
+**Status:** on the Wi-Fi and the Govee account, no local control yet, not in the show (2026-12-24). **Version:** 3
 
-Govee RGBIC Pro LED strip, 9.8 ft, H619Z.
+Govee RGBIC LED strip, 9.8 ft, H612F.
 
 ## Place
 
-- Along the back edge of the TV stand's top shelf, under the TV, stuck to the furniture, not the wall (placement guide, item 10). Not checked whether it is up yet
+- Along the back edge of the TV stand's top shelf, under the TV, stuck to the furniture, not the wall (placement guide, item 10)
+- Now, being tested: laid there with the backing still on, its ends hanging down both sides of the stand (camera, 2026-12-24)
+- Another spot to try: behind the picture on the wall section left of the TV wall
 
 ## Size and build
 
 Looked up, not measured.
 
-- Model H619Z, sold as H619ZAD1: from the order and the [store listing](https://www.target.com/p/-/A-86783742). The label on the strip is not read yet
-- About 3 m and about 72 LEDs
+- Model H612F, as the Govee account reports it. The [store listing](https://www.target.com/p/-/A-86783742) it was bought from says H619Z, which is wrong for this strip. The label is not read yet
+- 9.8 ft (about 3 m), from the order. Number of LEDs unknown
 
 ## Layers and zones
 
@@ -21,7 +23,7 @@ Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is me
 
 | Layer | Zones | Where it lights | Control | Speed | Map |
 |---|---|---|---|---|---|
-| Strip | unknown | unknown | colour and brightness over LAN, claimed by a [public library](https://github.com/Galorhallen/govee-local-api/blob/develop/SUPPORTED_DEVICES.md), which gives no zone count; not tested | unknown | not mapped |
+| Strip | unknown: the Govee account claims 10, a [public library](https://github.com/Galorhallen/govee-local-api/blob/develop/SUPPORTED_DEVICES.md) 5 over LAN | unknown | LAN claimed by the same library, not answering yet; cloud lists colour, brightness and a colour per zone, not tested | unknown | not mapped |
 
 ## Job in the show
 
@@ -35,6 +37,7 @@ Terms are in [`LAMP-MODEL.md`](../LAMP-MODEL.md). "unknown" stays until it is me
 
 - At most 3 flashes a second for all lights together. The strip is not a projector, so the limit applies
 - Gentle only (slow drift and swells) until it is tested
+- Its own pattern changed up to about 4.5 times a second on camera (2026-12-24, auto exposure, other lamps on), over the limit. Set a steady colour instead
 
 ## Feedback and history
 
@@ -55,13 +58,14 @@ Full history: [`METRICS.md`](../METRICS.md).
 
 ## Open questions
 
-- Is it stuck up and plugged in?
 - Can each zone be set over LAN, and how many are there?
 - What name does it get?
+- Which spot is better: the TV stand or behind the picture?
 
 ## Change log
 
 - 2026-12-21, v1: first version.
 - 2026-12-21: size and build added from published sources.
 - 2026-12-23: new lamp names in the text: Neon Willow (Tree Lamp), Baddie Lamp (Ceiling Light), Firefly (Table Lamp), Stargazer (Star Projector). Ids and file names keep the old words.
-- 2026-12-24, v2: model, spot from the placement guide, LAN support as claimed, and the check that it is not set up yet.
+- 2026-12-24, v2: model (H619Z, wrong), spot from the placement guide, LAN support as claimed, and the check that it is not set up yet.
+- 2026-12-24, v3: model corrected to H612F from the Govee account, zone counts as claimed, the spot it is tested in, and its own pattern over the flash limit.

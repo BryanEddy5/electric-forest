@@ -64,7 +64,7 @@ Notes:
 - **(i)** It has a page, but no `LAMPS.md` row.
 - **(j)** Its id, page and row need a name first.
 - **(k)** The repo's guide and walkthrough show it on the corner of the chaise couch, pointing inwards at an angle, under its older name (item 11, Star Projector). The live placement guide artifact still shows the old spot, the top shelf of the TV stand. Not recorded: which corner of the chaise, and the tilt. Not checked: whether the beam clears eye level. The laser label is still unread.
-- **(l)** Model H619Z, from the order and the store listing; the label is not read. On 2026-12-24 it was not on the Govee account and did not answer a network scan, so steps 2 and 3 wait until it is plugged in.
+- **(l)** Model H612F, as the Govee account reports it; the label is not read. On 2026-12-24 it joined the Wi-Fi and the account, but its name and room are not settled (step 2) and it does not answer local control yet (step 3).
 
 The guide also plans a second Signe, five Hue Go lights and a Hue smart plug. They have no onboarding record here; add a row when each one is set up.
 
@@ -76,4 +76,4 @@ The guide also plans a second Signe, five Hue Go lights and a Hue smart plug. Th
 - 2026-12-24: recorded the sides: Moonpetal right, Starpetal left.
 - 2026-12-24: added Dawn Sprite's page (step 4) and the third Floor Lamp 3's capabilities row (step 10).
 - 2026-12-24: moved Stargazer to the corner of the chaise couch in the repo's guide and walkthrough (step 9).
-- 2026-12-24: recorded TV Strip's model and that it is not set up yet.
+- 2026-12-24: TV Strip is on the Wi-Fi and the Govee account, without LAN control yet. Model corrected to H612F.
