@@ -18,6 +18,7 @@ Everything lives in the public repo `bryaneddy5/electric-forest` (default branch
 - `index.html`: the 3D walkthrough. Its `var GUIDE=` line is the guide's item list (number, label, item, room, spot, status).
 - `check_guide.mjs`: fails on any difference between the guide and the walkthrough.
 - `scenes/*.json`: the six Hue scenes. `scripts/hue_apply.py` writes them to the bridge.
+- `scripts/iphone/phone.sh`: taps, types and takes pictures in iPhone Mirroring on the home Mac.
 - `google-home/*.yaml`: one Google Home Script Editor automation per theme.
 - Bryan's notes, in his personal vault, folder Home/Electric Forest: Electric Forest Setup (scene colours, section 3), Electric Forest Google Home themes (device names, scripts, load steps) and Electric Forest Apartment.
 
@@ -33,6 +34,12 @@ Everything lives in the public repo `bryaneddy5/electric-forest` (default branch
 ## Add a lamp
 
 Follow [`light-show/specs/ONBOARDING.md`](../../light-show/specs/ONBOARDING.md): the steps from unboxing to the show, each with a "passes when", and the status of every lamp.
+
+**LAN Control:** turn it on yourself for a Govee lamp in the show; don't ask Bryan to do it (Bryan, 2026-12-24: "drive the iphone to turn on the lan", "remember to do this in future sessions"). Drive the iPhone's Govee Home app through iPhone Mirroring on the home Mac with [`scripts/iphone/phone.sh`](../../scripts/iphone/phone.sh), looking at the picture it returns after every tap. Name the lamp in the same visit. Never turn LAN Control on for the Bedroom Projector.
+
+- It needs the home Mac unlocked and the iPhone locked and nearby. A locked home Mac is the one thing to ask Bryan for.
+- One session drives the phone at a time. The script stops if someone is using the Mac.
+- Done when the lamp answers on the local network, not when the switch looks on.
 
 ## Record every run (baselines)
 

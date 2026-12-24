@@ -12,7 +12,7 @@ Before steps 5 to 8, read the recorded runs for the same or the closest model an
    - Passes when: it lights up, and the label matches the name in step 2.
 2. **Name and room.** Pick one name and use it in every app. Set the name and the room (`Living room`, `Bedroom` or `Balcony`) in the Govee or Hue app, then check Google Home.
    - Passes when: Google Home shows exactly that name in that room, and no old name is left.
-3. **LAN control.** For a Govee lamp used in the show, turn on LAN Control in the Govee Home app. Never turn it on for the Bedroom Projector. A lamp of another make: write how it is controlled on its page.
+3. **LAN control.** For a Govee lamp used in the show, turn on LAN Control in the Govee Home app. The session does this itself through iPhone Mirroring ([how](../../skill/electric-forest/SKILL.md#add-a-lamp)). Never turn it on for the Bedroom Projector. A lamp of another make: write how it is controlled on its page.
    - Passes when: a slow colour fade sent over the local network moves the right lamp, and control comes back after the lamp is unplugged and plugged in.
 4. **Id and page.** Give it an id, add its page in [`lamps/`](lamps/README.md) and its row in [`LAMPS.md`](LAMPS.md).
    - Passes when: the page, its row in the `lamps/` list and its `LAMPS.md` row all use the same id and name.
